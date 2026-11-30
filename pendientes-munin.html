@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pendientes Equipo Munin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work
+   IDEA the proposal itself laid out on the Design Thinking board: blank sheets that get written as work is ticked
+   PICTURE 14 proposal sheets, annexes and the prototype, lines inked by status
+   COLOUR sticky-note yellow field, white, near-black ink; sticky hues mark the five work fronts
+   TYPE Schibsted Grotesk + Inter
+   LAYOUT title and deadlines across the top, sheets full width; phone: title, deadlines, sheets in 4 columns */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15140f);--ink:light-dark(#17150c,#f5f1e2);--mut:light-dark(#57523f,#bdb69d);--line:light-dark(#d9d5c6,#3d3a2e);--soft:light-dark(#f6f4ec,#211f18);--field:light-dark(#ffd43b,#3b3000);--sheet:light-dark(#fff,#26231a);--ok:light-dark(#0b6b45,#5fd6a0);--half:light-dark(#b34700,#ff9d5c);--no:light-dark(#dcd8cb,#4a4638);--bad:light-dark(#b3172b,#ff8b96);
+--fa:light-dark(#ffc9dd,#5c2440);--fb:light-dark(#b9dcff,#163f66);--fc:light-dark(#d3ec9f,#374d12);--fd:light-dark(#ffd0ad,#633110);--fe:light-dark(#ddd0ff,#3d2c70)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3,.n{font-family:"Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,3.6vw,46px);font-weight:800;max-width:20ch}
+h2{font-size:clamp(25px,2.6vw,34px);font-weight:800;margin-bottom:8px}
+h3{font-size:18px;font-weight:700}
+p{margin:0;max-width:68ch}
+.lead{color:var(--mut);margin-bottom:24px}
+.hero{background:var(--field);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-bottom:22px}
+.dl{display:flex;gap:28px}
+.dl div{font-size:14px;line-height:1.3;white-space:nowrap}
+.dl .n{display:block;font-size:30px;font-weight:800}
+.sheets{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px 12px;grid-auto-flow:dense}
+.grp{display:grid;gap:7px;color:inherit;text-decoration:none;align-content:start;border-radius:4px}
+.grp:hover .lb b{text-decoration:underline}
+.grp:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pg{display:grid;gap:12px}
+.sh{background:var(--sheet);aspect-ratio:17/19;border:1px solid light-dark(#0003,#fff2);padding:12% 12% 10%;display:flex;flex-direction:column;justify-content:space-between}
+.sh i{display:block;height:5px;background:var(--no)}
+.sh i.ok{background:var(--ok)}
+.sh i.half{background:repeating-linear-gradient(90deg,var(--half) 0 5px,transparent 5px 9px)}
+.sh i:last-child{width:58%}
+.ph{border:5px solid light-dark(#17150c,#f5f1e2);border-radius:14px;width:74%;margin-inline:auto;aspect-ratio:17/25.7}
+.lb{font-size:14px;line-height:1.25}
+.lb b{display:block;font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin-top:20px;align-items:center}
+.key span{display:inline-flex;gap:8px;align-items:center}
+.key i{width:28px;height:6px;background:var(--no)}
+.key i.ok{background:var(--ok)}
+.key i.half{background:repeating-linear-gradient(90deg,var(--half) 0 5px,transparent 5px 9px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
+.alert{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.alert>div{background:var(--soft);padding:18px}
+.alert h3{margin-bottom:6px}
+.alert p{font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2em;gap:12px;align-items:center;padding-block:6px;font-size:15px}
+.bar u{display:block;height:22px;background:var(--ink)}
+.bar.q u{background:light-dark(#a7a08a,#7c765f)}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.dt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.dt>div{padding:18px 14px 18px 30px;background:var(--soft);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.dt>div.ok{background:var(--ok);color:var(--bg)}
+.dt>div.half{background:var(--fd)}
+.dt p{font-size:14px;line-height:1.35;margin-top:6px;padding-right:12px}
+.secs{columns:2;column-gap:56px}
+.sec{break-inside:avoid;margin-bottom:34px;scroll-margin-top:16px}
+.sec header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.sec header span{font-size:14px;white-space:nowrap;color:var(--mut)}
+.it{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start;cursor:pointer}
+.it input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok)}
+.it small{display:block;font-size:14px;color:var(--mut);line-height:1.4}
+.it b{font-weight:600;line-height:1.35;display:block}
+.it.ok b{color:var(--mut);text-decoration:line-through}
+.st{font-size:13px;font-weight:600;white-space:nowrap;padding-top:2px}
+.st.ok{color:var(--ok)}
+.st.half{color:var(--half)}
+.st.no{color:var(--bad)}
+.tag{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;border:1px solid light-dark(#0003,#fff4)}
+.A{background:var(--fa)}
+.B{background:var(--fb)}
+.C{background:var(--fc)}
+.D{background:var(--fd)}
+.E{background:var(--fe)}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:24px;font-size:15px}
+button,select{font:500 16px Inter,sans-serif;color:inherit;background:var(--bg);border:1.5px solid var(--ink);min-height:44px;padding:0 14px;border-radius:4px;cursor:pointer}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.fr{padding:14px;display:grid;gap:12px;align-content:space-between}
+.fr p{font-size:14px;line-height:1.35}
+.fr select{width:100%;padding:0 6px;font-size:16px}
+.day{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding-block:14px;border-top:1px solid var(--line)}
+.day .n{font-size:22px;font-weight:800}
+.day .w{font-size:14px;color:var(--mut)}
+.day .goal{font-weight:600;margin-bottom:8px}
+.c{padding:10px 12px;font-size:14px;line-height:1.35}
+.c em{display:none;font-style:normal;font-weight:600}
+.day.due{background:var(--field);margin-inline:-14px;padding-inline:14px}
+.day.due .w{color:inherit}
+.vid{display:flex;height:74px;margin-bottom:6px}
+.vid div{display:grid;place-items:center;font-weight:600;font-size:15px;border-right:2px solid var(--bg)}
+.vl div{display:grid;grid-template-columns:20px 96px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:start}
+.vl .sw{width:16px;height:16px;margin-top:4px}
+.vl span:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.pl{margin:0;padding:0;list-style:none}
+ul.pl li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tree{font:14px/1.7 ui-monospace,Consolas,monospace;background:var(--soft);padding:16px;overflow-x:auto;margin:12px 0 0}
+@media(max-width:1000px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five>:last-child{grid-column:1/-1}.c em{display:block}}
+@media(max-width:760px){.secs{columns:1}.two,.alert{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.dt{grid-template-columns:minmax(0,1fr);gap:5px}.dt>div{clip-path:none;padding:12px 14px}}
+@media(max-width:600px){.sheets{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}.pg{gap:8px}.sh i{height:3px}.ph{border-width:3px;border-radius:9px}.lb{font-size:13px;overflow-wrap:anywhere}.dl{gap:18px;flex-wrap:wrap}.dl .n{font-size:24px}.dl div{font-size:13px}.day{grid-template-columns:minmax(0,1fr);gap:6px}.five{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 1.6em}}
+</style>
+
+<div class="band hero"><div class="in">
+ <div class="top">
+  <div><h1>Solo Empatizar está listo: falta casi toda la propuesta</h1>
+  <p style="margin-top:10px" id="sum"></p></div>
+  <div class="dl">
+   <div><span class="n">Vie 4 dic</span>PDF, 50 puntos</div>
+   <div><span class="n">Dom 6</span>Video, 20 puntos</div>
+   <div><span class="n">Lun 7</span>Oral, 30 puntos</div>
+  </div>
+ </div>
+ <div class="sheets" id="sheets"></div>
+ <div class="key"><span><i class="ok"></i>Hecho</span><span><i class="half"></i>Hay material, incompleto</span><span><i></i>Falta</span><span>Cada hoja es una página del máximo indicado: de 11 a 14, más anexos.</span></div>
+</div></div>
+
+<div class="band"><div class="in">
+ <h2>Tres huecos que pueden costar más puntos</h2>
+ <p class="lead">Diagnóstico hecho solo con los dos PDF de la carpeta. Si ya tienen algo en otro lado, márquenlo en la lista.</p>
+ <div class="alert">
+  <div><h3>No hay prototipo</h3><p>Se evalúa en ingeniería (15 puntos del total) y en innovación (10), que pide “prototipo en acción”. También lo necesitan para el video y el oral.</p></div>
+  <div><h3>No hay datos ni sureste</h3><p>El reporte no trae cifras, fuentes ni ODS, y no menciona al sureste ni a ningún estado. El problema debe aterrizarse en la región.</p></div>
+  <div><h3>Falta el impacto ambiental</h3><p>El impacto vale 15 puntos del total y la propuesta pide las tres esferas. La pista está en su reporte: evitar desplazamientos. Súmenle papel y copias evitadas.</p></div>
+ </div>
+</div></div>
+
+<div class="band" style="background:var(--soft)"><div class="in two">
+ <div><h2>Dónde están los 100 puntos</h2><p class="lead">Cada criterio convertido a puntos de la calificación final. En negro, el PDF del viernes.</p><div id="bars"></div></div>
+ <div><h2>Decisiones para hoy, entre todos</h2><p class="lead">Sin estas cinco es difícil avanzar en paralelo. La propuesta es un punto de partida.</p>
+ <ul class="pl">
+  <li><b>Nombre del proyecto.</b> Munin es el equipo y “Acceso a Becas Universitarias” es el tema. Falta la marca, que además deben buscar en IMPI.</li>
+  <li><b>Área temática.</b> Propuesta: Inclusión Social y Bienestar Comunitario, que cubre brechas en educación.</li>
+  <li><b>ODS.</b> Propuesta: 4, Educación de calidad (meta 4.3), y 10, Reducción de las desigualdades (meta 10.2).</li>
+  <li><b>Componente innovador.</b> Propuesta: un motor que lee las convocatorias, extrae requisitos y fechas citando la fuente, y los cruza con el perfil del estudiante.</li>
+  <li><b>Alcance del prototipo.</b> Propuesta: perfil, becas compatibles, detalle con lista de documentos y alertas de plazo, con 10 a 15 convocatorias reales ya cargadas.</li>
+ </ul></div>
+</div></div>
+
+<div class="band"><div class="in">
+ <h2>Design Thinking: una etapa de cinco</h2>
+ <p class="lead">La convocatoria pide evidencia de la metodología. Guarden fotos o capturas de cada sesión mientras la hacen.</p>
+ <div class="dt">
+  <div class="ok"><h3>Empatizar</h3><p>Mapa de empatía, necesidades e insights. Falta precisar con quiénes hablaron.</p></div>
+  <div class="half"><h3>Definir</h3><p>Planeada. Hacer 2 personas, POV, journey map y preguntas HMW.</p></div>
+  <div><h3>Idear</h3><p>Lluvia de ideas y matriz de impacto contra esfuerzo para elegir.</p></div>
+  <div><h3>Prototipar</h3><p>Boceto, mockup de alta fidelidad y versión funcional.</p></div>
+  <div><h3>Evaluar</h3><p>5 estudiantes, 3 tareas, hallazgos y cambios realizados.</p></div>
+ </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="in">
+ <h2>Todo lo que hay que entregar</h2>
+ <p class="lead">Marquen lo terminado y las hojas de arriba se van llenando. Se guarda solo en este navegador. El color indica el frente responsable.</p>
+ <div class="tools" id="tools"><button data-f="all" aria-pressed="true">Todo</button><button data-f="open" aria-pressed="false">Solo pendientes</button><button id="rst">Restablecer</button><span id="rc"></span></div>
+ <div class="secs" id="secs"></div>
+</div></div>
+
+<div class="band" style="background:var(--soft)"><div class="in">
+ <h2>Cinco frentes, uno por integrante</h2>
+ <p class="lead">Nombres puestos en el orden de la portada, sin conocer la experiencia de cada quien. Cámbienlos. Este reparto sirve para la sección 7, que exige declarar qué hizo cada miembro.</p>
+ <div class="five" id="fr"></div>
+</div></div>
+
+<div class="band"><div class="in">
+ <h2>Ocho días, tres entregas</h2>
+ <p class="lead">La encuesta sale hoy porque depende de gente de fuera. La convocatoria no da hora límite: confírmenla.</p>
+ <div id="days"></div>
+</div></div>
+
+<div class="band" style="background:var(--soft)"><div class="in two">
+ <div><h2>Video: 3:00 como máximo</h2><p class="lead">Estructura sugerida por la convocatoria, a escala de tiempo.</p>
+ <div class="vid" id="vid" aria-hidden="true"></div><div class="vl" id="vl"></div></div>
+ <div><h2>Oral: 15 minutos</h2><p class="lead">No hay criterios publicados para estos 30 puntos. Pregunten a su docente si el tiempo incluye preguntas. Reparto propuesto:</p>
+ <ul class="pl"><li><b>2 min</b> Gancho y problema en el sureste</li><li><b>2 min</b> Qué aprendieron con Design Thinking y la encuesta</li><li><b>4 min</b> Demostración del prototipo, con video de respaldo</li><li><b>3 min</b> Arquitectura, innovación, TRL y factibilidad</li><li><b>3 min</b> Impacto con KPI y modelo de negocio</li><li><b>1 min</b> Roadmap, equipo y cierre</li></ul></div>
+</div></div>
+
+<div class="band"><div class="in two">
+ <div><h2>Corregir del reporte antes de reutilizarlo</h2>
+ <p class="lead">Calidad de la presentación pide “ningún error o muy pocos errores”.</p>
+ <ul class="pl">
+  <li><b>Redacción, p. 3:</b> “El presente documento se muestra” debe ser “El presente documento muestra”.</li>
+  <li><b>Redacción, p. 4:</b> “Se llevó a cabo reuniones online para conversas” debe ser “Se llevaron a cabo reuniones en línea para conversar”; “a la hora intentar”, “a la hora de intentar”.</li>
+  <li><b>Sección 4.1:</b> sin número de participantes, fechas, preguntas ni perfil. Así es débil como análisis de entrevistas.</li>
+  <li><b>Sección 6:</b> dice evidencia fotográfica, pero son dos láminas digitales. Agreguen capturas de las sesiones.</li>
+  <li><b>Incongruencias:</b> el texto tiene 4 cuadrantes y la lámina 5; el texto da 3 insights y la lámina 4, que no coinciden.</li>
+  <li><b>Insight 3:</b> habla de notas de voz y capturas, pero el mapa no registra esa conducta. Respáldenlo o quítenlo.</li>
+  <li><b>Promesa excesiva:</b> “en tiempo real de todas las becas” es difícil de sostener en factibilidad.</li>
+  <li><b>Formato:</b> la tipografía cambia desde la sección 7 y no hay bibliografía.</li>
+ </ul></div>
+ <div><h2>Cómo acomodar los archivos</h2>
+ <p class="lead">Un solo documento maestro que edita el frente de documento. Los demás entregan su sección por separado.</p>
+<pre class="tree">proyecto/
+  00_convocatoria/
+  01_design_thinking/
+    1_empatizar/  2_definir/  3_idear/
+    4_prototipar/ 5_evaluar/
+  02_investigacion/  datos, patentes, artículos
+  03_encuesta/       preguntas, respuestas
+  04_prototipo/      código, mockups, capturas
+  05_negocio/        FODA, CANVAS, KPI
+  06_propuesta/      maestro y PDF final
+  07_video/          guion, tomas, final
+  08_oral/           diapositivas, demo</pre>
+ <h3 style="margin:24px 0 6px">Uso de IA</h3><p>Declaren herramienta, propósito y responsable. Este tablero se hizo con Claude, así que conviene incluirlo. Si las láminas del reporte se generaron con IA, también.</p></div>
+</div></div>
+
+<script>{
+const S=[
+['s1','Resumen ejecutivo','1 pág.',1,[['Nombre del proyecto','no','Solo hay nombre de equipo y tema','E'],['Problema, solución, innovación, impacto y negocio en una página','no','Se escribe al final, jueves','E']]],
+['s2','Problema y ODS','1-2 págs.',2,[['Descripción del problema','half','La cadena causal sirve; ubicarla en el sureste','C'],['Datos con fuente','no','Abandono, cobertura y becas: INEGI, SEP, ANUIES','C'],['Vínculo explícito con ODS y sus metas','no','','C'],['Soluciones existentes y sus deficiencias','no','Tabla técnica y de sostenibilidad, 4 o 5 alternativas','C']]],
+['s3','Propuesta de ingeniería','3-4 págs.',4,[['Qué hace el software y cómo lo usa el estudiante','half','Hay necesidades, no solución','A'],['Evidencia: Empatizar','ok','Reporte de 8 páginas','A'],['Evidencia: Definir','no','Personas, POV, journey y HMW: solo planeados','A'],['Evidencia: Idear','no','','A'],['Evidencia: Prototipar','no','','A'],['Evidencia: Evaluar','no','Prueba con usuarios','A'],['Componente tecnológico diferenciador','no','','C'],['Búsqueda de patentes, diseños, marcas y artículos','no','IMPI, Espacenet, Patentscope, Google Patents y Scholar; guardar términos y fechas','C'],['Nivel de madurez tecnológica (TRL) justificado','no','Con prototipo probado en entorno controlado: cerca de TRL 3 o 4','C'],['Arquitectura de software','no','Propuesta: monolito modular, viable para 5 personas','B'],['Stack justificado','no','Lenguajes, framework y base de datos','B'],['Metodología de desarrollo','no','Scrum o Kanban, con captura del tablero','B']]],
+['pr','Prototipo','en acción',1,[['Mockups navegables','no','','A'],['Versión funcional con convocatorias reales','no','Perfil, coincidencias, documentos y alertas','B'],['Video de la demostración','no','Respaldo para pitch y oral','B']],'ph'],
+['s4','Factibilidad técnica','2 págs.',2,[['Análisis con herramientas actuales','no','Costos, riesgos, datos personales, escalabilidad','B'],['Revisión del estado de la técnica','no','Resume la búsqueda de la sección 3','C']]],
+['s5','Impacto y mercado','2-3 págs.',3,[['Análisis de encuestas o entrevistas','half','Hubo conversaciones, sin muestra ni resultados','D'],['Impacto social','half','Se intuye: equidad y deserción','D'],['Impacto económico','no','','D'],['Impacto ambiental','no','Traslados y papel evitados','D'],['KPI con meta y forma de medir','no','Al menos uno por esfera','D'],['Mercado objetivo','no','Usuario: estudiante. ¿Quién paga?','D'],['Modelo de negocio','no','Opción a validar: licencia a universidades y fundaciones','D'],['Dos análisis: PESTEL, FODA o CANVAS','no','Propuesta: FODA y CANVAS','D']]],
+['s6','Roadmap','1 pág.',1,[['Cronograma con hitos de desarrollo y lanzamiento','no','','E']]],
+['s7','Equipo','1 pág.',1,[['Integrantes','ok','Cinco, dentro del límite de 4 o 5','E'],['Experiencia técnica y compromiso con la región','no','Cada quien manda 4 líneas','E'],['Tareas realizadas por cada miembro','no','Obligatorio para evaluar','E']]],
+['s8','Anexos','libres',1,[['Diagramas de arquitectura','no','','B'],['Mockups de alta fidelidad','no','','A'],['Flujos de usuario','no','','A'],['Declaración de uso de IA','no','Si se usó: herramienta, propósito y responsable','E']]],
+['s9','Forma del documento','',0,[['Índices','half','El reporte tiene índice general; agregar figuras y tablas','E'],['Fuentes consultadas','no','Ninguna hasta ahora','E'],['Revisión ortográfica por alguien que no redactó','no','','E'],['Elegibilidad: carrera afín, residencia y mayoría de edad','no','Por confirmar en los cinco','E']]],
+['s10','Video pitch','20 puntos',0,[['Guion cronometrado','no','','E'],['Grabación','no','Recomendado que aparezcan todos','E'],['Edición, máximo 3:00','no','','E']]],
+['s11','Presentación oral','30 puntos',0,[['Diapositivas','no','','A'],['Demostración en vivo y respaldo','no','','B'],['Dos ensayos con cronómetro','no','','E']]]];
+const F={A:['Experiencia y diseño','Definir, idear, mockups, flujos, pruebas con usuarios'],B:['Desarrollo','Prototipo funcional, arquitectura, stack, factibilidad'],C:['Investigación','Datos, ODS, patentes, artículos, TRL'],D:['Impacto y negocio','Encuesta, KPI, mercado, FODA, CANVAS'],E:['Documento y pitch','Integración, estilo, equipo, roadmap, video']};
+const P=['Braulio Cuevas','Mauricio Dzay','Capi Madera','Jareth Moo','Martín Pool'];
+const D=[
+['Lun 30','hoy','Decidir y lanzar la encuesta',{A:'2 personas, POV y journey map',B:'Alcance, stack y repositorio',C:'Datos del sureste y ODS',D:'Publicar encuesta; agendar 5 entrevistas',E:'Plantilla del documento y correcciones'}],
+['Mar 1','diciembre','Elegir solución y buscar antecedentes',{A:'HMW, ideas, matriz y bocetos',B:'Base de datos y 10 a 15 becas cargadas',C:'Patentes, marcas, diseños y artículos',D:'Entrevistas y FODA',E:'Roadmap y perfiles del equipo'}],
+['Mié 2','diciembre','Prototipo navegable y datos cerrados',{A:'Mockups de alta fidelidad y flujos',B:'Coincidencias por perfil y alertas',C:'Innovación, TRL y tabla comparativa',D:'Cerrar encuesta, gráficas y CANVAS',E:'Integrar secciones 2 y 6; guion del video'}],
+['Jue 3','diciembre','Probar y tener borrador completo a las 20:00',{A:'Prueba con 5 estudiantes y hallazgos',B:'Ajustes, diagramas y factibilidad',C:'Estado de la técnica y fuentes',D:'Impacto, KPI y modelo de negocio',E:'Integrar todo y resumen ejecutivo'}],
+['Vie 4','entrega PDF','Revisión cruzada en la mañana; enviar con horas de margen',{A:'Anexos visuales',B:'Revisar parte técnica',C:'Verificar citas',D:'Verificar cifras',E:'Índices, tareas, IA y envío'},1],
+['Sáb 5','diciembre','Grabar el video',{A:'Recursos visuales y diapositivas',B:'Grabar demostración',C:'Dato del gancho',D:'Impacto en 45 segundos',E:'Dirigir grabación y primer corte'}],
+['Dom 6','entrega video','Edición final y primer ensayo del oral',{A:'Terminar diapositivas',B:'Demo y respaldo listos',C:'Preguntas sobre innovación',D:'Preguntas sobre negocio',E:'Corte final y envío'},1],
+['Lun 7','oral','Ensayo final y presentación',{A:'Diapositivas en dos equipos',B:'Probar demo en el lugar',C:'Responder antecedentes',D:'Responder impacto',E:'Controlar el tiempo'},1]];
+const W=[['Presentación oral',30,1],['Desarrollo sostenible',15],['Ingeniería y prototipo',15],['Innovación tecnológica',10],['Viabilidad y negocio',5],['Calidad del escrito',5],['Video: problema y valor',5,1],['Video: claridad',4,1],['Video: viabilidad',4,1],['Video: creatividad',4,1],['Video: calidad',3,1]];
+const V=[['Gancho',0,20,'Dato impactante del sureste','A'],['Problema',20,60,'Por qué frena a la región y qué ODS afecta','B'],['Solución',60,105,'Prototipo y por qué es robusto y escalable','C'],['Impacto',105,150,'Propuesta de valor y negocio viable','D'],['Equipo',150,170,'Visión del sureste en 5 años','E'],['Cierre',170,180,'Frase que una tecnología y sostenibilidad','A']];
+const $=id=>document.getElementById(id),KEY='munin-v1';
+let st={t:{},who:['0','1','2','3','4']};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.t&&x.who)st=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let filt='all';
+const val=(s,i)=>{const c=st.t[s[0]+'-'+i],o=s[4][i][1];return c===true?'ok':c===false?(o==='ok'?'no':o):o};
+const NM={ok:'Hecho',half:'Parcial',no:'Falta'};
+const cnt=s=>{const r={ok:0,half:0,no:0};s[4].forEach((_,i)=>r[val(s,i)]++);return r};
+const mm=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+const num=s=>/^s[1-8]$/.test(s[0])?s[0].slice(1)+'. ':'';
+const top=()=>{
+ const tot={ok:0,half:0,no:0};S.forEach(s=>{const c=cnt(s);for(const k in c)tot[k]+=c[k]});
+ const n=tot.ok+tot.half+tot.no;
+ $('sum').textContent=`De ${n} requisitos y tareas: ${tot.ok} hechos, ${tot.half} a medias y ${tot.no} sin evidencia.`;
+ $('rc').textContent=`${tot.ok} de ${n} hechos`;
+ $('sheets').innerHTML=S.filter(s=>s[3]).map(s=>{const c=cnt(s),N=s[4].length,L=8,all=s[3]*L,a=Math.round(c.ok/N*all),b=Math.round((c.ok+c.half)/N*all);let k=0,pg='';
+  for(let p=0;p<s[3];p++){let l='';for(let j=0;j<L;j++,k++)l+=`<i class="${k<a?'ok':k<b?'half':''}"></i>`;pg+=`<div class="sh ${s[5]||''}">${l}</div>`}
+  return `<a class="grp" href="#${s[0]}" style="grid-column:span ${s[3]}"><div class="pg" style="grid-template-columns:repeat(${s[3]},minmax(0,1fr))">${pg}</div><div class="lb"><b>${num(s)}${s[1]}</b>${c.ok} de ${N}</div></a>`}).join('')};
+const list=()=>{$('secs').innerHTML=S.map(s=>{const c=cnt(s);const rows=s[4].map((t,i)=>{const v=val(s,i),k=s[0]+'-'+i;if(filt==='open'&&v==='ok')return'';
+  return `<label class="it ${v}"><input type="checkbox" id="c-${k}" data-k="${k}" ${v==='ok'?'checked':''}><span><b><span class="tag ${t[3]}" title="${F[t[3]][0]}"></span>${t[0]}</b>${t[2]?`<small>${t[2]}</small>`:''}</span><span class="st ${v}">${NM[v]}</span></label>`}).join('');
+  return rows?`<section class="sec" id="${s[0]}"><header><h3>${num(s)}${s[1]}</h3><span>${s[2]?s[2]+', ':''}${c.ok} de ${s[4].length}</span></header>${rows}</section>`:''}).join('')};
+const who=()=>{$('fr').innerHTML=Object.keys(F).map((k,i)=>`<div class="fr ${k}"><div><h3>${F[k][0]}</h3><p style="margin-top:6px">${F[k][1]}</p></div><select id="w${i}" data-i="${i}" aria-label="Responsable de ${F[k][0]}">${P.map((p,j)=>`<option value="${j}" ${st.who[i]==j?'selected':''}>${p}</option>`).join('')}</select></div>`).join('')};
+const all=()=>{top();list();who()};
+all();
+$('days').innerHTML=D.map(d=>`<div class="day ${d[4]?'due':''}"><div><div class="n">${d[0]}</div><div class="w">${d[1]}</div></div><div><p class="goal">${d[2]}</p><div class="five" style="gap:6px">${Object.keys(F).map(k=>`<div class="c ${k}"><em>${F[k][0]}</em>${d[3][k]}</div>`).join('')}</div></div></div>`).join('');
+$('bars').innerHTML=W.map(w=>`<div class="bar ${w[2]?'q':''}"><span>${w[0]}</span><u style="width:${w[1]/30*100}%"></u><b>${w[1]}</b></div>`).join('');
+$('vid').innerHTML=V.map(v=>`<div class="${v[4]}" style="flex:${v[2]-v[1]} 1 0">${v[2]-v[1]>=40?v[0]:''}</div>`).join('');
+$('vl').innerHTML=V.map(v=>`<div><span class="sw ${v[4]}"></span><span>${mm(v[1])} a ${mm(v[2])}</span><span><b>${v[0]}.</b> ${v[3]}</span></div>`).join('');
+$('secs').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st.t[k]=e.target.checked;save();top();list();const n=$('c-'+k);if(n)n.focus({preventScroll:true})});
+$('fr').addEventListener('change',e=>{st.who[+e.target.dataset.i]=e.target.value;save()});
+$('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='rst'){if(b.dataset.ok){st={t:{},who:['0','1','2','3','4']};save();all();delete b.dataset.ok;b.textContent='Restablecer'}else{b.dataset.ok=1;b.textContent='Pulsa otra vez para borrar marcas'}return}
+ filt=b.dataset.f;document.querySelectorAll('#tools [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+}</script>
