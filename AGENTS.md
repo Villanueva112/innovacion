@@ -44,7 +44,7 @@ Respeta estrictamente las extensiones de [ProyectoIntegrador2026.md](contexto/Pr
 - **Impacto triple obligatorio:** Documentar métricas/KPIs claros en lo **social**, **económico** y **ambiental** (ej. ahorro de traslados físicos y reducción de impresiones/papel duplicado).
 
 ## 6. Transparencia de Uso de IA
-- Toda herramienta de IA empleada en redacción, estructuración o diseño de mockups debe registrarse en el **Anexo I (Declaración de uso de IA)** indicando: herramienta, propósito específico, integrante responsable y revisión humana realizada.
+- En el **Anexo I (Declaración de uso de IA)** se registrará **únicamente** el uso de herramientas de IA empleadas para la generación o diseño de **mockups**, indicando: herramienta, propósito específico, integrante responsable y revisión humana realizada.
 
 ## 7. Flujo Documental y Control de Versiones
 - **Autoría modular:** Redactar primero en Markdown bajo `docs/` y compilar de forma reproducible hacia `01_Propuesta_escrita/Propuesta_Final.docx` y `02_Anexos/*/Anexo_*.docx`.
