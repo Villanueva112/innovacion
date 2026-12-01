@@ -3,15 +3,15 @@
 equipo:
   nombre: "Equipo Munin"
   integrantes:
-    - nombre: "Braulio Samuel Cuevas García"
+    - nombre: "Cuevas García Braulio Samuel"
       frente: "Frente A — Experiencia y diseño (Design Thinking, mockups, flujos, validación)"
-    - nombre: "Mauricio Dzay Villanueva"
+    - nombre: "Dzay Villanueva Mauricio"
       frente: "Frente B — Ingeniería y arquitectura (arquitectura, stack, prototipo navegable, factibilidad)"
-    - nombre: "Capi Madera De Regil"
+    - nombre: "Madera De Regil Capi"
       frente: "Frente C — Investigación y PI (datos regionales, ODS, estado de la técnica, patentes, marcas, TRL)"
-    - nombre: "Jareth Jaziel Moo Pan"
+    - nombre: "Moo Pan Jareth Jaziel"
       frente: "Frente D — Impacto y negocio (evidencia cualitativa, KPIs, FODA, CANVAS, estimación financiera)"
-    - nombre: "Martín Jesús Pool Chuc"
+    - nombre: "Pool Chuc Martín Jesús"
       frente: "Frente E — Integración documental y pitch (propuesta maestra, estilo Word/PDF, roadmap, guiones)"
 
 proyecto:
@@ -34,11 +34,11 @@ proyecto:
   modelo_negocio: "Freemium social 100% gratuito para estudiantes (anuncios contextuales no intrusivos + patrocinios educativos/institucionales + donaciones voluntarias)"
 
 portada:
-  institucion: "[Nombre de la institución]"
-  facultad_carrera: "[Facultad o carrera]"
-  asignatura: "[Nombre de la asignatura]"
+  institucion: "Universidad Autónoma de Yucatán (UADY)"
+  facultad_carrera: "Facultad de Matemáticas — Ingeniería de Software"
+  asignatura: "Innovación Tecnológica"
   docente: "[Nombre del docente]"
-  ciudad_estado: "[Ciudad, estado]"
+  ciudad_estado: "Mérida, Yucatán"
   fecha: "diciembre de 2026"
 
 evidencia_cualitativa:
