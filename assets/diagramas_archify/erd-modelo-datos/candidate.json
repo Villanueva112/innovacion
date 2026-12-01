@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Modelo Relacional Normalizado (Becas y Compatibilidad)",
+    "locale": "es",
+    "output": "assets/diagramas_archify/erd-modelo-datos/modelo_datos_becas.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid",
+    "entityW": 300,
+    "gapX": 64,
+    "gapY": 36
+  },
+  "entities": [
+    {
+      "id": "convocatoria",
+      "label": "convocatoria",
+      "tag": "catalogo",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "titulo", "type": "varchar(180)" },
+        { "name": "institucion_emisora", "type": "varchar(120)" },
+        { "name": "estado_cobertura", "type": "varchar(40)" },
+        { "name": "tipo_apoyo", "type": "varchar(40)" },
+        { "name": "url_fuente_oficial", "type": "text" },
+        { "name": "fecha_cierre", "type": "date" },
+        { "name": "fecha_verificacion", "type": "date" },
+        { "name": "estado_vigencia", "type": "varchar(20)" }
+      ]
+    },
+    {
+      "id": "convocatoria_documento",
+      "label": "convocatoria_documento",
+      "tag": "catalogo",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        { "name": "convocatoria_id", "type": "uuid", "key": ["pk", "fk"], "references": "convocatoria.id" },
+        { "name": "documento_id", "type": "uuid", "key": ["pk", "fk"], "references": "requisito_documento.id" },
+        { "name": "obligatorio", "type": "boolean" }
+      ]
+    },
+    {
+      "id": "requisito_documento",
+      "label": "requisito_documento",
+      "tag": "catalogo",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "nombre_documento", "type": "varchar(120)" },
+        { "name": "guia_tramite_breve", "type": "text" },
+        { "name": "requiere_vigencia_reciente", "type": "boolean" }
+      ]
+    },
+    {
+      "id": "regla_incompatibilidad",
+      "label": "regla_incompatibilidad",
+      "tag": "catalogo",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "convocatoria_origen_id", "type": "uuid", "key": "fk", "references": "convocatoria.id" },
+        { "name": "convocatoria_destino_id", "type": "uuid", "key": "fk", "references": "convocatoria.id" },
+        { "name": "tipo_relacion", "type": "varchar(32)" },
+        { "name": "nota_explicativa", "type": "text" }
+      ]
+    },
+    {
+      "id": "usuario",
+      "label": "usuario",
+      "tag": "seguimiento",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "email", "type": "varchar(255)", "key": "uk" },
+        { "name": "estado_residencia", "type": "varchar(40)" },
+        { "name": "tipo_plantel", "type": "varchar(20)" },
+        { "name": "promedio_referencia", "type": "numeric(4,1)" },
+        { "name": "modo_invitado", "type": "boolean" }
+      ]
+    },
+    {
+      "id": "postulacion_checklist",
+      "label": "postulacion_checklist",
+      "tag": "seguimiento",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "usuario_id", "type": "uuid", "key": "fk", "references": "usuario.id" },
+        { "name": "convocatoria_id", "type": "uuid", "key": "fk", "references": "convocatoria.id" },
+        { "name": "documento_id", "type": "uuid", "key": "fk", "references": "requisito_documento.id" },
+        { "name": "completado", "type": "boolean" },
+        { "name": "estado_tramite", "type": "varchar(24)" }
+      ]
+    },
+    {
+      "id": "alerta",
+      "label": "alerta",
+      "tag": "seguimiento",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "usuario_id", "type": "uuid", "key": "fk", "references": "usuario.id" },
+        { "name": "convocatoria_id", "type": "uuid", "key": "fk", "references": "convocatoria.id" },
+        { "name": "dias_anticipacion", "type": "int" },
+        { "name": "enviada", "type": "boolean" }
+      ]
+    },
+    {
+      "id": "reporte_comunitario",
+      "label": "reporte_comunitario",
+      "tag": "operacion",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "convocatoria_id", "type": "uuid", "key": "fk", "references": "convocatoria.id" },
+        { "name": "tipo_reporte", "type": "varchar(60)" },
+        { "name": "estado_revision", "type": "varchar(30)" },
+        { "name": "creado_en", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "patrocinio_contextual",
+      "label": "patrocinio_contextual",
+      "tag": "operacion",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "aliado_educativo", "type": "varchar(120)" },
+        { "name": "categoria_contexto", "type": "varchar(60)" },
+        { "name": "activo", "type": "boolean" }
+      ]
+    }
+  ],
+  "relationships": [
+    { "id": "r1", "from": "convocatoria_documento", "to": "convocatoria", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "r2", "from": "convocatoria_documento", "to": "requisito_documento", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "r3", "from": "regla_incompatibilidad", "to": "convocatoria", "label": "conflicto", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "r4", "from": "postulacion_checklist", "to": "usuario", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "r5", "from": "postulacion_checklist", "to": "convocatoria", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "r6", "from": "postulacion_checklist", "to": "requisito_documento", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "r7", "from": "alerta", "to": "usuario", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "r8", "from": "alerta", "to": "convocatoria", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "r9", "from": "reporte_comunitario", "to": "convocatoria", "fromCardinality": "many", "fromOptional": true, "toCardinality": "one", "identifying": false }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Catálogo Normalizado", "items": ["regla_incompatibilidad evita duplicidad federal/estatal", "requisito_documento se reutiliza en múltiples becas"] },
+    { "dot": "emerald", "title": "Privacidad LFPDPPP", "items": ["Sin tablas de rastreo publicitario ni perfilado comercial", "patrocinio_contextual es independiente de usuario"] }
+  ]
+}

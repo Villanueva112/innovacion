@@ -280,6 +280,20 @@ def render_markdown(doc: Document, md_text: str, heading_offset: int = 0, skip_h
             rc.font.color.rgb = BLACK
             continue
 
+        # Image block ![alt](rel_path)
+        m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
+        if m_img:
+            img_rel = m_img.group(2).strip()
+            img_path = ROOT / img_rel
+            if img_path.exists():
+                p_img = doc.add_paragraph()
+                p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p_img.paragraph_format.space_before = Pt(4)
+                p_img.paragraph_format.space_after = Pt(4)
+                p_img.add_run().add_picture(str(img_path), width=Cm(15.2))
+            i += 1
+            continue
+
         # Table block
         if stripped.startswith("|") and "|" in stripped[1:]:
             tbl_lines = []

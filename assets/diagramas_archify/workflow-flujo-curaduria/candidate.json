@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo Operativo: Curaduría Verificada y Caducidad Automática",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "output": "assets/diagramas_archify/workflow-flujo-curaduria/flujo_curaduria.html"
+  },
+  "lanes": [
+    { "id": "origen", "label": "Fuentes y Comunidad" },
+    { "id": "curaduria", "label": "Verificación y Publicación" },
+    { "id": "rechazo", "label": "Control de Calidad y Cierre", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "p1", "label": "Ingesta", "fromCol": 0, "toCol": 1 },
+    { "id": "p2", "label": "Validación Oficial", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "p3", "label": "Ciclo de Vida", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["fuentes", "cola", "verifica", "publica", "vigente", "archivo"],
+  "nodes": [
+    { "id": "fuentes", "lane": "origen", "col": 0, "type": "external", "icon": "briefcase", "label": "Aliado / Reporte", "sublabel": "Universidad o 1-clic" },
+    { "id": "cola", "lane": "curaduria", "col": 1, "type": "messagebus", "label": "Cola de Revisión", "sublabel": "Atención < 24 h" },
+    { "id": "verifica", "lane": "curaduria", "col": 2, "type": "security", "label": "Contraste Oficial", "sublabel": ".gob.mx / .edu.mx" },
+    { "id": "descarta", "lane": "rechazo", "col": 2, "type": "security", "icon": "stop", "label": "Rechaza Ficha", "sublabel": "Fuente no oficial" },
+    { "id": "publica", "lane": "curaduria", "col": 3, "type": "backend", "label": "Normaliza Ficha", "sublabel": "Sello y fecha cierre" },
+    { "id": "vigente", "lane": "curaduria", "col": 4, "type": "database", "icon": "active", "label": "Catálogo Activo", "sublabel": "Visible al alumno" },
+    { "id": "archivo", "lane": "rechazo", "col": 5, "type": "database", "icon": "clock", "label": "Archivo Cerrado", "sublabel": "Expira por fecha" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "fuentes", "to": "cola", "variant": "default" },
+    { "id": "e2", "from": "cola", "to": "verifica", "variant": "emphasis" },
+    { "id": "e3", "from": "verifica", "to": "descarta", "label": "inválida", "variant": "security", "role": "error" },
+    { "id": "e4", "from": "verifica", "to": "publica", "label": "verificada", "variant": "emphasis" },
+    { "id": "e5", "from": "publica", "to": "vigente", "variant": "default" },
+    { "id": "e6", "from": "vigente", "to": "archivo", "label": "vence plazo", "variant": "dashed", "role": "branch" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Confianza sin IA Autónoma", "items": ["Cada ficha enlaza a dominio oficial verificado por humano", "Sin riesgo de alucinaciones en fechas o requisitos"] },
+    { "dot": "amber", "title": "Vigencia Garantizada", "items": ["Tarea diaria cierra automáticamente becas vencidas", "Reportes comunitarios aceleran corrección de prórrogas"] }
+  ]
+}

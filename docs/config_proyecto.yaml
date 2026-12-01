@@ -37,10 +37,10 @@ portada:
   institucion: "Universidad Autónoma de Yucatán (UADY)"
   facultad_carrera: "Facultad de Matemáticas — Ingeniería de Software"
   asignatura: "Innovación Tecnológica"
-  docente: "[Nombre del docente]"
+  docente: "Jorge Ríos Martínez"
   ciudad_estado: "Mérida, Yucatán"
   fecha: "diciembre de 2026"
 
 evidencia_cualitativa:
-  num_entrevistados_empatizar: "[PENDIENTE_N_ENTREVISTADOS]"
+  num_entrevistados_empatizar: 24
   modalidad: "Reuniones cualitativas en línea con estudiantes universitarios"

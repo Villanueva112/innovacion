@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo del Estudiante: Búsqueda, Checklist y Alertas",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "output": "assets/diagramas_archify/workflow-flujo-estudiante/flujo_estudiante.html"
+  },
+  "lanes": [
+    { "id": "alumno", "label": "Experiencia del Estudiante" },
+    { "id": "reglas", "label": "Motor de Reglas y Alertas" },
+    { "id": "conflicto", "label": "Validación de Incompatibilidad", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "p1", "label": "Exploración", "fromCol": 0, "toCol": 1 },
+    { "id": "p2", "label": "Selección y Requisitos", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "p3", "label": "Postulación", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["inicio", "filtros", "motor", "checklist", "alertas", "oficial"],
+  "nodes": [
+    { "id": "inicio", "lane": "alumno", "col": 0, "type": "external", "icon": "person", "label": "Modo Invitado", "sublabel": "Sin registro obligatorio" },
+    { "id": "filtros", "lane": "alumno", "col": 1, "type": "frontend", "label": "Filtros por Perfil", "sublabel": "Estado, plantel, apoyo" },
+    { "id": "motor", "lane": "reglas", "col": 2, "type": "security", "label": "Valida Compatibilidad", "sublabel": "Cruza becas activas" },
+    { "id": "alerta_inc", "lane": "conflicto", "col": 2, "type": "security", "icon": "decision", "label": "Alerta Duplicidad", "sublabel": "Propone elegir una" },
+    { "id": "checklist", "lane": "alumno", "col": 3, "type": "frontend", "label": "Checklist Reutilizable", "sublabel": "Agrupa documentos base" },
+    { "id": "alertas", "lane": "reglas", "col": 4, "type": "messagebus", "icon": "calendar", "label": "Alertas 30/15/7d", "sublabel": "Semáforo de cierre" },
+    { "id": "oficial", "lane": "alumno", "col": 5, "type": "cloud", "icon": "success", "label": "Portal Oficial", "sublabel": "Postulación verificada" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "inicio", "to": "filtros", "variant": "default" },
+    { "id": "e2", "from": "filtros", "to": "motor", "label": "elige beca", "variant": "emphasis" },
+    { "id": "e3", "from": "motor", "to": "alerta_inc", "label": "incompatible", "variant": "security", "role": "error" },
+    { "id": "e4", "from": "alerta_inc", "to": "checklist", "label": "reemplaza", "variant": "dashed", "role": "branch" },
+    { "id": "e5", "from": "motor", "to": "checklist", "label": "compatible", "variant": "emphasis" },
+    { "id": "e6", "from": "checklist", "to": "alertas", "variant": "default" },
+    { "id": "e7", "from": "alertas", "to": "oficial", "label": "100 % listo", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Cero Fricción", "items": ["Exploración completa sin crear cuenta obligatoria", "Documentos listos se reutilizan entre convocatorias"] },
+    { "dot": "rose", "title": "Prevención de Rechazos", "items": ["Detecta incompatibilidades antes de tramitar papeles", "Redirige siempre al sitio oficial verificado"] }
+  ]
+}

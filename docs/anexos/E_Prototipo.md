@@ -16,14 +16,21 @@ El prototipo demuestra de extremo a extremo la experiencia del estudiante y la l
 | **Becas compatibles y semáforo de incompatibilidad** | **Sí** | Catálogo con 10 convocatorias ilustrativas del sureste/nacionales y validación determinista al detectar apoyos incompatibles (ej. SUBES vs. SEGEY). |
 | **Detalle, fuente verificada y checklist reutilizable** | **Sí** | Enlace a portal oficial, guía por documento, reutilización entre múltiples becas y barra de avance. |
 | **Alertas de plazo, archivo automático y curaduría** | **Sí** | Semáforo por días restantes (≤7 / 8–15 / >15), sección de cerradas automáticas y cola simulada de *"Reportar cambio"*. |
-| **Persistencia en BD real y envío real de correos** | **No** | Fuera de alcance en TRL 3–4 (estado en memoria del navegador; previsto para Fase TRL 5–6 con Supabase/SMTP). |
+| **Persistencia en BD real y envío real de correos** | **No** | Fuera de alcance en TRL 3–4 (estado en memoria del navegador; previsto para Fase TRL 5–6 con base relacional SQL gestionada y servicio de correo transaccional). |
 
 ---
 
 ## E.2 Capturas del prototipo en acción
 
-Las capturas de escritorio y vista móvil de las pantallas en funcionamiento se generan directamente desde `02_Anexos/E_Prototipo/mockup_navegable/index.html` y se integran en la compilación visual junto con el **Anexo C**.
-*Figura 1. Prototipo navegable en funcionamiento (explorador filtrado, alerta de incompatibilidad y checklist documental).*
+Las capturas reales de las pantallas en funcionamiento se generaron directamente sobre `02_Anexos/E_Prototipo/mockup_navegable/index.html`, demostrando el catálogo filtrado por perfil y la alerta determinista de incompatibilidad:
+
+![Prototipo en funcionamiento — Explorador filtrado](assets/imagenes/mockups/c3_becas.png)
+
+*Figura 1. Prototipo navegable en funcionamiento: explorador de becas verificadas y espacio contextual ético.*
+
+![Prototipo en acción — Detección de incompatibilidad](assets/imagenes/mockups/c4_detalle_incompatibilidad.png)
+
+*Figura 2. Validación en vivo de incompatibilidad entre SUBES y beca estatal antes de tramitar documentos.*
 
 ---
 

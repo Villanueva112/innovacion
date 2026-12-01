@@ -26,27 +26,45 @@
 
 ### C.2.1 Inicio y registro
 Presenta la propuesta de valor, métricas de cobertura (5 estados, 0 % venta de datos, 100 % verificado), acceso inmediato mediante **Modo Invitado** sin registro obligatorio, bloque transparente de **donaciones voluntarias** y modal opcional de correo para alertas (aviso LFPDPPP explícito).
-*Figura 1. Pantalla: inicio y registro (captura de `index.html#inicio`).*
+
+![Pantalla Inicio y Modo Invitado](assets/imagenes/mockups/c1_inicio.png)
+
+*Figura 1. Pantalla: inicio y registro (`index.html#inicio`).*
 
 ### C.2.2 Perfil del estudiante
 Formulario mínimo de elegibilidad sin datos sensibles: estado del sureste, tipo de plantel (público/privado), promedio aproximado y tipo de apoyo prioritario, guardado localmente en el navegador.
-*Figura 2. Pantalla: perfil del estudiante (captura de `index.html#perfil`).*
+
+![Pantalla Perfil del Estudiante](assets/imagenes/mockups/c2_perfil.png)
+
+*Figura 2. Pantalla: perfil del estudiante (`index.html#perfil`).*
 
 ### C.2.3 Becas compatibles
 Buscador por texto y filtros combinados (estado, apoyo, vigencia) con tarjetas de resumen, distintivo de *"Posible incompatibilidad"* frente a becas ya guardadas, fecha de última verificación humana y un bloque claramente etiquetado como **Anuncio contextual educativo sin rastreo personal**.
-*Figura 3. Pantalla: becas compatibles (captura de `index.html#becas`).*
+
+![Pantalla Explorador de Becas Verificadas](assets/imagenes/mockups/c3_becas.png)
+
+*Figura 3. Pantalla: becas compatibles (`index.html#becas`).*
 
 ### C.2.4 Detalle de la beca
 Ficha estructurada con requisitos en lenguaje sencillo, lista de documentos solicitados, enlace externo a la fuente oficial verificada, **semáforo determinista de compatibilidad** al pulsar *"Agregar a mis postulaciones"* y botón de 1 clic *"Reportar cambio o enlace caído"*.
-*Figura 4. Pantalla: detalle de la beca (captura de `index.html#detalle`).*
+
+![Pantalla Detalle y Alerta de Incompatibilidad](assets/imagenes/mockups/c4_detalle_incompatibilidad.png)
+
+*Figura 4. Pantalla: detalle de la beca y alerta de incompatibilidad (`index.html#incompatibilidad`).*
 
 ### C.2.5 Lista de documentos
 **Checklist documental reutilizable:** agrupa documentos base (CURP, INE, constancia, kardex, comprobantes) compartidos entre varias convocatorias guardadas, muestra etiquetas de *"Reutilizado en N beca(s)"*, alertas de vigencia reciente y barra de progreso en tiempo real.
-*Figura 5. Pantalla: lista de documentos (captura de `index.html#documentos`).*
+
+![Pantalla Checklist Documental Reutilizable](assets/imagenes/mockups/c5_documentos.png)
+
+*Figura 5. Pantalla: lista de documentos (`index.html#documentos`).*
 
 ### C.2.6 Alertas y seguimiento
 Calendario ordenado por días restantes con semáforo rojo/ámbar/verde, sección automática de **convocatorias cerradas/archivo próximo ciclo** y panel de **Curaduría sostenible** que recibe los reportes comunitarios.
-*Figura 6. Pantalla: alertas y seguimiento (captura de `index.html#alertas`).*
+
+![Pantalla Alertas y Panel de Curaduría](assets/imagenes/mockups/c6_alertas_curaduria.png)
+
+*Figura 6. Pantalla: alertas y seguimiento (`index.html#alertas`).*
 
 ---
 

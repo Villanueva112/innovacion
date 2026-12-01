@@ -13,7 +13,9 @@
 #### 3.1.2 Cómo funciona para el usuario
 El estudiante ingresa en **Modo Invitado** (Figura 1), configura opcionalmente su estado, plantel y promedio, y obtiene un catálogo filtrado con fecha de verificación visible. Al seleccionar una beca, revisa requisitos traducidos a lenguaje sencillo y pulsa *"Agregar a Mis Postulaciones"*. El sistema valida compatibilidad contra sus becas activas, genera su checklist documental reutilizable con barras de progreso y activa el calendario de vencimientos antes de redirigirlo al portal oficial correspondiente para completar su registro (flujos completos en Anexo D).
 
-*Figura 1. Vista principal de la solución y flujo de mockup navegable (ver capturas en Anexos C y E).*
+![Vista principal del prototipo navegable](assets/imagenes/mockups/c1_inicio.png)
+
+*Figura 1. Vista principal de la solución y flujo de mockup navegable (capturas completas en Anexos C y E).*
 
 #### 3.1.3 Evidencia de Design Thinking
 El diseño siguió las cinco etapas de *Design Thinking* (Anexo A), reconocidas por el Manual de Oslo (OECD & Eurostat, 2018, §4.15, §5.94–5.99) como capacidades formales de diseño para la innovación en servicios (Tabla 4).
@@ -46,21 +48,23 @@ El proyecto se ubica honestamente en **TRL 3–4**: cuenta con validación del p
 ### 3.3 Arquitectura y metodología
 
 #### 3.3.1 Arquitectura de software
-Se adopta una arquitectura de **monolito modular *serverless*** desacoplada en dos capas ligeras (Figura 2; detalle completo en Anexo B): una aplicación web SPA/PWA servida desde red de distribución de contenido (CDN) y una API *serverless* modular compuesta por seis módulos cohesivos (catálogo y filtros, motor determinista de compatibilidad, gestor de checklist, alertas y caducidad automática por *cron* diario, panel de curaduría/reportes y gestor de espacios contextuales sin rastreo), respaldados por una base de datos relacional PostgreSQL.
+Se adopta una arquitectura de **monolito modular *serverless*** desacoplada en dos capas ligeras (Figura 2; detalle completo en Anexo B): una aplicación web SPA/PWA servida desde red de distribución de contenido (CDN) y una API *serverless* modular compuesta por seis módulos cohesivos (catálogo y filtros, motor determinista de compatibilidad, gestor de checklist, alertas y caducidad automática por *cron* diario, panel de curaduría/reportes y gestor de espacios contextuales sin rastreo), respaldados por una base de datos relacional SQL gestionada.
 
-*Figura 2. Arquitectura general de la solución (diagramas C4, ER, secuencia y despliegue en Anexo B).*
+![Arquitectura general de la solución](assets/imagenes/diagramas/anexo_b_arquitectura.png)
+
+*Figura 2. Arquitectura general de la solución (diagramas C4, ER, secuencia y flujo interactivos en Anexos B y D).*
 
 #### 3.3.2 Stack tecnológico
 
 #### Tabla 5. Stack tecnológico seleccionado
 
-| Capa | Tecnología propuesta | Justificación técnica y financiera |
+| Capa | Tecnología propuesta | Servicio que brinda y justificación técnica/financiera |
 | :--- | :--- | :--- |
-| **Frontend (SPA/PWA)** | HTML5, CSS3, JavaScript modular / Astro o Vite ligero | Carga inicial < 300 KB, óptima para redes móviles en zonas rurales (ENDUTIH 2024) y alojamiento gratuito en CDN. |
-| **Backend / API** | Funciones Serverless Edge/Node (REST JSON) | Cero costo ocioso; escala automáticamente en picos semestrales de convocatorias sin administrar servidores 24/7. |
-| **Base de datos y Auth** | PostgreSQL gestionado (Supabase) | Integridad referencial para reglas de incompatibilidad y checklist; capa gratuita hasta 50,000 MAU. |
-| **Despliegue y Cron** | Cloudflare Pages / Vercel + Cron diario | Ancho de banda estático ilimitado y cierre automático diario de becas vencidas. |
-| **Alertas por correo** | Servicio SMTP transaccional (ej. Resend) | Envío exclusivo de recordatorios 30/15/7 días con consentimiento explícito (LFPDPPP). |
+| **Frontend (SPA/PWA)** | Aplicación web estándar ligera (HTML5, CSS3 y JS modular) | Se apoya en tecnologías web abiertas para ofrecer una interfaz *mobile-first* < 300 KB, rápida en redes móviles de baja conectividad (ENDUTIH 2024) y sin atadura a un *framework* específico. |
+| **Backend / API** | Monolito modular en ejecución *serverless* (API REST JSON) | Plataforma de cómputo bajo demanda que ejecuta únicamente las peticiones activas, evitando servidores ociosos 24/7 y escalando automáticamente en picos semestrales. |
+| **Base de datos y Auth** | Servicio gestionado de base de datos relacional SQL en la nube | Brinda persistencia estructurada, integridad referencial para reglas de incompatibilidad/checklist y autenticación opcional sin administrar motores propios en etapa inicial. |
+| **Despliegue y Cron** | Plataforma de alojamiento web estático con CDN y programador de tareas | Sirve archivos estáticos desde nodos cercanos al usuario con costo inicial mínimo y ejecuta diariamente la caducidad automática de becas vencidas. |
+| **Alertas por correo** | Servicio de mensajería transaccional en la nube (SMTP/API) | Gestiona la entrega confiable de recordatorios escalonados (30, 15 y 7 días) con consentimiento explícito del estudiante (LFPDPPP). |
 
 #### 3.3.3 Metodología de desarrollo
 Para la evolución hacia producto mínimo viable (TRL 5–7) se adopta **Scrum ligero** combinado con tablero **Kanban** para la curaduría continua: iteraciones (*sprints*) de dos semanas orientadas a entregables incrementales, pruebas de usabilidad y validación semestral de convocatorias, con cinco frentes de responsabilidad claramente asignados dentro del equipo.

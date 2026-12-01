@@ -1113,6 +1113,15 @@ renderBecas();
 renderDetalle();
 renderDocumentos();
 renderAlertas();
+
+const initialHash = window.location.hash.replace("#", "");
+if (initialHash === "incompatibilidad") {
+  state.selectedId = "subes-jef";
+  goScreen("detalle");
+  trySaveBeca("subes-jef");
+} else if (["inicio", "perfil", "becas", "detalle", "documentos", "alertas"].includes(initialHash)) {
+  goScreen(initialHash);
+}
 </script>
 </body>
 </html>

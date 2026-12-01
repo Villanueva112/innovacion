@@ -1,11 +1,13 @@
 ## 5. Impacto sostenible y mercado
 
 ### 5.1 Análisis de encuestas o entrevistas
-Para sustentar la propuesta sin fabricar datos cuantitativos ficticios, se formalizó el estudio cualitativo ejecutado durante la etapa *Empatizar* (Anexo G), consistente en reuniones virtuales semiestructuradas con estudiantes universitarios (`n = [PENDIENTE_N_ENTREVISTADOS]`) y triangulado con estadística oficial regional (SEP, CONEVAL, INEGI).
+Para sustentar la propuesta sin fabricar datos cuantitativos ficticios, se formalizó el estudio cualitativo ejecutado durante la etapa *Empatizar* (Anexo G), consistente en reuniones virtuales semiestructuradas con **24 estudiantes universitarios** (`n = 24`) y triangulado con estadística oficial regional (SEP, CONEVAL, INEGI).
 
-Los testimonios sintetizados en el Mapa de Empatía revelaron tres hallazgos convergentes: (1) el obstáculo principal no es la inexistencia de becas sino la **dispersión y asimetría informativa** (*"No sé dónde encontrar información confiable y actualizada"*); (2) la complejidad burocrática y el miedo al rechazo generan estrés que afecta el desempeño académico; y (3) los alumnos recurren a mecanismos improvisados como capturas de pantalla y notas de voz (*Figura 3*, síntesis de hallazgos cualitativos en Anexos A y G).
+Los testimonios sintetizados en el Mapa de Empatía revelaron tres hallazgos convergentes: (1) el obstáculo principal no es la inexistencia de becas sino la **dispersión y asimetría informativa** (*"No sé dónde encontrar información confiable y actualizada"*); (2) la complejidad burocrática y el miedo al rechazo generan estrés que afecta el desempeño académico; y (3) los alumnos recurren a mecanismos improvisados como capturas de pantalla y notas de voz (*Figura 3*, síntesis de hallazgos regionales y cualitativos en Anexos A y G).
 
-*Figura 3. Síntesis visual de hallazgos cualitativos y necesidades detectadas (ver detalle en Anexos A y G).*
+![Indicadores regionales del sureste: pobreza, conectividad y matrícula](assets/imagenes/graficas/grafica_sureste_indicadores.png)
+
+*Figura 3. Radiografía regional del sureste que contextualiza el estudio cualitativo (ver detalle en Anexos A y G).*
 
 ### 5.2 Impacto del proyecto
 

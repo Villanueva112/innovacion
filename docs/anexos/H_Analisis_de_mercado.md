@@ -65,17 +65,21 @@
 
 ## H.4 Estimación de costos e ingresos
 
-*(Tipo de cambio de referencia conservador: $20 MXN = $1 USD; proyecciones ilustrativas basadas en tarifas vigentes de Cloudflare Pages/Vercel, Supabase y rangos promedio de AdSense México).*
+*(Tipo de cambio de referencia conservador: $20 MXN = $1 USD; proyecciones ilustrativas basadas en tarifas estándar de plataformas de alojamiento estático con CDN, bases relacionales SQL gestionadas en la nube y rangos promedio de publicidad contextual en México).*
 
 ### Tabla 5. Proyección inicial por etapas (Piloto vs. Escala Regional)
 
 | Concepto | Piloto Meses 1–3 (Yucatán) | Escala Meses 4–12 (5 estados) | Supuesto y fuente |
 | :--- | :---: | :---: | :--- |
-| **Costo: Hosting CDN / Edge** | $0 MXN | $0 – $400 MXN | Cloudflare Pages / Vercel capa gratuita en piloto; escalamiento ligero en picos. |
-| **Costo: Base de datos y correo** | $0 – $200 MXN | $500 – $900 MXN | Supabase Free Tier (hasta 50k MAU) → Plan Pro ($25 USD) + SMTP transaccional. |
+| **Costo: Hosting web estático y CDN** | $0 MXN | $0 – $400 MXN | Plataforma de despliegue web estático con CDN global en nivel inicial sin costo; escalamiento ligero en picos. |
+| **Costo: Base de datos SQL y correo** | $0 – $200 MXN | $500 – $900 MXN | Servicio gestionado de BD relacional SQL en nivel inicial (hasta ~50k usuarios/mes) → plan de pago estándar + servicio de correo transaccional. |
 | **Costo: Dominio y reserva operativa** | $300 MXN | $500 MXN | Prorrateo anual de dominio `.mx`/`.com` (~$300 MXN/año) y mantenimiento menor. |
 | **Total costos técnicos fijos/mes** | **~$300 MXN** | **~$1,400 – $1,800 MXN** | Infraestructura *serverless* sin servidores dedicados 24/7. |
 | **Ingreso: Anuncios contextuales** | $400 – $600 MXN | $1,500 – $3,000 MXN | Piloto ~5k alumnos (~25k vistas × $1.20 USD CPM) → Escala ~25k–50k alumnos. |
 | **Ingreso: Patrocinios privados/RSE** | $0 MXN | $8,000 – $14,000 MXN | Activado en Mes 4 tras tracción: 3–4 aliados privados ($2,500–$3,500 MXN/mes c/u). |
 | **Ingreso: Donaciones voluntarias** | $100 – $300 MXN | $800 – $1,500 MXN | Aportación voluntaria estimada (~1–2 % de usuarios recurrentes o egresados). |
 | **Total ingresos estimados/mes** | **~$500 – $900 MXN** | **~$10,300 – $18,500 MXN** | **Cubre 100 % de infraestructura desde el piloto y financia curaduría desde el Mes 4.** |
+
+![Gráfica comparativa de costos serverless e ingresos de 3 capas](assets/imagenes/graficas/grafica_modelo_financiero.png)
+
+*Figura 1. Proyección mensual de costos serverless frente al modelo de ingresos de 3 capas (MXN).*

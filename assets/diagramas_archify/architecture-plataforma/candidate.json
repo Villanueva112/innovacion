@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura Modular Serverless de la Plataforma",
+    "locale": "es",
+    "output": "assets/diagramas_archify/architecture-plataforma/arquitectura_plataforma.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "aliados", "type": "external", "icon": "briefcase", "label": "Aliados Públicos", "sublabel": "UADY / Difusión no monetaria", "pos": [40, 75], "size": [165, 64] },
+    { "id": "estudiantes", "type": "external", "icon": "person", "label": "Estudiantes", "sublabel": "Móvil y web (5 estados)", "pos": [40, 220], "size": [165, 64] },
+    { "id": "patrocinadores", "type": "external", "icon": "briefcase", "label": "Patrocinadores RSE", "sublabel": "Anuncio contextual (Mes 4+)", "pos": [40, 365], "size": [165, 64] },
+    { "id": "cdn", "type": "frontend", "label": "Alojamiento + CDN", "sublabel": "Web SPA/PWA < 300 KB", "pos": [325, 220], "size": [165, 64] },
+    { "id": "db", "type": "database", "label": "BD Relacional SQL", "sublabel": "Servicio gestionado", "pos": [600, 75], "size": [180, 64], "tag": "LFPDPPP mínimo" },
+    { "id": "api", "type": "backend", "label": "Monolito Modular", "sublabel": "Ejecución serverless", "pos": [600, 220], "size": [180, 68], "tag": "Filtros + Checklist" },
+    { "id": "cron", "type": "messagebus", "icon": "clock", "label": "Programador Diario", "sublabel": "Caducidad automática", "pos": [600, 365], "size": [180, 64] },
+    { "id": "portales", "type": "external", "icon": "cloud", "label": "Portales Oficiales", "sublabel": "SUBES, SEGEY, Fundaciones", "pos": [910, 110], "size": [175, 64] },
+    { "id": "correo", "type": "cloud", "icon": "messagebus", "label": "Correo en la Nube", "sublabel": "Alertas SMTP/API opt-in", "pos": [910, 340], "size": [175, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Plataforma en la Nube (Bajo Costo Serverless)", "wraps": ["cdn", "db", "api", "cron"] }
+  ],
+  "connections": [
+    { "id": "c1", "from": "estudiantes", "to": "cdn", "label": "HTTPS", "variant": "emphasis" },
+    { "id": "c2", "from": "aliados", "to": "api", "label": "Alta convocatorias", "variant": "dashed", "fromSide": "right", "toSide": "top" },
+    { "id": "c3", "from": "patrocinadores", "to": "cdn", "label": "Espacio ético", "variant": "dashed", "fromSide": "right", "toSide": "bottom" },
+    { "id": "c4", "from": "cdn", "to": "api", "label": "API JSON", "variant": "emphasis" },
+    { "id": "c5", "from": "api", "to": "db", "label": "SQL", "fromSide": "top", "toSide": "bottom" },
+    { "id": "c6", "from": "cron", "to": "api", "label": "Cierre diario", "fromSide": "top", "toSide": "bottom" },
+    { "id": "c7", "from": "api", "to": "portales", "label": "Enlace oficial", "variant": "security", "fromSide": "right", "toSide": "left" },
+    { "id": "c8", "from": "cron", "to": "correo", "label": "Avisos 30/15/7d", "variant": "dashed", "fromSide": "right", "toSide": "left" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Independencia de Proveedor", "items": ["Web estática sobre CDN sin dependencias pesadas", "Monolito modular serverless sin servidores ociosos 24/7"] },
+    { "dot": "emerald", "title": "Sostenibilidad Operativa", "items": ["Caducidad diaria automática cierra becas vencidas", "Curaduría humana verifica fuentes .gob.mx / .edu.mx"] },
+    { "dot": "rose", "title": "Privacidad LFPDPPP", "items": ["Cero rastreo conductual en anuncios contextuales", "Modo invitado sin almacenar documentos sensibles"] }
+  ]
+}

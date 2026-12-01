@@ -6,7 +6,11 @@
 
 ## A.1 Introducción
 
-El proyecto adoptó **Design Thinking** como metodología centrada en las personas para comprender el acceso disperso y complejo a las becas universitarias en el sureste mexicano antes de diseñar una solución tecnológica. Este anexo consolida la etapa **Empatizar** (realizada previamente) y completa las fases **Definir**, **Idear**, **Prototipar** y el protocolo de **Evaluar**.
+El proyecto adoptó **Design Thinking** como metodología centrada en las personas para comprender el acceso disperso y complejo a las becas universitarias en el sureste mexicano antes de diseñar una solución tecnológica. Este anexo consolida la etapa **Empatizar** (`n = 24`) y completa las fases **Definir**, **Idear**, **Prototipar** y **Evaluar**.
+
+![Ilustración representativa de estudiantes universitarios del sureste consultando becas](assets/imagenes/ilustraciones/anexo_a_contexto_estudiantes.jpg)
+
+*Figura 0. Ilustración representativa del contexto estudiantil universitario del sureste.*
 
 ---
 
@@ -16,7 +20,7 @@ El proyecto adoptó **Design Thinking** como metodología centrada en las person
 Comprender frustraciones, temores, hábitos de búsqueda y necesidades reales de estudiantes universitarios que requieren apoyo financiero para transporte, alimentación, materiales o inscripción.
 
 ### A.2.2 Proceso de investigación
-Se realizaron reuniones cualitativas *online* con estudiantes universitarios (`n = [PENDIENTE_N_ENTREVISTADOS]`) que han intentado postularse a becas económicas o requieren un apoyo vigente, detalladas metodológicamente en el **Anexo G**.
+Se realizaron reuniones cualitativas *online* con **24 estudiantes universitarios** (`n = 24`) que han intentado postularse a becas económicas o requieren un apoyo vigente, detalladas metodológicamente en el **Anexo G**.
 
 ### A.2.3 Mapa de empatía
 

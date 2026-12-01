@@ -35,7 +35,7 @@ Esto encaja exactamente en la definición del **Manual de Oslo (2018, §3.30–3
 ## 3. ¿Es viable técnica y operativamente? (La trampa oculta y su solución)
 
 ### Viabilidad Técnica: Muy Alta
-Un sitio estático/SPA ligero (ej. Cloudflare Pages / Vercel) + base relacional gestionada en capa gratuita/baja (Supabase PostgreSQL) cuesta **~$1 a $5 USD/mes en piloto** y **~$30 a $50 USD/mes** a escala de 5 estados (hasta decenas de miles de usuarios mensuales). No hay deuda técnica compleja ni dependencia de GPUs o APIs de IA de pago.
+Una aplicación web estática/SPA ligera alojada en una plataforma con red de distribución de contenido (CDN), acoplada a una API *serverless* y a un servicio gestionado de base de datos relacional SQL en la nube en planes iniciales gratuitos o de bajo consumo, cuesta **~$1 a $5 USD/mes en piloto** y **~$30 a $50 USD/mes** a escala de 5 estados (hasta decenas de miles de usuarios mensuales). No hay deuda técnica compleja ni dependencia de GPUs o APIs de IA de pago.
 
 ### Viabilidad Operativa: El riesgo real NO es el servidor, es la *curaduría*
 El punto débil de cualquier catálogo curado manualmente es que las fechas caduquen y el usuario pierda la confianza. Para que el jurado vea madurez operativa real, el diseño contempla **4 mecanismos de sostenibilidad operativa**:

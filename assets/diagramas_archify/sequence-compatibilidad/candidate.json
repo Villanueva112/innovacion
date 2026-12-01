@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Secuencia: Búsqueda, Compatibilidad y Alerta Temprana",
+    "locale": "es",
+    "output": "assets/diagramas_archify/sequence-compatibilidad/secuencia_compatibilidad.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "est", "type": "external", "icon": "person", "label": "Estudiante", "sublabel": "Modo invitado o cuenta" },
+    { "id": "web", "type": "frontend", "label": "Web App", "sublabel": "SPA/PWA ligera" },
+    { "id": "api", "type": "backend", "label": "API Serverless", "sublabel": "Monolito modular" },
+    { "id": "motor", "type": "security", "label": "Compatibilidad", "sublabel": "Reglas deterministas" },
+    { "id": "db", "type": "database", "label": "BD SQL", "sublabel": "Servicio gestionado" }
+  ],
+  "segments": [
+    { "from": 145, "to": 270, "label": "1. Búsqueda filtrada" },
+    { "from": 280, "to": 400, "label": "2. Validación de compatibilidad" },
+    { "from": 410, "to": 510, "label": "3. Checklist y fuente oficial" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "est", "to": "web", "y": 160, "label": "Aplica filtros (Estado, Promedio)", "variant": "default" },
+    { "id": "m2", "from": "web", "to": "api", "y": 192, "label": "GET /convocatorias?vigencia=abierta", "variant": "emphasis" },
+    { "id": "m3", "from": "api", "to": "db", "y": 224, "label": "Consulta vigentes y fecha_verificacion", "variant": "default" },
+    { "id": "m4", "from": "db", "to": "web", "y": 258, "label": "Catálogo normalizado", "variant": "return" },
+    { "id": "m5", "from": "est", "to": "web", "y": 292, "label": "Pulsa Agregar a Mis Postulaciones", "variant": "default" },
+    { "id": "m6", "from": "web", "to": "api", "y": 324, "label": "POST /validar-compatibilidad", "variant": "emphasis" },
+    { "id": "m7", "from": "api", "to": "motor", "y": 356, "label": "Cruza REGLA_INCOMPATIBILIDAD", "variant": "security" },
+    { "id": "m8", "from": "motor", "to": "web", "y": 390, "label": "Compatible o Alerta de conflicto", "variant": "return" },
+    { "id": "m9", "from": "api", "to": "db", "y": 424, "label": "Guarda checklist reutilizable y alertas", "variant": "dashed" },
+    { "id": "m10", "from": "web", "to": "est", "y": 460, "label": "Muestra avance documental y enlace oficial", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "web", "from": 160, "to": 468, "type": "frontend" },
+    { "participant": "api", "from": 190, "to": 432, "type": "backend" },
+    { "participant": "motor", "from": 352, "to": 394, "type": "security" },
+    { "participant": "db", "from": 220, "to": 262, "type": "database" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "Cero Alucinaciones", "items": ["Validación 100 % determinista sobre reglas oficiales en BD", "Advierte duplicidad antes de iniciar trámite"] },
+    { "dot": "emerald", "title": "Economía de Trámites", "items": ["Reutiliza documentos base en múltiples postulaciones", "Enlaza siempre a la fuente oficial verificada"] }
+  ]
+}

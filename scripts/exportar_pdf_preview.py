@@ -97,6 +97,18 @@ def md_to_html(md_text: str) -> str:
             title = "Diagrama técnico (esquema estructural):" if lang.lower() == "mermaid" else f"Bloque {html.escape(lang)}:"
             out.append(f'<div class="diagram-box"><strong>{title}</strong><br>' + "<br>".join(clean_lines) + "</div>")
             continue
+        m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", s)
+        if m_img:
+            alt = html.escape(m_img.group(1).strip())
+            img_path = ROOT / m_img.group(2).strip()
+            if img_path.exists():
+                out.append(
+                    f'<figure style="margin:6pt 0 8pt;text-align:center;page-break-inside:avoid;">'
+                    f'<img src="{img_path.as_uri()}" alt="{alt}" style="max-width:100%;max-height:11cm;object-fit:contain;border:1px solid #E2E8F0;border-radius:4pt;">'
+                    f'</figure>'
+                )
+            i += 1
+            continue
         if s.startswith("|") and "|" in s[1:]:
             rows = []
             while i < len(lines) and lines[i].strip().startswith("|"):

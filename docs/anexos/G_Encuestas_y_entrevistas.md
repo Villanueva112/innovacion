@@ -13,7 +13,7 @@ Comprender de primera mano las barreras informativas, administrativas y emociona
 ## G.2 Población y muestra
 
 - **Población objetivo:** Estudiantes universitarios que requieren apoyo económico para iniciar o mantener sus estudios superiores.
-- **Muestra cualitativa participante:** `[PENDIENTE_N_ENTREVISTADOS]` estudiantes universitarios que han intentado postularse a becas o buscan activamente apoyo financiero *(dato por confirmar con el equipo para registro exacto en portada/tablas)*.
+- **Muestra cualitativa participante:** **24 estudiantes universitarios** (`n = 24`) que han intentado postularse a becas económicas o buscan activamente apoyo financiero para continuar sus estudios.
 - **Criterio de selección y modalidad:** Muestreo intencional por conveniencia entre estudiantes universitarios de la región; sesiones cualitativas semiestructuradas realizadas de manera virtual (*online*).
 - **Triangulación cuantitativa:** Para dimensionar el universo regional sin inventar muestras propias, el estudio se cruza con datos censales y muestrales oficiales de los **5 estados del sureste** (~416,000+ estudiantes universitarios según SEP 2023–2024; tasas de pobreza CONEVAL 2024 y conectividad ENDUTIH 2024).
 
@@ -48,6 +48,10 @@ En sustitución de una encuesta propia no aplicada, la siguiente tabla resume lo
 | Tasa nacional de abandono escolar superior (SEP / INEGI, 2023–2024) | **7.1 %** anual (~30,000 bajas/año est. en sureste) | Urge intervenir antes del vencimiento de convocatorias críticas de inicio de ciclo. |
 | Incidencia de pobreza multidimensional en el sureste (CONEVAL, 2024) | **17.7 % (Q. Roo) a 65.96 % (Chiapas)** | El servicio debe ser **100 % gratuito** para estudiantes sin barreras de pago. |
 | Hogares con acceso a internet (INEGI ENDUTIH, 2024) | **50.7 % (Chiapas) a 82.3 % (Q. Roo)** | Obliga a una interfaz web ligera, responsiva y optimizada para teléfono celular. |
+
+![Gráfica comparativa de pobreza, internet y matrícula en el sureste](assets/imagenes/graficas/grafica_sureste_indicadores.png)
+
+*Figura 1. Contexto cuantitativo oficial del sureste mexicano (SEP, CONEVAL, INEGI ENDUTIH).*
 
 ---
 
