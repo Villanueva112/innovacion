@@ -1,0 +1,46 @@
+# Configuración central del proyecto — Equipo Munin (Sureste Innova 2026)
+
+equipo:
+  nombre: "Equipo Munin"
+  integrantes:
+    - nombre: "Braulio Samuel Cuevas García"
+      frente: "Frente A — Experiencia y diseño (Design Thinking, mockups, flujos, validación)"
+    - nombre: "Mauricio Dzay Villanueva"
+      frente: "Frente B — Ingeniería y arquitectura (arquitectura, stack, prototipo navegable, factibilidad)"
+    - nombre: "Capi Madera De Regil"
+      frente: "Frente C — Investigación y PI (datos regionales, ODS, estado de la técnica, patentes, marcas, TRL)"
+    - nombre: "Jareth Jaziel Moo Pan"
+      frente: "Frente D — Impacto y negocio (evidencia cualitativa, KPIs, FODA, CANVAS, estimación financiera)"
+    - nombre: "Martín Jesús Pool Chuc"
+      frente: "Frente E — Integración documental y pitch (propuesta maestra, estilo Word/PDF, roadmap, guiones)"
+
+proyecto:
+  nombre_comercial: "[PENDIENTE_NOMBRE_COMERCIAL]"
+  candidatos_nombre:
+    - nombre: "BecaSur"
+      enfoque: "Recomendada — identidad directa de becas + sureste mexicano"
+    - nombre: "RutaBeca"
+      enfoque: "Enfocada en acompañamiento paso a paso y escalabilidad nacional"
+    - nombre: "KaanBeca"
+      enfoque: "Identidad regional peninsular/maya con alta diferenciación fonética"
+  titulo_convocatoria: "Propuesta final: acceso a becas universitarias"
+  convocatoria: "Convocatoria Sureste Innova: Ingeniería para el Desarrollo Sostenible"
+  area_tematica: "Inclusión Social y Bienestar Comunitario"
+  ods_principales:
+    - "ODS 4: Educación de calidad (Meta 4.3)"
+    - "ODS 10: Reducción de las desigualdades (Meta 10.2)"
+  alcance_geografico: "Región Sureste de México (Yucatán, Campeche, Quintana Roo, Tabasco y Chiapas) — Piloto inicial en Yucatán"
+  trl_declarado: "TRL 3–4"
+  modelo_negocio: "Freemium social 100% gratuito para estudiantes (anuncios contextuales no intrusivos + patrocinios educativos/institucionales + donaciones voluntarias)"
+
+portada:
+  institucion: "[Nombre de la institución]"
+  facultad_carrera: "[Facultad o carrera]"
+  asignatura: "[Nombre de la asignatura]"
+  docente: "[Nombre del docente]"
+  ciudad_estado: "[Ciudad, estado]"
+  fecha: "diciembre de 2026"
+
+evidencia_cualitativa:
+  num_entrevistados_empatizar: "[PENDIENTE_N_ENTREVISTADOS]"
+  modalidad: "Reuniones cualitativas en línea con estudiantes universitarios"
