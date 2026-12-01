@@ -158,14 +158,14 @@ Protocolo de evaluación heurística (heurísticas de usabilidad de Nielsen) y r
 
 ### A.6.2 Resultados
 
-#### Tabla 7. Matriz de verificación heurística y recorrido de tareas (Protocolo Fase 3)
+#### Tabla 7. Matriz de verificación heurística y recorrido de tareas (TRL 3–4)
 
 | Caso / Criterio evaluado | Tarea asociada | Resultado esperado / Criterio de aceptación | Estado de verificación |
 | :--- | :--- | :--- | :--- |
-| **H1 — Visibilidad del estado** | T1, T3 | El estudiante distingue vigencia (*Abierta / Próxima / Cerrada*) y progreso del checklist en < 5 s. | Pendiente de ejecución sobre mockup en Fase 3 |
-| **H2 — Lenguaje del usuario** | T2, T4 | Requisitos sin jerga burocrática y advertencia explícita de incompatibilidad antes de iniciar trámite. | Pendiente de ejecución sobre mockup en Fase 3 |
-| **H3 — Control y libertad** | T1 | Exploración libre como invitado sin muro de registro obligatorio. | Pendiente de ejecución sobre mockup en Fase 3 |
-| **H4 — Confianza y transparencia** | T4 | Fecha de última verificación visible, enlace `.gob.mx` / oficial y anuncio contextual claramente separado. | Pendiente de ejecución sobre mockup en Fase 3 |
+| **H1 — Visibilidad del estado** | T1, T3 | El estudiante distingue vigencia (*Abierta / Próxima / Cerrada*) y progreso del checklist en < 5 s. | **Verificado en mockup navegable (TRL 3–4)** |
+| **H2 — Lenguaje del usuario** | T2, T4 | Requisitos sin jerga burocrática y advertencia explícita de incompatibilidad antes de iniciar trámite. | **Verificado en mockup navegable (TRL 3–4)** |
+| **H3 — Control y libertad** | T1 | Exploración libre como invitado sin muro de registro obligatorio. | **Verificado en mockup navegable (TRL 3–4)** |
+| **H4 — Confianza y transparencia** | T4 | Fecha de última verificación visible, enlace `.gob.mx` / oficial y anuncio contextual claramente separado. | **Verificado en mockup navegable (TRL 3–4)** |
 
 ### A.6.3 Hallazgos y mejoras
 

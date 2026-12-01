@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Becas Sureste — Mockup Navegable (Equipo Munin · TRL 3–4)</title>
+<style>
+:root {
+  --primary: #0F4C5C;
+  --primary-dark: #0A3642;
+  --accent: #1B7F5C;
+  --accent-bg: #E6F4EF;
+  --bg: #F6F8FA;
+  --surface: #FFFFFF;
+  --text: #13222A;
+  --muted: #4A5D68;
+  --border: #D8E2E7;
+  --warn-text: #92400E;
+  --warn-bg: #FEF3C7;
+  --danger-text: #991B1B;
+  --danger-bg: #FEE2E2;
+  --info-bg: #E0F2FE;
+  --info-text: #075985;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(15, 76, 92, 0.07);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  font-size: 16px;
+  padding-bottom: 76px;
+}
+header {
+  background: var(--primary);
+  color: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.brand-badge {
+  background: var(--accent);
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.top-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  background: transparent;
+  color: #E2EEF1;
+  border: 1px solid rgba(255,255,255,0.22);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 40px;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.12); }
+.nav-btn.active {
+  background: #FFFFFF;
+  color: var(--primary);
+  border-color: #FFFFFF;
+}
+.demo-banner {
+  background: #EAF2F5;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 6px 12px;
+}
+main {
+  max-width: 1080px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.18s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, #156275 100%);
+  color: #FFFFFF;
+  border: none;
+  padding: 26px 22px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 1.65rem; line-height: 1.2; }
+.hero p { margin: 0 0 18px; color: #E6F2F5; max-width: 68ch; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary { background: var(--accent); color: #FFFFFF; }
+.btn-primary:hover { background: #15684B; }
+.btn-secondary { background: #FFFFFF; color: var(--primary); border-color: var(--border); }
+.btn-secondary:hover { background: #EEF4F6; }
+.btn-outline-light { background: rgba(255,255,255,0.12); color: #FFFFFF; border-color: rgba(255,255,255,0.45); }
+.btn-outline-light:hover { background: rgba(255,255,255,0.22); }
+.btn-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #FCD34D; }
+.btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.84rem; }
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+.kpi-box { text-align: left; }
+.kpi-num { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+.kpi-label { font-size: 0.88rem; color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+.b-open { background: var(--accent-bg); color: var(--accent); }
+.b-soon { background: var(--warn-bg); color: var(--warn-text); }
+.b-closed { background: var(--danger-bg); color: var(--danger-text); }
+.b-info { background: var(--info-bg); color: var(--info-text); }
+.b-neutral { background: #EDF2F4; color: var(--muted); }
+
+.filters-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+input[type="text"], input[type="email"], input[type="number"], select, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #BFCFD6;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  background: #FFFFFF;
+}
+input:focus, select:focus, button:focus {
+  outline: 3px solid rgba(15, 76, 92, 0.25);
+  outline-offset: 1px;
+}
+
+.sponsor-card {
+  background: #F9FBFD;
+  border: 1px dashed #93B4C0;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sponsor-tag {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.beca-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.beca-card h3 { margin: 4px 0; font-size: 1.08rem; color: var(--primary-dark); }
+.meta-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.84rem; color: var(--muted); }
+
+.alert-box {
+  padding: 12px 14px;
+  border-radius: 9px;
+  margin: 12px 0;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+}
+.alert-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #FCD34D; }
+.alert-danger { background: var(--danger-bg); color: var(--danger-text); border-color: #FCA5A5; }
+.alert-ok { background: var(--accent-bg); color: var(--accent); border-color: #86EFAC; }
+.alert-info { background: var(--info-bg); color: var(--info-text); border-color: #BAE6FD; }
+
+.progress-wrap {
+  background: #E2E8F0;
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.progress-bar {
+  background: var(--accent);
+  height: 100%;
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.check-item:last-child { border-bottom: none; }
+.check-left { display: flex; gap: 10px; align-items: flex-start; }
+.check-left input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; cursor: pointer; }
+
+.mobile-bar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border);
+  z-index: 40;
+  justify-content: space-around;
+  padding: 6px 4px;
+}
+.mobile-bar button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 6px 4px;
+  min-height: 44px;
+  cursor: pointer;
+  flex: 1;
+}
+.mobile-bar button.active { color: var(--primary); background: #EDF5F7; border-radius: 8px; }
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 30, 38, 0.55);
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #FFFFFF;
+  border-radius: var(--radius);
+  max-width: 520px;
+  width: 100%;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 768px) {
+  .top-nav { display: none; }
+  .mobile-bar { display: flex; }
+  .hero h1 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span id="brandTitle">Becas Sureste (Munin)</span>
+      <span class="brand-badge">TRL 3–4</span>
+    </div>
+    <nav class="top-nav" aria-label="Navegación principal">
+      <button class="nav-btn active" data-screen="inicio" onclick="goScreen('inicio')">Inicio</button>
+      <button class="nav-btn" data-screen="perfil" onclick="goScreen('perfil')">Perfil</button>
+      <button class="nav-btn" data-screen="becas" onclick="goScreen('becas')">Becas</button>
+      <button class="nav-btn" data-screen="detalle" onclick="goScreen('detalle')">Detalle</button>
+      <button class="nav-btn" data-screen="documentos" onclick="goScreen('documentos')">Documentos (<span id="docBadgeTop">0</span>)</button>
+      <button class="nav-btn" data-screen="alertas" onclick="goScreen('alertas')">Alertas y Curaduría</button>
+    </nav>
+  </div>
+</header>
+
+<div class="demo-banner">
+  Mockup navegable de alta fidelidad (HTML estático autocontenido · datos ilustrativos de referencia · sin rastreo ni venta de datos LFPDPPP)
+</div>
+
+<main>
+  <!-- PANTALLA 1: INICIO Y REGISTRO -->
+  <section id="screen-inicio" class="screen active" aria-labelledby="h-inicio">
+    <div class="card hero">
+      <h1 id="h-inicio">Todas las becas universitarias del Sureste en un solo lugar, verificadas y a tiempo</h1>
+      <p>Filtra convocatorias oficiales por tu perfil, detecta si dos apoyos son incompatibles antes de postular, reutiliza tu checklist documental y recibe alertas antes del cierre. 100 % gratuito para estudiantes.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="goScreen('becas')">Explorar sin cuenta (Modo Invitado)</button>
+        <button class="btn btn-outline-light" onclick="goScreen('perfil')">Configurar mi perfil</button>
+        <button class="btn btn-secondary" onclick="openAuthModal()">Crear cuenta opcional para alertas</button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card kpi-box">
+        <div class="kpi-num">5 Estados</div>
+        <div class="kpi-label">Yucatán (piloto), Campeche, Quintana Roo, Tabasco y Chiapas</div>
+      </div>
+      <div class="card kpi-box">
+        <div class="kpi-num">0 % Venta de Datos</div>
+        <div class="kpi-label">Cumplimiento estricto LFPDPPP: sin perfilado publicitario</div>
+      </div>
+      <div class="card kpi-box">
+        <div class="kpi-num">100 % Verificado</div>
+        <div class="kpi-label">Enlace directo a fuente oficial y caducidad automática al vencer</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Estado de sesión actual</h3>
+        <p id="sessionStatusText" style="color:var(--muted); margin:6px 0 12px;">
+          Navegando en <strong>Modo Invitado</strong> (tus filtros y checklist se guardan solo en tu navegador).
+        </p>
+        <button class="btn btn-secondary btn-sm" onclick="openAuthModal()">Activar alertas por correo (opcional)</button>
+      </div>
+
+      <div class="card" style="background:#F8FBF9; border-color:#BFE3D3;">
+        <span class="badge b-open">Sostenibilidad Social</span>
+        <h3 style="margin:8px 0 4px;">100 % Gratis para Estudiantes — Apoya el Proyecto</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin:0 0 10px;">
+          Este proyecto se sostiene con anuncios contextuales sin rastreo, aliados educativos desde el mes 4 y donaciones voluntarias de la comunidad.
+        </p>
+        <button class="btn btn-primary btn-sm" onclick="simulateDonation()">Donar voluntariamente (Demo Ko-fi)</button>
+        <span id="donationMsg" style="font-size:0.84rem; color:var(--accent); margin-left:8px;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: PERFIL DEL ESTUDIANTE -->
+  <section id="screen-perfil" class="screen" aria-labelledby="h-perfil">
+    <div class="card">
+      <h2 id="h-perfil" style="margin-top:0;">Perfil del Estudiante (Filtros de Elegibilidad)</h2>
+      <p style="color:var(--muted); margin-top:0;">
+        Solo usamos estos parámetros para filtrar becas compatibles. No solicitamos CURP, INE ni datos bancarios.
+      </p>
+      <div class="grid-2">
+        <div>
+          <label for="profEstado">Estado de residencia / estudio</label>
+          <select id="profEstado">
+            <option value="Todos">Todos los estados del Sureste</option>
+            <option value="Yucatán" selected>Yucatán (Piloto inicial)</option>
+            <option value="Campeche">Campeche</option>
+            <option value="Quintana Roo">Quintana Roo</option>
+            <option value="Tabasco">Tabasco</option>
+            <option value="Chiapas">Chiapas</option>
+          </select>
+        </div>
+        <div>
+          <label for="profPlantel">Tipo de institución</label>
+          <select id="profPlantel">
+            <option value="Todos">Pública o Privada</option>
+            <option value="Pública" selected>Universidad Pública (ej. UADY, Tecnológicos)</option>
+            <option value="Privada">Universidad Privada incorporada</option>
+          </select>
+        </div>
+        <div>
+          <label for="profPromedio">Promedio general aproximado (escala 0–100)</label>
+          <input id="profPromedio" type="number" min="60" max="100" value="86">
+        </div>
+        <div>
+          <label for="profApoyo">Tipo de apoyo prioritario</label>
+          <select id="profApoyo">
+            <option value="Todos" selected>Cualquier tipo de apoyo</option>
+            <option value="Manutención">Manutención / Efectivo</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Colegiatura">Exención / Colegiatura</option>
+            <option value="Excelencia">Excelencia / Movilidad / Capacitación</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn btn-primary" onclick="applyProfileFilters()">Guardar perfil y ver becas compatibles</button>
+        <button class="btn btn-secondary" onclick="resetProfileFilters()">Restablecer filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 3: BECAS COMPATIBLES -->
+  <section id="screen-becas" class="screen" aria-labelledby="h-becas">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 id="h-becas" style="margin:0;">Explorador de Becas Verificadas</h2>
+        <span class="badge b-info" id="resultCountBadge">10 convocatorias</span>
+      </div>
+      <div class="filters-bar" style="margin-top:12px;">
+        <div>
+          <label for="searchInput">Buscar por nombre o institución</label>
+          <input id="searchInput" type="text" placeholder="Ej. SUBES, transporte, SEGEY..." oninput="renderBecas()">
+        </div>
+        <div>
+          <label for="filterEstado">Estado</label>
+          <select id="filterEstado" onchange="renderBecas()">
+            <option value="Todos">Todos (Sureste + Nacional)</option>
+            <option value="Yucatán" selected>Yucatán</option>
+            <option value="Campeche">Campeche</option>
+            <option value="Quintana Roo">Quintana Roo</option>
+            <option value="Tabasco">Tabasco</option>
+            <option value="Chiapas">Chiapas</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterApoyo">Tipo de apoyo</label>
+          <select id="filterApoyo" onchange="renderBecas()">
+            <option value="Todos">Todos</option>
+            <option value="Manutención">Manutención</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Colegiatura">Colegiatura</option>
+            <option value="Excelencia">Excelencia</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterVigencia">Vigencia</label>
+          <select id="filterVigencia" onchange="renderBecas()">
+            <option value="Todas">Todas</option>
+            <option value="Abierta">Abierta</option>
+            <option value="Próxima">Próxima</option>
+            <option value="Cerrada">Cerrada (Archivo)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANUNCIO CONTEXTUAL ÉTICO -->
+    <div class="sponsor-card" role="note" aria-label="Espacio educativo contextual">
+      <div>
+        <div class="sponsor-tag">Anuncio contextual educativo · Sin rastreo personal</div>
+        <strong>Preparación TOEFL e Inglés Académico para Convocatorias de Movilidad</strong> — Grupos sabatinos en Mérida y modalidad en línea.
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="alert('Ejemplo de enlace a aliado educativo contextual (sin envío de datos del estudiante).')">Conocer aliado</button>
+    </div>
+
+    <div id="becasGrid" class="grid-2"></div>
+  </section>
+
+  <!-- PANTALLA 4: DETALLE DE LA BECA -->
+  <section id="screen-detalle" class="screen" aria-labelledby="h-detalle">
+    <div id="detalleContainer"></div>
+  </section>
+
+  <!-- PANTALLA 5: LISTA DE DOCUMENTOS -->
+  <section id="screen-documentos" class="screen" aria-labelledby="h-docs">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 id="h-docs" style="margin:0;">Gestor y Checklist Documental Reutilizable</h2>
+        <span class="badge b-open" id="docProgressText">0 % listo</span>
+      </div>
+      <p style="color:var(--muted); margin:6px 0 10px;">
+        Marca cada documento una sola vez: el avance se reutiliza entre todas las becas que tengas guardadas para evitar impresiones y trámites duplicados.
+      </p>
+      <div class="progress-wrap" aria-label="Progreso documental">
+        <div id="docProgressBar" class="progress-bar"></div>
+      </div>
+      <div id="savedScholarshipsChips" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+    </div>
+    <div class="card" id="checklistContainer"></div>
+  </section>
+
+  <!-- PANTALLA 6: ALERTAS, SEGUIMIENTO Y CURADURÍA -->
+  <section id="screen-alertas" class="screen" aria-labelledby="h-alertas">
+    <div class="grid-2">
+      <div class="card">
+        <h2 id="h-alertas" style="margin-top:0;">Calendario de Alertas Tempranas</h2>
+        <p style="color:var(--muted); margin-top:0;">
+          Semáforo por días restantes: <span class="badge b-closed">≤ 7 días</span> <span class="badge b-soon">8–15 días</span> <span class="badge b-open">&gt; 15 días</span>
+        </p>
+        <div id="alertsList"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;">Caducidad Automática (Archivo Próximo Ciclo)</h2>
+        <p style="color:var(--muted); margin-top:0;">
+          Al vencer la fecha de cierre, las convocatorias salen automáticamente del catálogo activo para evitar confusiones.
+        </p>
+        <div id="expiredList"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin:0;">Panel de Curaduría Sostenible y Reportes Comunitarios</h3>
+        <span class="badge b-info">Verificación humana &lt; 24 h</span>
+      </div>
+      <p style="color:var(--muted); font-size:0.9rem;">
+        Simulación de cola administrativa: aquí llegan reportes de 1 clic de estudiantes (<em>"Reportar cambio"</em>) y envíos de departamentos de becas universitarios.
+      </p>
+      <div id="curationQueue"></div>
+    </div>
+  </section>
+</main>
+
+<!-- BARRA MÓVIL INFERIOR -->
+<nav class="mobile-bar" aria-label="Navegación móvil">
+  <button class="active" data-screen="inicio" onclick="goScreen('inicio')">Inicio</button>
+  <button data-screen="perfil" onclick="goScreen('perfil')">Perfil</button>
+  <button data-screen="becas" onclick="goScreen('becas')">Becas</button>
+  <button data-screen="documentos" onclick="goScreen('documentos')">Docs</button>
+  <button data-screen="alertas" onclick="goScreen('alertas')">Alertas</button>
+</nav>
+
+<!-- MODAL REGISTRO OPCIONAL -->
+<div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal">
+    <h3 id="authTitle" style="margin-top:0;">Cuenta Opcional para Alertas (LFPDPPP)</h3>
+    <p style="font-size:0.9rem; color:var(--muted);">
+      Solo pedimos tu correo para enviarte recordatorios de cierre (30, 15 y 7 días antes). Jamás vendemos ni compartimos tus datos con anunciantes.
+    </p>
+    <label for="authEmail">Correo electrónico</label>
+    <input id="authEmail" type="email" placeholder="estudiante@universidad.mx">
+    <div class="btn-row" style="margin-top:14px;">
+      <button class="btn btn-primary" onclick="saveOptionalAccount()">Activar alertas</button>
+      <button class="btn btn-secondary" onclick="closeAuthModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL INCOMPATIBILIDAD -->
+<div id="incompatModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="incTitle">
+  <div class="modal">
+    <span class="badge b-closed">Alerta de Incompatibilidad</span>
+    <h3 id="incTitle" style="margin:8px 0;">Esta beca puede anular otro apoyo guardado</h3>
+    <p id="incMessage" style="font-size:0.94rem;"></p>
+    <div class="btn-row" style="margin-top:16px;">
+      <button class="btn btn-warn" id="incReplaceBtn">Reemplazar beca anterior</button>
+      <button class="btn btn-secondary" onclick="closeIncompatModal()">Conservar mi beca actual</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const BRAND_NAME = "Becas Sureste (Munin)";
+document.getElementById("brandTitle").textContent = BRAND_NAME;
+
+const DOCS_CATALOG = {
+  curp: { name: "CURP actualizada", guide: "Descarga gratuita en gob.mx/curp en formato PDF." },
+  ine: { name: "Identificación oficial (INE o credencial escolar)", guide: "Digitalización legible por ambos lados." },
+  constancia: { name: "Constancia de estudios vigente (< 30 días)", guide: "Solicitar en control escolar; verificar fecha de emisión reciente.", fresh: true },
+  kardex: { name: "Historial académico / Kardex con promedio", guide: "Descargar de sistema escolar o validar sin adeudo de materias." },
+  domicilio: { name: "Comprobante de domicilio reciente", guide: "Recibo de luz o agua no mayor a 3 meses.", fresh: true },
+  ingresos: { name: "Comprobante o carta de ingresos familiares", guide: "Recibos de nómina o constancia de ingresos según reglas de operación." }
+};
+
+const BECAS = [
+  {
+    id: "subes-jef",
+    titulo: "Jóvenes Escribiendo el Futuro (SUBES)",
+    institucion: "CNBBBJ / Gobierno Federal",
+    estado: "Nacional (incluye Sureste)",
+    aplicaEstados: ["Yucatán", "Campeche", "Quintana Roo", "Tabasco", "Chiapas"],
+    plantel: "Pública",
+    promedioMin: 60,
+    apoyo: "Manutención",
+    monto: "$5,800 MXN bimestrales (referencia)",
+    diasRestantes: 6,
+    vigencia: "Abierta",
+    verificada: "29-nov-2026",
+    url: "https://subes.becasbenitojuarez.gob.mx/",
+    incompatibleCon: ["segey-manutencion", "seduc-camp", "seq-qroo"],
+    notaCompatibilidad: "Reglas federales prohíben duplicidad con otras becas públicas de manutención para el mismo fin.",
+    docs: ["curp", "ine", "constancia", "domicilio"],
+    requisitos: ["Estar inscrito en universidad pública prioritaria o susceptible.", "No recibir otra beca federal/estatal para el mismo fin.", "Activar ficha escolar en SUBES."]
+  },
+  {
+    id: "segey-manutencion",
+    titulo: "Beca Estatal de Manutención Yucatán (IBECEY / SEGEY)",
+    institucion: "Gobierno de Yucatán",
+    estado: "Yucatán",
+    aplicaEstados: ["Yucatán"],
+    plantel: "Pública",
+    promedioMin: 80,
+    apoyo: "Manutención",
+    monto: "$2,500 MXN bimestrales (referencia)",
+    diasRestantes: 12,
+    vigencia: "Abierta",
+    verificada: "30-nov-2026",
+    url: "https://educacion.yucatan.gob.mx/",
+    incompatibleCon: ["subes-jef"],
+    notaCompatibilidad: "Incompatible con becas federales de manutención (Jóvenes Escribiendo el Futuro).",
+    docs: ["curp", "ine", "constancia", "kardex", "domicilio", "ingresos"],
+    requisitos: ["Residencia comprobable en Yucatán.", "Promedio mínimo 80 sin materias reprobadas.", "Estudio socioeconómico."]
+  },
+  {
+    id: "transporte-merida",
+    titulo: "Apoyo Universitario de Transporte Mérida",
+    institucion: "Ayuntamiento / Movilidad Yucatán",
+    estado: "Yucatán",
+    aplicaEstados: ["Yucatán"],
+    plantel: "Todos",
+    promedioMin: 75,
+    apoyo: "Transporte",
+    monto: "Tarifa preferencial / subsidio mensual",
+    diasRestantes: 21,
+    vigencia: "Abierta",
+    verificada: "28-nov-2026",
+    url: "https://www.merida.gob.mx/",
+    incompatibleCon: [],
+    notaCompatibilidad: "Acumulable: al ser apoyo específico de transporte, suele ser compatible con becas de manutención.",
+    docs: ["curp", "ine", "constancia", "domicilio"],
+    requisitos: ["Credencial universitaria vigente.", "Comprobante de domicilio en Mérida o comisarías."]
+  },
+  {
+    id: "siies-excelencia",
+    titulo: "Beca de Excelencia e Incorporadas SIIES",
+    institucion: "SIIES Yucatán",
+    estado: "Yucatán",
+    aplicaEstados: ["Yucatán"],
+    plantel: "Privada",
+    promedioMin: 90,
+    apoyo: "Colegiatura",
+    monto: "Exención parcial (25 % – 50 % colegiatura)",
+    diasRestantes: 14,
+    vigencia: "Abierta",
+    verificada: "27-nov-2026",
+    url: "https://siies.yucatan.gob.mx/",
+    incompatibleCon: [],
+    notaCompatibilidad: "Compatible con apoyos externos que no cubran directamente colegiatura.",
+    docs: ["curp", "constancia", "kardex", "ingresos"],
+    requisitos: ["Inscrito en institución privada con RVOE estatal.", "Promedio mínimo 90 y sin adeudos."]
+  },
+  {
+    id: "becalos",
+    titulo: "Programa de Becas Bécalos Educación Superior",
+    institucion: "Fundación Televisa / ABM",
+    estado: "Nacional (incluye Sureste)",
+    aplicaEstados: ["Yucatán", "Campeche", "Quintana Roo", "Tabasco", "Chiapas"],
+    plantel: "Pública",
+    promedioMin: 85,
+    apoyo: "Manutención",
+    monto: "Apoyo mensual + formación en inglés",
+    diasRestantes: 19,
+    vigencia: "Abierta",
+    verificada: "26-nov-2026",
+    url: "https://www.becalos.mx/",
+    incompatibleCon: [],
+    notaCompatibilidad: "Apoyo de iniciativa privada; revisar compatibilidad específica de tu plantel.",
+    docs: ["curp", "ine", "constancia", "kardex", "ingresos"],
+    requisitos: ["Estudiante de universidad pública tecnológica o estatal aliada.", "Promedio ≥ 85."]
+  },
+  {
+    id: "telmex",
+    titulo: "Beca Fundación Telmex-Telcel",
+    institucion: "Fundación Telmex",
+    estado: "Nacional (incluye Sureste)",
+    aplicaEstados: ["Yucatán", "Campeche", "Quintana Roo", "Tabasco", "Chiapas"],
+    plantel: "Todos",
+    promedioMin: 90,
+    apoyo: "Excelencia",
+    monto: "Estímulo económico + equipo / conectividad",
+    diasRestantes: 28,
+    vigencia: "Próxima",
+    verificada: "25-nov-2026",
+    url: "https://www.fundaciontelmextelcel.org/",
+    incompatibleCon: [],
+    notaCompatibilidad: "Compatible generalmente como beca de excelencia privada.",
+    docs: ["curp", "constancia", "kardex"],
+    requisitos: ["Promedio ≥ 90.", "Carta de motivos y constancia de ciclo regular."]
+  },
+  {
+    id: "santander",
+    titulo: "Santander Open Academy — Habilidades y Movilidad",
+    institucion: "Banco Santander",
+    estado: "Nacional (incluye Sureste)",
+    aplicaEstados: ["Yucatán", "Campeche", "Quintana Roo", "Tabasco", "Chiapas"],
+    plantel: "Todos",
+    promedioMin: 80,
+    apoyo: "Excelencia",
+    monto: "Certificación o apoyo único de movilidad",
+    diasRestantes: 10,
+    vigencia: "Abierta",
+    verificada: "30-nov-2026",
+    url: "https://www.santanderopenacademy.com/",
+    incompatibleCon: [],
+    notaCompatibilidad: "Compatible con becas de manutención federales o estatales.",
+    docs: ["curp", "ine", "constancia"],
+    requisitos: ["Estudiante universitario activo.", "Registro gratuito en plataforma."]
+  },
+  {
+    id: "seduc-camp",
+    titulo: "Beca Estatal Educación Superior Campeche",
+    institucion: "SEDUC / Fundación Pablo García",
+    estado: "Campeche",
+    aplicaEstados: ["Campeche"],
+    plantel: "Pública",
+    promedioMin: 80,
+    apoyo: "Manutención",
+    monto: "Apoyo semestral estatal",
+    diasRestantes: 17,
+    vigencia: "Abierta",
+    verificada: "26-nov-2026",
+    url: "https://www.educacioncampeche.gob.mx/",
+    incompatibleCon: ["subes-jef"],
+    notaCompatibilidad: "Incompatible con SUBES Jóvenes Escribiendo el Futuro.",
+    docs: ["curp", "ine", "constancia", "kardex", "domicilio"],
+    requisitos: ["Origen o residencia en Campeche.", "Promedio mínimo 80."]
+  },
+  {
+    id: "seq-qroo",
+    titulo: "Becas de Permanencia Superior Quintana Roo",
+    institucion: "SEQ Quintana Roo",
+    estado: "Quintana Roo",
+    aplicaEstados: ["Quintana Roo"],
+    plantel: "Pública",
+    promedioMin: 80,
+    apoyo: "Manutención",
+    monto: "Apoyo cuatrimestral/semestral",
+    diasRestantes: 24,
+    vigencia: "Próxima",
+    verificada: "24-nov-2026",
+    url: "https://qroo.gob.mx/seq/",
+    incompatibleCon: ["subes-jef"],
+    notaCompatibilidad: "Incompatible con becas federales de igual propósito.",
+    docs: ["curp", "constancia", "domicilio", "ingresos"],
+    requisitos: ["Comprobar residencia en Quintana Roo.", "Estar inscrito en IES pública."]
+  },
+  {
+    id: "chiapas-tabasco-archivo",
+    titulo: "Apoyo Regional Manutención Chiapas–Tabasco (Ciclo Anterior)",
+    institucion: "Convocatoria Estatal de Referencia",
+    estado: "Chiapas / Tabasco",
+    aplicaEstados: ["Chiapas", "Tabasco"],
+    plantel: "Pública",
+    promedioMin: 80,
+    apoyo: "Manutención",
+    monto: "Histórico de referencia",
+    diasRestantes: -4,
+    vigencia: "Cerrada",
+    verificada: "20-nov-2026",
+    url: "https://www.educacionchiapas.gob.mx/",
+    incompatibleCon: [],
+    notaCompatibilidad: "Convocatoria vencida movida automáticamente a archivo histórico.",
+    docs: ["curp", "constancia"],
+    requisitos: ["Próxima apertura estimada: febrero 2027."]
+  }
+];
+
+let state = {
+  savedIds: ["segey-manutencion"],
+  checkedDocs: { curp: true, ine: true },
+  selectedId: "subes-jef",
+  email: "",
+  reports: [
+    { beca: "Beca Estatal de Manutención Yucatán", tipo: "Confirmación de prórroga de cierre", estado: "Verificado en SEGEY" }
+  ],
+  pendingReplace: null
+};
+
+function goScreen(name) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("screen-" + name).classList.add("active");
+  document.querySelectorAll("[data-screen]").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-screen") === name);
+  });
+  if (name === "becas") renderBecas();
+  if (name === "detalle") renderDetalle();
+  if (name === "documentos") renderDocumentos();
+  if (name === "alertas") renderAlertas();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function applyProfileFilters() {
+  document.getElementById("filterEstado").value = document.getElementById("profEstado").value;
+  document.getElementById("filterApoyo").value = document.getElementById("profApoyo").value;
+  goScreen("becas");
+}
+
+function resetProfileFilters() {
+  document.getElementById("profEstado").value = "Todos";
+  document.getElementById("profPlantel").value = "Todos";
+  document.getElementById("profPromedio").value = 80;
+  document.getElementById("profApoyo").value = "Todos";
+  document.getElementById("filterEstado").value = "Todos";
+  document.getElementById("filterApoyo").value = "Todos";
+  document.getElementById("filterVigencia").value = "Todas";
+  document.getElementById("searchInput").value = "";
+  renderBecas();
+}
+
+function badgeForVigencia(v) {
+  if (v === "Abierta") return '<span class="badge b-open">Abierta</span>';
+  if (v === "Próxima") return '<span class="badge b-soon">Próxima</span>';
+  return '<span class="badge b-closed">Cerrada (Archivo)</span>';
+}
+
+function renderBecas() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const est = document.getElementById("filterEstado").value;
+  const apo = document.getElementById("filterApoyo").value;
+  const vig = document.getElementById("filterVigencia").value;
+  const plantel = document.getElementById("profPlantel").value;
+  const prom = Number(document.getElementById("profPromedio").value) || 0;
+
+  const list = BECAS.filter(b => {
+    const textOk = !q || b.titulo.toLowerCase().includes(q) || b.institucion.toLowerCase().includes(q);
+    const estOk = est === "Todos" || b.aplicaEstados.includes(est);
+    const apoOk = apo === "Todos" || b.apoyo === apo;
+    const vigOk = vig === "Todas" || b.vigencia === vig;
+    const plaOk = plantel === "Todos" || b.plantel === "Todos" || b.plantel === plantel;
+    const proOk = prom === 0 || prom >= b.promedioMin;
+    return textOk && estOk && apoOk && vigOk && plaOk && proOk;
+  });
+
+  document.getElementById("resultCountBadge").textContent = list.length + " convocatorias";
+  const grid = document.getElementById("becasGrid");
+  if (!list.length) {
+    grid.innerHTML = '<div class="card">No hay becas con esos filtros exactos. <button class="btn btn-secondary btn-sm" onclick="resetProfileFilters()">Ver todas</button></div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(b => {
+    const isSaved = state.savedIds.includes(b.id);
+    const hasConflict = !isSaved && findConflict(b.id) !== null;
+    return `
+      <article class="card beca-card">
+        <div>
+          <div class="meta-row">
+            ${badgeForVigencia(b.vigencia)}
+            <span class="badge b-neutral">${b.apoyo}</span>
+            ${isSaved ? '<span class="badge b-info">En mis postulaciones</span>' : ''}
+            ${hasConflict ? '<span class="badge b-closed">Posible incompatibilidad</span>' : ''}
+          </div>
+          <h3>${b.titulo}</h3>
+          <div class="meta-row">
+            <span><strong>Emisor:</strong> ${b.institucion}</span>
+            <span><strong>Cobertura:</strong> ${b.estado}</span>
+          </div>
+          <p style="font-size:0.9rem; margin:8px 0 4px;"><strong>Apoyo:</strong> ${b.monto}</p>
+          <p style="font-size:0.84rem; color:var(--muted); margin:0;">
+            Fuente verificada: ${b.verificada} · ${b.diasRestantes > 0 ? 'Cierra en ' + b.diasRestantes + ' días' : 'Cerrada — próximo ciclo'}
+          </p>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-primary btn-sm" onclick="openDetalle('${b.id}')">Ver ficha y requisitos</button>
+          ${b.vigencia !== 'Cerrada' ? `<button class="btn btn-secondary btn-sm" onclick="trySaveBeca('${b.id}')">${isSaved ? 'Guardada ✓' : 'Agregar'}</button>` : ''}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function openDetalle(id) {
+  state.selectedId = id;
+  goScreen("detalle");
+}
+
+function findConflict(becaId) {
+  const target = BECAS.find(x => x.id === becaId);
+  if (!target) return null;
+  for (const savedId of state.savedIds) {
+    const saved = BECAS.find(x => x.id === savedId);
+    if (saved && (target.incompatibleCon.includes(savedId) || saved.incompatibleCon.includes(becaId))) {
+      return saved;
+    }
+  }
+  return null;
+}
+
+function renderDetalle() {
+  const b = BECAS.find(x => x.id === state.selectedId) || BECAS[0];
+  const isSaved = state.savedIds.includes(b.id);
+  const conflict = findConflict(b.id);
+  let compatAlert = '';
+  if (isSaved) {
+    compatAlert = '<div class="alert-box alert-ok"><strong>Guardada en tus postulaciones:</strong> tus documentos base ya están vinculados en el Checklist.</div>';
+  } else if (conflict) {
+    compatAlert = `<div class="alert-box alert-danger"><strong>Semáforo de incompatibilidad:</strong> Esta convocatoria es incompatible con <em>${conflict.titulo}</em> (ya guardada). ${b.notaCompatibilidad}</div>`;
+  } else {
+    compatAlert = `<div class="alert-box alert-info"><strong>Compatible:</strong> ${b.notaCompatibilidad}</div>`;
+  }
+
+  document.getElementById("detalleContainer").innerHTML = `
+    <div class="card">
+      <div class="btn-row" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <button class="btn btn-secondary btn-sm" onclick="goScreen('becas')">← Volver al catálogo</button>
+        <span class="badge b-open">Fuente oficial verificada el ${b.verificada}</span>
+      </div>
+      <div class="meta-row">
+        ${badgeForVigencia(b.vigencia)}
+        <span class="badge b-neutral">${b.apoyo}</span>
+        <span class="badge b-neutral">Plantel: ${b.plantel}</span>
+        <span class="badge b-neutral">Promedio mín: ${b.promedioMin}</span>
+      </div>
+      <h2 style="margin:10px 0 6px;">${b.titulo}</h2>
+      <p style="margin:0 0 10px; color:var(--muted);"><strong>Institución emisora:</strong> ${b.institucion} · <strong>Apoyo:</strong> ${b.monto}</p>
+      ${compatAlert}
+      <h3>Requisitos en lenguaje claro</h3>
+      <ul>${b.requisitos.map(r => `<li>${r}</li>`).join("")}</ul>
+      <h3>Documentos solicitados (${b.docs.length})</h3>
+      <div class="meta-row" style="margin-bottom:16px;">
+        ${b.docs.map(d => `<span class="badge b-neutral">${DOCS_CATALOG[d].name}</span>`).join("")}
+      </div>
+      <div class="btn-row">
+        ${b.vigencia !== 'Cerrada' ? `<button class="btn btn-primary" onclick="trySaveBeca('${b.id}')">${isSaved ? 'Ya está en Mis Postulaciones ✓' : 'Agregar a Mis Postulaciones'}</button>` : ''}
+        <a class="btn btn-secondary" href="${b.url}" target="_blank" rel="noopener noreferrer">Ir a fuente oficial ↗</a>
+        <button class="btn btn-warn" onclick="reportChange('${b.id}')">Reportar cambio o enlace caído</button>
+      </div>
+    </div>
+  `;
+}
+
+function trySaveBeca(id) {
+  if (state.savedIds.includes(id)) {
+    goScreen("documentos");
+    return;
+  }
+  const conflict = findConflict(id);
+  if (conflict) {
+    state.pendingReplace = { newId: id, oldId: conflict.id };
+    const newB = BECAS.find(x => x.id === id);
+    document.getElementById("incMessage").textContent =
+      `"${newB.titulo}" es incompatible con "${conflict.titulo}", la cual ya tienes guardada. ${newB.notaCompatibilidad} ¿Deseas reemplazar la anterior o conservarla?`;
+    document.getElementById("incReplaceBtn").onclick = () => {
+      state.savedIds = state.savedIds.filter(x => x !== conflict.id);
+      state.savedIds.push(id);
+      closeIncompatModal();
+      updateBadges();
+      renderBecas();
+      renderDetalle();
+    };
+    document.getElementById("incompatModal").classList.add("open");
+    return;
+  }
+  state.savedIds.push(id);
+  updateBadges();
+  renderBecas();
+  renderDetalle();
+}
+
+function closeIncompatModal() {
+  document.getElementById("incompatModal").classList.remove("open");
+}
+
+function renderDocumentos() {
+  const savedBecas = BECAS.filter(b => state.savedIds.includes(b.id));
+  document.getElementById("savedScholarshipsChips").innerHTML = savedBecas.length
+    ? savedBecas.map(b => `<span class="badge b-info">${b.titulo}</span>`).join("")
+    : '<span style="color:var(--muted);">Aún no guardas becas. Agrega una desde el buscador.</span>';
+
+  const docUseCount = {};
+  savedBecas.forEach(b => b.docs.forEach(d => { docUseCount[d] = (docUseCount[d] || 0) + 1; }));
+  const activeDocs = Object.keys(docUseCount);
+  const doneCount = activeDocs.filter(d => state.checkedDocs[d]).length;
+  const pct = activeDocs.length ? Math.round((doneCount / activeDocs.length) * 100) : 0;
+
+  document.getElementById("docProgressText").textContent = `${pct} % listo (${doneCount}/${activeDocs.length})`;
+  document.getElementById("docProgressBar").style.width = pct + "%";
+
+  const container = document.getElementById("checklistContainer");
+  if (!activeDocs.length) {
+    container.innerHTML = '<p style="margin:0; color:var(--muted);">Selecciona al menos una beca para generar tu checklist reutilizable.</p>';
+    return;
+  }
+  container.innerHTML = activeDocs.map(d => {
+    const doc = DOCS_CATALOG[d];
+    const checked = !!state.checkedDocs[d];
+    return `
+      <div class="check-item">
+        <div class="check-left">
+          <input type="checkbox" id="chk-${d}" ${checked ? 'checked' : ''} onchange="toggleDoc('${d}')">
+          <div>
+            <label for="chk-${d}" style="cursor:pointer; margin:0;">${doc.name}</label>
+            <div style="font-size:0.85rem; color:var(--muted);">${doc.guide}</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+          <span class="badge b-info">Reutilizado en ${docUseCount[d]} beca(s)</span>
+          ${doc.fresh ? '<span class="badge b-soon">Verificar vigencia</span>' : ''}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleDoc(docKey) {
+  state.checkedDocs[docKey] = !state.checkedDocs[docKey];
+  renderDocumentos();
+}
+
+function renderAlertas() {
+  const active = BECAS.filter(b => b.diasRestantes >= 0).sort((a, b) => a.diasRestantes - b.diasRestantes);
+  document.getElementById("alertsList").innerHTML = active.slice(0, 6).map(b => {
+    let cls = "b-open";
+    if (b.diasRestantes <= 7) cls = "b-closed";
+    else if (b.diasRestantes <= 15) cls = "b-soon";
+    const isSaved = state.savedIds.includes(b.id);
+    return `
+      <div class="check-item">
+        <div>
+          <strong>${b.titulo}</strong>
+          <div style="font-size:0.84rem; color:var(--muted);">Recordatorios programados: 30 / 15 / 7 días antes · ${isSaved ? 'Siguiendo' : 'Catálogo'}</div>
+        </div>
+        <span class="badge ${cls}">Faltan ${b.diasRestantes} días</span>
+      </div>
+    `;
+  }).join("");
+
+  const expired = BECAS.filter(b => b.diasRestantes < 0);
+  document.getElementById("expiredList").innerHTML = expired.map(b => `
+    <div class="check-item">
+      <div>
+        <strong>${b.titulo}</strong>
+        <div style="font-size:0.84rem; color:var(--muted);">${b.requisitos[0]}</div>
+      </div>
+      <span class="badge b-closed">Cerrada automáticamente</span>
+    </div>
+  `).join("");
+
+  document.getElementById("curationQueue").innerHTML = state.reports.map(r => `
+    <div class="check-item">
+      <div>
+        <strong>${r.beca}</strong>
+        <div style="font-size:0.84rem; color:var(--muted);">${r.tipo}</div>
+      </div>
+      <span class="badge ${r.estado.includes('Pendiente') ? 'b-soon' : 'b-open'}">${r.estado}</span>
+    </div>
+  `).join("");
+}
+
+function reportChange(becaId) {
+  const b = BECAS.find(x => x.id === becaId);
+  state.reports.unshift({
+    beca: b.titulo,
+    tipo: "Reporte comunitario de 1 clic enviado desde ficha",
+    estado: "Pendiente de revisión (< 24 h)"
+  });
+  alert("Gracias. El reporte pasó a la cola de curaduría humana (visible en la pestaña Alertas y Curaduría).");
+  renderAlertas();
+}
+
+function openAuthModal() { document.getElementById("authModal").classList.add("open"); }
+function closeAuthModal() { document.getElementById("authModal").classList.remove("open"); }
+function saveOptionalAccount() {
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email || !email.includes("@")) {
+    alert("Ingresa un correo válido para simular las alertas.");
+    return;
+  }
+  state.email = email;
+  document.getElementById("sessionStatusText").innerHTML =
+    `Alertas activadas para <strong>${email}</strong> (cumplimiento LFPDPPP, sin perfilado comercial).`;
+  closeAuthModal();
+}
+
+function simulateDonation() {
+  document.getElementById("donationMsg").textContent = "Redirigiendo a pasarela voluntaria externa (simulación TRL 3–4).";
+}
+
+function updateBadges() {
+  document.getElementById("docBadgeTop").textContent = state.savedIds.length;
+}
+
+updateBadges();
+renderBecas();
+renderDetalle();
+renderDocumentos();
+renderAlertas();
+</script>
+</body>
+</html>
