@@ -1,4 +1,24 @@
-# Proyecto integrador, Equipo Munin
+# Proyecto integrador, Equipo Munin — Tsool Becas
+
+## Presentación Oral y Guión por Integrante (7 de diciembre, 30 %)
+
+- **Diapositivas listas para proyectar (PDF):** [04_Presentacion_oral/Presentacion_Tsool_Becas.pdf](04_Presentacion_oral/Presentacion_Tsool_Becas.pdf) *(14 slides, 16:9)*
+- **PowerPoint con Notas del orador:** [04_Presentacion_oral/Presentacion_Tsool_Becas.pptx](04_Presentacion_oral/Presentacion_Tsool_Becas.pptx) *(ideal para Vista de Moderador / importar a Canva)*
+- **Editable en Affinity by Canva:** [04_Presentacion_oral/Presentacion_Tsool_Becas.af](04_Presentacion_oral/Presentacion_Tsool_Becas.af)
+- **Guión completo (qué dice cada quién + 12 preguntas del jurado):** [Guion_Presentacion_Oral.md](04_Presentacion_oral/Guion_Presentacion_Oral.md) · [Guion_Presentacion_Oral.docx](04_Presentacion_oral/Guion_Presentacion_Oral.docx)
+- **Demo de respaldo en vivo (Plan B):** [02_Anexos/E_Prototipo/mockup_navegable/index.html](02_Anexos/E_Prototipo/mockup_navegable/index.html)
+
+| Turno | Integrante | Slides | Tiempo | Qué expone |
+| :---: | :--- | :---: | :---: | :--- |
+| **1** | **Capi Madera De Regil** | `01 – 03` | `0:00 – 2:15` | Portada, problema regional (`416k+` alumnos, `~30k` bajas/año), ODS `4.3`/`10.2` y *Benchmarking*. |
+| **2** | **Braulio Samuel Cuevas García** | `04 – 06` | `2:15 – 4:50` | *Design Thinking* (`n = 24`), capturas reales de los **6 flujos** (Modo Invitado, perfil LFPDPPP, incompatibilidad, checklist `.ics`). |
+| **3** | **Mauricio Dzay Villanueva** | `07 – 09` | `4:50 – 7:15` | Arquitectura *serverless* (`< 300 KB`), costos (`~$300 MXN/mes`), `0 % IA/scraping`, escudo **LFPDPPP**, **INDAUTOR + IMPI** y `TRL 3–4`. |
+| **4** | **Jareth Jaziel Moo Pan** | `10 – 12` | `7:15 – 9:40` | Triple impacto (KPIs Año 1), mercado `TAM/SAM/SOM`, modelo **Freemium Social 3 Capas** (`100 %` gratis), equilibrio **Mes 4** y FODA/CANVAS. |
+| **5** | **Martín Jesús Pool Chuc** | `13 – 14` | `9:40 – 11:30` | *Roadmap* a 6 meses (`TRL 3–4 → TRL 7`), Equipo Munin, visión a 5 años y cierre (+ `3:30 min` de colchón para preguntas). |
+
+> *(Las diapositivas no muestran nombres de ponentes; solo el guión y las notas ocultas del `.pptx` coordinan los turnos).*
+
+---
 
 ## Entregas
 
@@ -31,7 +51,7 @@
 2. **Video Pitch (≤ 3 min — 6 de diciembre, 20 %):**
    - Archivo de video final en `03_Video_pitch/` *(pendiente Fase 5: guion y producción)*.
 3. **Presentación Oral (15 min — 7 de diciembre, 30 %):**
-   - Diapositivas y demostración en vivo/respaldo en `04_Presentacion_oral/` *(pendiente Fase 5)*.
+   - [04_Presentacion_oral/Presentacion_Tsool_Becas.pdf](04_Presentacion_oral/Presentacion_Tsool_Becas.pdf), [Presentacion_Tsool_Becas.pptx](04_Presentacion_oral/Presentacion_Tsool_Becas.pptx), [Presentacion_Tsool_Becas.af](04_Presentacion_oral/Presentacion_Tsool_Becas.af) y guía de exposición en [Guion_Presentacion_Oral.md](04_Presentacion_oral/Guion_Presentacion_Oral.md).
 
 ### B. Anexos Referenciados en la Propuesta (Integrados en PDF y Disponibles en Word)
 - **Anexo A (Design Thinking):** `02_Anexos/A_Design_Thinking/Anexo_A_Design_Thinking.docx` + evidencia original `02_Anexos/A_Design_Thinking/1_Empatizar/Reporte_Etapa_Empatizar_Design_Thinking.pdf`
