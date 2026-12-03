@@ -6,17 +6,17 @@
 
 ## E.1 Alcance del prototipo
 
-El prototipo demuestra de extremo a extremo la experiencia del estudiante y la lógica central de diferenciación de **Tsool Becas** mediante un archivo web estático autocontenido (HTML5/CSS3/JS moderno < 95 KB), sin requerir servidor ni conexión a internet para su operación.
+El prototipo demuestra de extremo a extremo la experiencia del estudiante y la lógica central de diferenciación de **Tsool Becas** mediante un archivo web estático autocontenido (HTML5/CSS3/JS moderno < 115 KB), sin requerir servidor ni conexión a internet para su operación.
 
 ### Tabla 1. Funciones del prototipo
 
 | Función | Incluida | Observaciones |
 | :--- | :---: | :--- |
 | **Perfil del estudiante (Modo invitado + `localStorage`)** | **Sí** | Configura alias, estado, plantel, promedio, semestre, apoyo y necesidad económica sin cuenta obligatoria (LFPDPPP); persiste localmente en el navegador con reinicio seguro. |
-| **Evaluación regla por regla y semáforo de incompatibilidad** | **Sí** | Catálogo con 10 convocatorias ilustrativas de los 5 estados del sureste/nacionales, evaluación transparente criterio a criterio (`✓ Cumples / — Revisar`) y comparador lado a lado (SUBES vs. SEGEY/SEDUC/SEQ). |
-| **Checklist documental reutilizable e impacto ambiental** | **Sí** | Guías prácticas desplegables, conteo *"Reutilizado en N beca(s)"*, barra nativa `<progress>` y cálculo dinámico de hojas de papel y traslados informativos evitados. |
-| **Alertas de plazo, exportación `.ics`, archivo y curaduría** | **Sí** | Semáforo por días restantes (≤ 7 / 8–15 / > 15), descarga real de calendario estándar `.ics` (RFC 5545), archivo de cerradas y cola comunitaria *"Reportar cambio"*. |
-| **Tema Claro/Oscuro adaptable (`light-dark()`)** | **Sí** | Paleta *Caliza, Jade y Tinta Abisal* con selector accesible y respeto a `prefers-color-scheme` y `prefers-reduced-motion`. |
+| **Evaluación regla por regla, chips rápidos y comparador** | **Sí** | Catálogo con 10 convocatorias de los 5 estados del sureste/nacionales, píldora de perfil activo, chips de 1 clic (*Compatibles*, *Urgentes*, *Acumulables*), atajo `/` en buscador y comparador lado a lado (SUBES vs. SEGEY/SEDUC/SEQ). |
+| **Checklist reutilizable, apoyos acumulables e impacto** | **Sí** | Guías prácticas desplegables, conteo *"Reutilizado en N beca(s)"*, botón **"Copiar para WhatsApp"**, resumen económico de apoyos acumulables sin conflicto y estimador de hojas/traslados evitados. |
+| **Alertas con pestañas segmentadas, `.ics` y curaduría** | **Sí** | Pestañas deslizantes (*Calendario*, *Cerradas*, *Curaduría*), semáforo por días restantes (≤ 7 / 8–15 / > 15), descarga `.ics` (RFC 5545) y cola comunitaria *"Reportar cambio"*. |
+| **Logotipo oficial y tema Claro/Oscuro (`light-dark()`)** | **Sí** | Paleta armonizada al logotipo oficial (*Caliza, Jade, Petróleo y Ocre*) con selector accesible y respeto a `prefers-color-scheme` y `prefers-reduced-motion`. |
 | **Persistencia en BD remota y envío real de correos** | **No** | Fuera de alcance en TRL 3–4 (estado almacenado solo localmente en el navegador; previsto para Fase TRL 5–6 con base relacional SQL gestionada y servicio SMTP transaccional). |
 
 ---
@@ -68,6 +68,8 @@ Las capturas reales de las pantallas en funcionamiento se generaron directamente
 | **CP-06:** Reporte comunitario a cola de curaduría | Registrar aviso de 1 clic en cola de revisión | Agrega registro *"Pendiente de revisión (< 24 h)"* con fecha | **Aprobado** |
 | **CP-07:** Exportación real de calendario `.ics` | Generar archivo RFC 5545 con recordatorio `VALARM` | Descarga `tsool-becas-alertas.ics` válido para calendarios | **Aprobado** |
 | **CP-08:** Persistencia local y tema Claro/Oscuro | Conservar cambios al recargar y conmutar tema accesible | Estado persistido en `localStorage` y contraste WCAG AA en ambos temas | **Aprobado** |
+| **CP-09:** Resumen de apoyos acumulables | Calcular monto estimado sin conflicto al combinar becas compatibles | Muestra total mensual estimado y sello *"Sin conflictos"* al sumar Transporte + Manutención | **Aprobado** |
+| **CP-10:** Copiar para WhatsApp y pestañas segmentadas | Copiar requisitos/checklist y navegar entre pestañas de Alertas | Copia formato listo para mensajería y cambia vistas con píldora deslizante | **Aprobado** |
 
 ---
 

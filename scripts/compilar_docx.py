@@ -117,21 +117,40 @@ def add_toc_page(doc: Document, title_text: str = "ÍNDICE GENERAL") -> None:
 
 def add_cover_page(doc: Document, cfg: dict, doc_title: str, subtitle: str) -> None:
     port = cfg["portada"]
-    lines = [
+    header_lines = [
         (port["institucion"], 13, True),
         (port["facultad_carrera"], 12, False),
         (f"Asignatura: {port['asignatura']}", 11, False),
-        ("", 11, False),
+    ]
+    for text, size, bold in header_lines:
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_after = Pt(4)
+        r = p.add_run(text)
+        r.font.name = "Arial"
+        r.font.size = Pt(size)
+        r.font.bold = bold
+        r.font.color.rgb = BLACK
+
+    logo_path = ROOT / "assets" / "imagenes" / "logo_tsool.png"
+    if logo_path.exists():
+        p_logo = doc.add_paragraph()
+        p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_logo.paragraph_format.space_before = Pt(8)
+        p_logo.paragraph_format.space_after = Pt(8)
+        p_logo.add_run().add_picture(str(logo_path), width=Cm(3.6))
+
+    lines = [
         (doc_title, 16, True),
         (subtitle, 12, True),
         (cfg["proyecto"]["convocatoria"], 11, False),
-        ("", 11, False),
+        ("", 10, False),
         (cfg["equipo"]["nombre"], 12, True),
     ]
     for m in cfg["equipo"]["integrantes"]:
         lines.append((m["nombre"], 11, False))
     lines.extend([
-        ("", 11, False),
+        ("", 10, False),
         (f"Docente: {port['docente']}", 11, False),
         (f"{port['ciudad_estado']}, {port['fecha']}", 11, False),
     ])

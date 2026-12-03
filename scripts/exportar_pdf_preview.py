@@ -169,12 +169,20 @@ def main() -> None:
     port = cfg["portada"]
     members_html = "<br>".join(html.escape(m["nombre"]) for m in cfg["equipo"]["integrantes"])
 
+    logo_path = ROOT / "assets" / "imagenes" / "logo_tsool.png"
+    logo_html = (
+        f'<img src="{logo_path.as_uri()}" alt="Logo Tsool Becas" '
+        'style="width:3.6cm;height:3.6cm;object-fit:contain;margin:0 auto 10pt;display:block;">'
+        if logo_path.exists() else ""
+    )
+
     cover_html = f"""
     <div class="cover page-break">
       <p style="font-size:13pt;font-weight:bold;">{html.escape(port['institucion'])}</p>
       <p style="font-size:12pt;">{html.escape(port['facultad_carrera'])}</p>
       <p>Asignatura: {html.escape(port['asignatura'])}</p>
-      <div style="height:48pt;"></div>
+      <div style="height:28pt;"></div>
+      {logo_html}
       <p style="font-size:16pt;font-weight:bold;">{html.escape(cfg['proyecto']['nombre_comercial'])}</p>
       <p style="font-size:12pt;font-weight:bold;">{html.escape(cfg['proyecto']['titulo_convocatoria'])}</p>
       <p>{html.escape(cfg['proyecto']['convocatoria'])}</p>

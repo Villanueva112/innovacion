@@ -60,13 +60,17 @@ Tras comparar alternativas iniciales (`BecaSur`, `RutaBeca` y `KaanBeca`), el eq
 | Exp. `3683517` | **TSOOLIK** | Cl. **42** (En trámite, 12/08/2026) | Solicitud en trámite con raíz compartida; sugiere prioridad inmediata en Clase 41 y seguimiento en Clase 42. |
 | Exp. `1062213` / Reg. `1197950` | **BECAS DIGITALES** | Cl. **41** (Registrada) | Coincidencia únicamente en el vocablo genérico *"Becas"*, no apropiable en exclusiva; el elemento distintivo **`Tsool`** aporta diferenciación plena. |
 
+![Logotipo oficial de Tsool Becas para registro de Marca Mixta](assets/imagenes/logo_tsool.png)
+
+*Figura 1. Logotipo oficial de Tsool Becas propuesto para solicitud de Marca Mixta en Clases Niza 41 y 42.*
+
 ![Evidencia IMPI MARCIA — Búsqueda Tsool Becas Clases 41 y 42](assets/imagenes/evidencia_impi_tsool_becas.png)
 
-*Figura 1. Búsqueda oficial en MARCIA-IMPI para la denominación `"Tsool Becas"` filtrada en Clases Niza 41 y 42 (02-dic-2026).*
+*Figura 2. Búsqueda oficial en MARCIA-IMPI para la denominación `"Tsool Becas"` filtrada en Clases Niza 41 y 42 (02-dic-2026).*
 
 ![Evidencia IMPI MARCIA — Búsqueda fonética Tsool](assets/imagenes/evidencia_impi_tsool.png)
 
-*Figura 2. Búsqueda oficial complementaria en MARCIA-IMPI sobre el elemento distintivo `"Tsool"` (02-dic-2026).*
+*Figura 3. Búsqueda oficial complementaria en MARCIA-IMPI sobre el elemento distintivo `"Tsool"` (02-dic-2026).*
 
 ---
 
