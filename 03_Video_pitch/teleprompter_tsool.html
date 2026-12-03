@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teleprompter Tsool Becas — Pitch Sureste Innova 2026</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07171B;
+    --surface: #0D2329;
+    --surface-2: #133038;
+    --ink: #F2EFE6;
+    --muted: #9CB4B3;
+    --line: rgba(242, 239, 230, 0.14);
+    --jade: #7CE6C2;
+    --jade-soft: rgba(124, 230, 194, 0.15);
+    --ochre: #E5A93C;
+    --ochre-soft: rgba(229, 169, 60, 0.16);
+    --danger: #FCA5A5;
+    --danger-soft: rgba(250, 128, 91, 0.18);
+    --font-display: "Clash Display", "Geist", system-ui, sans-serif;
+    --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  .app {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100vh;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: 500 14px/1 var(--font-sans);
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .btn:hover { background: #193e48; }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--jade);
+    color: #04191E;
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: #9AEDCF; }
+  .btn-active {
+    border-color: var(--ochre);
+    background: var(--ochre-soft);
+    color: var(--ochre);
+  }
+
+  .slider-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(7, 23, 27, 0.55);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .slider-group strong {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    min-width: 44px;
+    text-align: right;
+  }
+  input[type="range"] {
+    accent-color: var(--jade);
+    width: 90px;
+    cursor: pointer;
+  }
+
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--jade-soft);
+    color: var(--jade);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .timer-pill.warn {
+    background: var(--ochre-soft);
+    color: var(--ochre);
+    border-color: rgba(229, 169, 60, 0.4);
+  }
+  .timer-pill.over {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: rgba(252, 165, 165, 0.45);
+  }
+
+  .stage {
+    position: relative;
+    overflow-y: auto;
+    scroll-behavior: auto;
+    padding: 0 24px;
+  }
+  .stage::-webkit-scrollbar { width: 8px; }
+  .stage::-webkit-scrollbar-thumb {
+    background: var(--surface-2);
+    border-radius: 99px;
+  }
+
+  /* Reading guide band placed in the upper third (closest to webcam lens) */
+  .eye-guide {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 22vh;
+    height: 110px;
+    pointer-events: none;
+    border-top: 1px solid rgba(124, 230, 194, 0.35);
+    border-bottom: 1px solid rgba(124, 230, 194, 0.35);
+    background: linear-gradient(180deg, rgba(124, 230, 194, 0.05), rgba(124, 230, 194, 0.02));
+    z-index: 10;
+  }
+  .eye-marker {
+    position: fixed;
+    left: 16px;
+    top: calc(22vh + 44px);
+    pointer-events: none;
+    color: var(--jade);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+    z-index: 11;
+  }
+
+  .script-column {
+    max-width: 920px;
+    margin: 0 auto;
+    padding-top: 24vh;
+    padding-bottom: 65vh;
+    transition: transform 0.2s ease;
+  }
+  .mirrored .script-column {
+    transform: scaleX(-1);
+  }
+
+  .block {
+    margin-bottom: 42px;
+    padding-bottom: 24px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .block-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--jade);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .script-text {
+    font-size: var(--prompt-size, 44px);
+    line-height: 1.48;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .script-text strong {
+    color: var(--jade);
+    font-weight: 700;
+  }
+  .cue {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 6px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: var(--ochre-soft);
+    border: 1px solid rgba(229, 169, 60, 0.35);
+    color: var(--ochre);
+    font-family: var(--font-mono);
+    font-size: 0.36em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .countdown-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    place-items: center;
+    background: rgba(7, 23, 27, 0.82);
+    backdrop-filter: blur(6px);
+    z-index: 40;
+    font-family: var(--font-display);
+    font-size: 120px;
+    font-weight: 700;
+    color: var(--jade);
+  }
+  .countdown-overlay.visible { display: grid; }
+
+  .statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 20px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .progress-wrap {
+    flex: 1;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--jade), var(--ochre));
+    transition: width 0.1s linear;
+  }
+  kbd {
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+<div class="app" id="appRoot">
+  <header class="toolbar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#1F634D"/>
+        <path d="M18 7 8 23h20z" fill="#F5F1E6"/>
+        <circle cx="18" cy="27" r="2.5" fill="#D4932A"/>
+      </svg>
+      <span>Teleprompter · Tsool Becas</span>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="playBtn" type="button">▶ Iniciar (Espacio)</button>
+      <button class="btn" id="resetBtn" type="button">↺ Reiniciar (R)</button>
+      <button class="btn" id="mirrorBtn" type="button">⇄ Espejo (M)</button>
+
+      <label class="slider-group">
+        Velocidad
+        <input type="range" id="wpmRange" min="120" max="175" step="2" value="148">
+        <strong id="wpmVal">148 WPM</strong>
+      </label>
+
+      <label class="slider-group">
+        Tamaño
+        <input type="range" id="sizeRange" min="28" max="64" step="2" value="44">
+        <strong id="sizeVal">44 px</strong>
+      </label>
+    </div>
+
+    <div class="timer-pill" id="timerPill">
+      <span id="elapsedTxt">00:00</span>
+      <span style="opacity:0.55">/</span>
+      <span>02:52 meta (3:00 máx)</span>
+    </div>
+  </header>
+
+  <div class="eye-guide" aria-hidden="true"></div>
+  <div class="eye-marker" aria-hidden="true">▲ MIRA AQUÍ (CÁMARA)</div>
+
+  <main class="stage" id="stage">
+    <div class="script-column" id="scriptCol">
+      <section class="block" data-block="1">
+        <div class="block-badge">BLOQUE 1 · EL GANCHO · 0:00 – 0:18</div>
+        <p class="script-text">
+          <span class="cue">2s SILENCIO INICIAL</span>
+          En el sureste de México estudian más de <strong>cuatrocientos dieciséis mil</strong> universitarios.
+          <span class="cue">PAUSA 0.5s</span>
+          Cada año, cerca de <strong>treinta mil</strong> abandonan su carrera, en estados donde la pobreza alcanza hasta <strong>sesenta y seis por ciento</strong>.
+          <span class="cue">PAUSA 0.6s</span>
+          El problema no es falta de talento ni de becas: es el <strong>caos</strong> para encontrarlas a tiempo.
+        </p>
+      </section>
+
+      <section class="block" data-block="2">
+        <div class="block-badge">BLOQUE 2 · PROBLEMA Y ODS · 0:18 – 0:55</div>
+        <p class="script-text">
+          En <strong>veinticuatro entrevistas</strong> con universitarios de la región confirmamos la misma barrera: convocatorias regadas en portales y PDFs dispersos, <strong>reglas ocultas de incompatibilidad</strong> y conectividad limitada, con más de la mitad de los hogares sin internet fijo en Chiapas.
+          <span class="cue">PAUSA 0.5s</span>
+          Esto frena directamente los Objetivos de Desarrollo Sostenible <strong>cuatro punto tres</strong> y <strong>diez punto dos</strong>.
+          <span class="cue">PAUSA 0.4s</span>
+          Las plataformas actuales no integran becas federales, estatales y privadas; los directorios están llenos de enlaces rotos y publicidad invasiva, y ninguno valida si <strong>dos apoyos se anulan entre sí</strong>.
+        </p>
+      </section>
+
+      <section class="block" data-block="3">
+        <div class="block-badge">BLOQUE 3 · SOLUCIÓN Y 6 FLUJOS · 0:55 – 1:48</div>
+        <p class="script-text">
+          Por eso creamos <strong>Tsool Becas</strong> —del maya tsool: <strong>ordenar y poner en secuencia</strong>— una plataforma web mobile-first de menos de <strong>trescientos kilobytes</strong>.
+          <span class="cue">PAUSA 0.4s</span>
+          Así funcionan sus <strong>seis flujos</strong>:
+          <strong>Uno</strong>, entras en <strong>Modo Invitado</strong> sin registro obligatorio.
+          <strong>Dos</strong>, llenas un <strong>perfil mínimo</strong> sin datos sensibles bajo la LFPDPPP.
+          <strong>Tres</strong>, filtras becas verificadas con <strong>evaluación regla por regla</strong>.
+          <strong>Cuatro</strong>, el <strong>semáforo determinista</strong> detecta incompatibilidades —como SUBES frente a manutención estatal— con comparador lado a lado.
+          <strong>Cinco</strong>, armas un <strong>checklist documental reutilizable</strong> que mide hojas y traslados ahorrados.
+          <strong>Seis</strong>, gestionas <strong>alertas exportables a calendario</strong> con caducidad automática y botón de reporte a <strong>curaduría humana</strong>.
+          <span class="cue">PAUSA 0.4s</span>
+          Todo corre en arquitectura <strong>serverless</strong>, <strong>sin IA ni scraping riesgoso</strong>, en madurez <strong>TRL tres a cuatro</strong>, protegible por derechos de autor en <strong>INDAUTOR</strong> y marca mixta en <strong>IMPI</strong>.
+        </p>
+      </section>
+
+      <section class="block" data-block="4">
+        <div class="block-badge">BLOQUE 4 · TRIPLE IMPACTO Y NEGOCIO · 1:48 – 2:28</div>
+        <p class="script-text">
+          En el piloto anual en Yucatán proyectamos <strong>triple impacto medible</strong>:
+          <span class="cue">PAUSA 0.3s</span>
+          <strong>social</strong>, más de <strong>dos mil quinientos</strong> estudiantes;
+          <strong>económico</strong>, <strong>cincuenta por ciento</strong> menos tiempo de búsqueda y <strong>mil postulaciones</strong> preparadas;
+          <strong>ambiental</strong>, <strong>diez mil hojas</strong> y <strong>dos mil traslados</strong> evitados.
+          <span class="cue">PAUSA 0.5s</span>
+          Además, es <strong>cien por ciento gratuito</strong> para estudiantes gracias a un modelo <strong>Freemium Social de tres capas</strong>: anuncios contextuales sin rastreo desde el día uno que cubren los <strong>trescientos pesos mensuales</strong> de nube serverless, patrocinios educativos y de responsabilidad social desde el <strong>mes cuatro</strong> para alcanzar equilibrio, y donaciones voluntarias con universidades aliadas.
+        </p>
+      </section>
+
+      <section class="block" data-block="5">
+        <div class="block-badge">BLOQUE 5 · EQUIPO MUNIN Y VISIÓN · 2:28 – 2:45</div>
+        <p class="script-text">
+          Somos el <strong>Equipo Munin</strong>, cinco ingenieros de software de la <strong>UADY</strong> comprometidos con el sureste.
+          <span class="cue">PAUSA 0.4s</span>
+          En seis meses escalaremos de <strong>Yucatán</strong> hacia <strong>Campeche, Quintana Roo, Tabasco y Chiapas</strong>, para que en cinco años ningún joven pierda una beca por desinformación.
+        </p>
+      </section>
+
+      <section class="block" data-block="6">
+        <div class="block-badge">BLOQUE 6 · CIERRE · 2:45 – 2:52</div>
+        <p class="script-text">
+          Porque ordenar la información es <strong>abrir el futuro</strong>.
+          <span class="cue">PAUSA 0.5s</span>
+          Somos <strong>Equipo Munin</strong>. Esto es <strong>Tsool Becas</strong>.
+          <span class="cue">SONRÍE · 2s SILENCIO FINAL</span>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="statusbar">
+    <span>Atajos: <kbd>Espacio</kbd> Play/Pausa · <kbd>R</kbd> Reiniciar · <kbd>M</kbd> Espejo · <kbd>↑/↓</kbd> Velocidad</span>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+    <span id="blockStatus">Bloque 1 / 6</span>
+  </footer>
+</div>
+
+<div class="countdown-overlay" id="countdownOverlay">3</div>
+
+<script>
+(() => {
+  const TOTAL_WORDS = 424;
+  const appRoot = document.getElementById("appRoot");
+  const stage = document.getElementById("stage");
+  const scriptCol = document.getElementById("scriptCol");
+  const playBtn = document.getElementById("playBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const mirrorBtn = document.getElementById("mirrorBtn");
+  const wpmRange = document.getElementById("wpmRange");
+  const wpmVal = document.getElementById("wpmVal");
+  const sizeRange = document.getElementById("sizeRange");
+  const sizeVal = document.getElementById("sizeVal");
+  const timerPill = document.getElementById("timerPill");
+  const elapsedTxt = document.getElementById("elapsedTxt");
+  const progressFill = document.getElementById("progressFill");
+  const blockStatus = document.getElementById("blockStatus");
+  const countdownOverlay = document.getElementById("countdownOverlay");
+  const blocks = Array.from(document.querySelectorAll(".block"));
+
+  let running = false;
+  let countingDown = false;
+  let elapsedMs = 0;
+  let lastTs = null;
+  let scrollAccum = 0;
+
+  function formatTime(ms) {
+    const s = Math.floor(ms / 1000);
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+  }
+
+  function updateTimerUI() {
+    elapsedTxt.textContent = formatTime(elapsedMs);
+    const sec = elapsedMs / 1000;
+    timerPill.classList.remove("warn", "over");
+    if (sec >= 175) timerPill.classList.add("over");
+    else if (sec >= 165) timerPill.classList.add("warn");
+
+    const maxScroll = Math.max(1, stage.scrollHeight - stage.clientHeight);
+    const pct = Math.min(100, (stage.scrollTop / maxScroll) * 100);
+    progressFill.style.width = `${pct.toFixed(1)}%`;
+
+    const guideY = window.innerHeight * 0.25;
+    let activeIdx = 1;
+    blocks.forEach((b, i) => {
+      if (b.getBoundingClientRect().top <= guideY + 60) activeIdx = i + 1;
+    });
+    blockStatus.textContent = `Bloque ${activeIdx} / ${blocks.length}`;
+  }
+
+  function pixelsPerSecond() {
+    const wpm = Number(wpmRange.value);
+    const totalSec = (TOTAL_WORDS / wpm) * 60;
+    const targetDistance = Math.max(200, scriptCol.scrollHeight - window.innerHeight * 0.65);
+    return targetDistance / totalSec;
+  }
+
+  function tick(ts) {
+    if (!running) {
+      lastTs = null;
+      return;
+    }
+    if (lastTs !== null) {
+      const dt = Math.min(100, ts - lastTs);
+      elapsedMs += dt;
+      scrollAccum += (pixelsPerSecond() * dt) / 1000;
+      if (scrollAccum >= 1) {
+        const step = Math.floor(scrollAccum);
+        stage.scrollTop += step;
+        scrollAccum -= step;
+      }
+      updateTimerUI();
+      if (stage.scrollTop >= stage.scrollHeight - stage.clientHeight - 2) {
+        pauseScroll();
+        return;
+      }
+    }
+    lastTs = ts;
+    requestAnimationFrame(tick);
+  }
+
+  function startScrollWithCountdown() {
+    if (countingDown) return;
+    if (stage.scrollTop > 10 || elapsedMs > 500) {
+      running = true;
+      playBtn.textContent = "⏸ Pausar (Espacio)";
+      requestAnimationFrame(tick);
+      return;
+    }
+    countingDown = true;
+    let count = 3;
+    countdownOverlay.textContent = String(count);
+    countdownOverlay.classList.add("visible");
+    const iv = setInterval(() => {
+      count -= 1;
+      if (count <= 0) {
+        clearInterval(iv);
+        countdownOverlay.classList.remove("visible");
+        countingDown = false;
+        running = true;
+        playBtn.textContent = "⏸ Pausar (Espacio)";
+        requestAnimationFrame(tick);
+      } else {
+        countdownOverlay.textContent = String(count);
+      }
+    }, 850);
+  }
+
+  function pauseScroll() {
+    running = false;
+    lastTs = null;
+    playBtn.textContent = "▶ Continuar (Espacio)";
+  }
+
+  function togglePlay() {
+    if (running) pauseScroll();
+    else startScrollWithCountdown();
+  }
+
+  function resetAll() {
+    running = false;
+    countingDown = false;
+    countdownOverlay.classList.remove("visible");
+    elapsedMs = 0;
+    scrollAccum = 0;
+    lastTs = null;
+    stage.scrollTop = 0;
+    playBtn.textContent = "▶ Iniciar (Espacio)";
+    updateTimerUI();
+  }
+
+  playBtn.addEventListener("click", togglePlay);
+  resetBtn.addEventListener("click", resetAll);
+  mirrorBtn.addEventListener("click", () => {
+    appRoot.classList.toggle("mirrored");
+    mirrorBtn.classList.toggle("btn-active");
+  });
+
+  wpmRange.addEventListener("input", () => {
+    wpmVal.textContent = `${wpmRange.value} WPM`;
+  });
+  sizeRange.addEventListener("input", () => {
+    sizeVal.textContent = `${sizeRange.value} px`;
+    scriptCol.style.setProperty("--prompt-size", `${sizeRange.value}px`);
+  });
+
+  stage.addEventListener("scroll", updateTimerUI);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.code === "Space") {
+      e.preventDefault();
+      togglePlay();
+    } else if (e.key === "r" || e.key === "R") {
+      resetAll();
+    } else if (e.key === "m" || e.key === "M") {
+      mirrorBtn.click();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      wpmRange.value = String(Math.min(175, Number(wpmRange.value) + 4));
+      wpmRange.dispatchEvent(new Event("input"));
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      wpmRange.value = String(Math.max(120, Number(wpmRange.value) - 4));
+      wpmRange.dispatchEvent(new Event("input"));
+    }
+  });
+
+  updateTimerUI();
+})();
+</script>
+</body>
+</html>

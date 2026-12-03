@@ -4,3 +4,12 @@ __pycache__/
 Manual_Oslo_2018 (2).pdf
 gestion-de-tecnologia-e-innovacion-ean-Ortiz.pdf
 ~$*.docx
+03_Video_pitch/remotion/node_modules/
+03_Video_pitch/remotion/out/
+03_Video_pitch/tomas/*.mp4
+03_Video_pitch/tomas/*.mov
+03_Video_pitch/tomas/*.mkv
+03_Video_pitch/tomas/*.wav
+03_Video_pitch/tomas/*.mp3
+03_Video_pitch/remotion/public/presenter/
+03_Video_pitch/remotion/public/recordings/

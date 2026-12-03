@@ -1,0 +1,32 @@
+{
+  "name": "tsool-becas-pitch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Video Pitch Tsool Becas — Equipo Munin (Sureste Innova 2026)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts TsoolPitch ../Tsool_Becas_Video_Pitch_Final.mp4",
+    "still": "remotion still src/index.ts TsoolPitch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.240",
+    "@remotion/media-utils": "^4.0.240",
+    "@remotion/transitions": "^4.0.240",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.240"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "playwright-core": "^1.50.0",
+    "typescript": "^5.7.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@remotion/compositor-win32-x64-msvc"
+    ]
+  }
+}
