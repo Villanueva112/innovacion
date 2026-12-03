@@ -6,7 +6,7 @@
 
 ## F.1 Estrategia de búsqueda
 
-Se ejecutó un ejercicio de **vigilancia tecnológica, competitiva, comercial y de entorno** (Ortiz & Nagles, 2013, Tabla 4.3, p. 242) entre noviembre y diciembre de 2026, consultando bases de patentes internacionales, registros marcarios en México y literatura científica de acceso abierto.
+Se ejecutó un ejercicio de **vigilancia tecnológica, competitiva, comercial y de entorno** (Ortiz & Nagles, 2013, Tabla 4.3, p. 242) entre noviembre y diciembre de 2026, consultando bases de patentes internacionales, registros marcarios en México (IMPI MARCIA) y literatura científica de acceso abierto.
 
 ### Tabla 1. Bitácora de búsqueda
 
@@ -14,7 +14,7 @@ Se ejecutó un ejercicio de **vigilancia tecnológica, competitiva, comercial y 
 | :--- | :--- | :--- | :---: | :---: |
 | 01-dic-2026 | Google Patents / Espacenet | `(scholarship OR grant) AND (matching system OR eligibility) AND (student portal OR database)` | >250 | 4 patentes base |
 | 01-dic-2026 | Espacenet (EPO) | Clasificación `G06Q50/20` (Educación) + `scholarship` + `checklist` / `deadline` | >120 | 2 familias |
-| 01-dic-2026 | IMPI (MARCIA / Marcanet — consulta abierta) | Clases Niza 41 y 42: `"BecaSur"`, `"RutaBeca"`, `"KaanBeca"`, `"BecaSureste"` | Búsqueda preliminar por denominación | 0 conflictos directos visibles (requiere validación fonética final en MARCIA) |
+| 02-dic-2026 | IMPI (MARCIA — consulta oficial en línea) | Búsqueda 1: `"Tsool Becas"` (Clases Niza 41 y 42)<br>Búsqueda 2: `"Tsool"` (todas las clases, análisis fonético) | 4,342 filtrados / 32,114 (`"Tsool Becas"`)<br>1,763 filtrados / 14,407 (`"Tsool"`)<br>*(300 registros exportados por búsqueda)* | 0 conflictos en Cl. 41; 2 antecedentes fonéticos a vigilar en Cl. 42 (`TXOOL`, `TSOOLIK`) |
 | 01-dic-2026 | SciELO / Redalyc / Google Scholar | `becas universitarias deserción escolar acceso información México educación superior` | >80 artículos | 4 ejes clave |
 
 ---
@@ -39,21 +39,34 @@ Se ejecutó un ejercicio de **vigilancia tecnológica, competitiva, comercial y 
 
 | Número | Diseño | Titular y año | Relación con el proyecto |
 | :--- | :--- | :--- | :--- |
-| N/A (Análisis de aplicabilidad) | Interfaces gráficas web (*UI layouts*) y componentes responsivos estándar | Estándares abiertos / Diseño propio | De acuerdo con Ortiz & Nagles (2013, p. 265), los diseños dictados únicamente por su función técnica no son registrables como diseño industrial; la interfaz visual y guías gráficas se protegen mediante **Derechos de Autor (INDAUTOR)**. |
+| N/A (Análisis de aplicabilidad) | Interfaces gráficas web (*UI layouts*) y componentes responsivos estándar | Estándares abiertos / Diseño propio | De acuerdo con Ortiz & Nagles (2013, p. 265), los diseños dictados únicamente por su función técnica no son registrables como diseño industrial; la interfaz visual y guías gráficas de **Tsool Becas** se protegen mediante **Derechos de Autor (INDAUTOR)**. |
 
 ---
 
 ## F.4 Marcas
 
-Se evaluaron **tres propuestas de nombre comercial** para la plataforma en las **Clases de Niza 41** (servicios de educación e información educativa) y **42** (plataformas tecnológicas web / SaaS), verificando inicialmente que no existan programas oficiales idénticos ni conflictos obvios en búsqueda abierta, sujeto a dictamen fonético final en **MARCIA (IMPI)** antes del registro.
+Tras comparar alternativas iniciales (`BecaSur`, `RutaBeca` y `KaanBeca`), el equipo seleccionó **Tsool Becas** *(del maya yucateco tsool: ordenar, alinear, poner en secuencia)* y ejecutó dos búsquedas en **MARCIA (IMPI)** el 2 de diciembre de 2026:
 
-### Tabla 4. Marcas (Propuestas evaluadas para elección del equipo)
+1. **Consulta por denominación completa `"Tsool Becas"` en Clases Niza 41 y 42:** devolvió 4,342 resultados filtrados por coincidencia con el término descriptivo *"Becas"* (`BECAS CONACYT` Reg. 32187 Cl. 42; `BECAS DIGITALES` Reg. 1144407 Cl. 42 y Reg. 1197950 Cl. 41; `BECAS MOB` Reg. 1400280 Cl. 41; `BECAS LEONARDO` Reg. 2960716 Cl. 41), con **cero registros idénticos o equivalentes para "Tsool Becas"**.
+2. **Consulta por elemento distintivo `"Tsool"`:** identificó que los registros exactos con raíz `TSOOL` / `TSÓOL` pertenecen a clases distintas a educación o software (Cl. 16, 20, 25, 28 y 45). En **Clase 41** no existen antecedentes con raíz `Tsool`; en **Clase 42** existen dos antecedentes fonéticos cercanos (`TXOOL` Reg. 1785249 y `TSOOLIK` Exp. 3683517 en trámite), lo que justifica solicitar **marca mixta** (logotipo geométrico + denominación **Tsool Becas**) priorizando **Clase 41** y complementando en **Clase 42**.
 
-| Expediente / Estado | Denominación propuesta | Clase y titular previsto | Riesgo preliminar y evaluación |
+### Tabla 4. Marcas y antecedentes analizados en MARCIA (IMPI, 02-dic-2026)
+
+| Expediente / Registro | Denominación | Clase Niza y estatus | Relación y evaluación frente a **Tsool Becas** |
 | :--- | :--- | :--- | :--- |
-| Propuesta 1 *(Recomendada)* | **BecaSur** | Clases 41 y 42 — Equipo Munin | **Riesgo bajo-medio** (términos descriptivos combinados: "Beca" + "Sur"). Máxima claridad inmediata para el estudiante del sureste y fácil recordación en Pitch. |
-| Propuesta 2 | **RutaBeca** | Clases 41 y 42 — Equipo Munin | **Riesgo bajo**; comunica el flujo completo (búsqueda → checklist → alertas) y facilita escalar fuera de la región sureste en el futuro. |
-| Propuesta 3 | **KaanBeca** | Clases 41 y 42 — Equipo Munin | **Riesgo muy bajo** de colisión fonética en IMPI; incorpora raíz maya (*Kaan*, guía/altura/soporte) con fuerte identidad peninsular. |
+| Propuesta elegida *(Equipo Munin)* | **Tsool Becas** *(Marca Mixta)* | Clases **41** (educación/información) y **42** (plataforma web) | **Riesgo muy bajo en Cl. 41** (sin colisiones) y **bajo-moderado en Cl. 42** al presentarse como marca mixta con logotipo propio y descriptor educativo. |
+| Exp. `2796063` / Reg. `2483993`<br>Exp. `2816582` / Reg. `2508750` | **TSÓOL** / **TSOOL** | Cl. **28** (Registrada)<br>Cl. **25** (Registrada) | Sin conflicto por principio de especialidad (productos deportivos y vestimenta, ajenos a Cl. 41 y 42). |
+| Exp. `1884279` / Reg. `1785249` | **TXOOL** | Cl. **42** (Registrada) | Antecedente fonético en Clase 42; diferenciable por grafía, logotipo mixto y giro específico de becas educativas. |
+| Exp. `3683517` | **TSOOLIK** | Cl. **42** (En trámite, 12/08/2026) | Solicitud en trámite con raíz compartida; sugiere prioridad inmediata en Clase 41 y seguimiento en Clase 42. |
+| Exp. `1062213` / Reg. `1197950` | **BECAS DIGITALES** | Cl. **41** (Registrada) | Coincidencia únicamente en el vocablo genérico *"Becas"*, no apropiable en exclusiva; el elemento distintivo **`Tsool`** aporta diferenciación plena. |
+
+![Evidencia IMPI MARCIA — Búsqueda Tsool Becas Clases 41 y 42](assets/imagenes/evidencia_impi_tsool_becas.png)
+
+*Figura 1. Búsqueda oficial en MARCIA-IMPI para la denominación `"Tsool Becas"` filtrada en Clases Niza 41 y 42 (02-dic-2026).*
+
+![Evidencia IMPI MARCIA — Búsqueda fonética Tsool](assets/imagenes/evidencia_impi_tsool.png)
+
+*Figura 2. Búsqueda oficial complementaria en MARCIA-IMPI sobre el elemento distintivo `"Tsool"` (02-dic-2026).*
 
 ---
 
@@ -78,14 +91,14 @@ Se evaluaron **tres propuestas de nombre comercial** para la plataforma en las *
 | **TRL 1** | Principios básicos observados | Diagnóstico de dispersión informativa en convocatorias y deserción universitaria en el sureste (SEP, INEGI, CONEVAL). | **Sí** |
 | **TRL 2** | Concepto tecnológico formulado | Definición de buscador normalizado + reglas de incompatibilidad + checklist documental + alertas + arquitectura serverless ligera (Anexo B). | **Sí** |
 | **TRL 3** | Prueba de concepto experimental | Estudio cualitativo (Empatizar), modelo de datos relacional normalizado, flujos de usuario (Anexo D) y validación de taxonomía con convocatorias reales. | **Sí** |
-| **TRL 4** | Validación en entorno de laboratorio | Mockups navegables de alta fidelidad autocontenidos (HTML/CSS/JS, Anexos C y E) con pantallas interactivas y pruebas heurísticas/usabilidad en entorno controlado. | **En curso (Nivel declarado: TRL 3–4)** |
+| **TRL 4** | Validación en entorno de laboratorio | Prototipo web navegable autocontenido de **Tsool Becas** (HTML/CSS/JS, Anexos C y E) con persistencia local, exportación `.ics` y casos de prueba CP-01 a CP-08 validados. | **En curso (Nivel declarado: TRL 3–4)** |
 
 ---
 
 ## F.7 Conclusiones sobre la originalidad
 
-El estado de la técnica muestra soluciones estadounidenses orientadas a suscripciones comerciales (`US11393061B2`), portales gubernamentales mexicanos fragmentados (SUBES, SEGEY/SIIES) y directorios genéricos estáticos saturados de publicidad. **No existe una plataforma regional enfocada al sureste mexicano que combine taxonomía normalizada de elegibilidad, alertas de incompatibilidad entre becas, checklist documental reutilizable, diseño de bajo consumo de datos y sello de fuente oficial verificada.**
+El estado de la técnica muestra soluciones estadounidenses orientadas a suscripciones comerciales (`US11393061B2`), portales gubernamentales mexicanos fragmentados (SUBES, SEGEY/SIIES) y directorios genéricos estáticos saturados de publicidad. **No existe una plataforma regional enfocada al sureste mexicano que combine taxonomía normalizada de elegibilidad, alertas de incompatibilidad entre becas, checklist documental reutilizable, exportación de recordatorios sin registro, diseño de bajo consumo de datos y sello de fuente oficial verificada.**
 
-En coherencia con el marco mexicano de propiedad intelectual (Ortiz & Nagles, 2013, Tabla 4.8; Manual de Oslo, 2018, Tabla 5.1), el proyecto no pretende patentar software puro, sino proteger sus activos mediante:
-1. **Derechos de Autor (INDAUTOR):** Registro del código fuente, interfaz gráfica y compilación/estructura original de la base de datos curada.
-2. **Registro de Marca (IMPI):** Registro del nombre comercial elegido (`BecaSur`, `RutaBeca` o `KaanBeca`) y logotipo en Clases 41 y 42 tras búsqueda fonética definitiva en MARCIA.
+En coherencia con el marco mexicano de propiedad intelectual (Ortiz & Nagles, 2013, Tabla 4.8; Manual de Oslo, 2018, Tabla 5.1), **Tsool Becas** protege sus activos mediante:
+1. **Derechos de Autor (INDAUTOR):** Registro del código fuente, interfaz gráfica, logotipo vectorial y compilación original de la base de datos curada.
+2. **Registro de Marca Mixta (IMPI):** Solicitud de la denominación **Tsool Becas** y su signo gráfico en **Clase 41** (viabilidad alta sin antecedentes `Tsool`) y **Clase 42** (diferenciada frente a `TXOOL`/`TSOOLIK` mediante diseño y giro educativo).

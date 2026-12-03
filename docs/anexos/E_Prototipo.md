@@ -1,36 +1,37 @@
 # Anexo E. Prototipo
 
-> **Nivel de madurez tecnológica declarado:** **TRL 3–4** (mockups navegables de alta fidelidad en entorno controlado, sin backend productivo ni base de datos en línea).
+> **Nivel de madurez tecnológica declarado:** **TRL 3–4** (prototipo web navegable de alta fidelidad de **Tsool Becas** en entorno controlado, 100 % determinista, sin backend productivo ni base de datos en línea).
 
 ---
 
 ## E.1 Alcance del prototipo
 
-El prototipo demuestra de extremo a extremo la experiencia del estudiante y la lógica central de diferenciación mediante un sitio web estático autocontenido (HTML/CSS/JS), sin requerir servidor ni conexión a internet.
+El prototipo demuestra de extremo a extremo la experiencia del estudiante y la lógica central de diferenciación de **Tsool Becas** mediante un archivo web estático autocontenido (HTML5/CSS3/JS moderno < 95 KB), sin requerir servidor ni conexión a internet para su operación.
 
 ### Tabla 1. Funciones del prototipo
 
 | Función | Incluida | Observaciones |
 | :--- | :---: | :--- |
-| **Perfil del estudiante (Modo invitado y filtros)** | **Sí** | Configura estado, tipo de plantel, promedio y apoyo sin registro obligatorio (LFPDPPP). |
-| **Becas compatibles y semáforo de incompatibilidad** | **Sí** | Catálogo con 10 convocatorias ilustrativas del sureste/nacionales y validación determinista al detectar apoyos incompatibles (ej. SUBES vs. SEGEY). |
-| **Detalle, fuente verificada y checklist reutilizable** | **Sí** | Enlace a portal oficial, guía por documento, reutilización entre múltiples becas y barra de avance. |
-| **Alertas de plazo, archivo automático y curaduría** | **Sí** | Semáforo por días restantes (≤7 / 8–15 / >15), sección de cerradas automáticas y cola simulada de *"Reportar cambio"*. |
-| **Persistencia en BD real y envío real de correos** | **No** | Fuera de alcance en TRL 3–4 (estado en memoria del navegador; previsto para Fase TRL 5–6 con base relacional SQL gestionada y servicio de correo transaccional). |
+| **Perfil del estudiante (Modo invitado + `localStorage`)** | **Sí** | Configura alias, estado, plantel, promedio, semestre, apoyo y necesidad económica sin cuenta obligatoria (LFPDPPP); persiste localmente en el navegador con reinicio seguro. |
+| **Evaluación regla por regla y semáforo de incompatibilidad** | **Sí** | Catálogo con 10 convocatorias ilustrativas de los 5 estados del sureste/nacionales, evaluación transparente criterio a criterio (`✓ Cumples / — Revisar`) y comparador lado a lado (SUBES vs. SEGEY/SEDUC/SEQ). |
+| **Checklist documental reutilizable e impacto ambiental** | **Sí** | Guías prácticas desplegables, conteo *"Reutilizado en N beca(s)"*, barra nativa `<progress>` y cálculo dinámico de hojas de papel y traslados informativos evitados. |
+| **Alertas de plazo, exportación `.ics`, archivo y curaduría** | **Sí** | Semáforo por días restantes (≤ 7 / 8–15 / > 15), descarga real de calendario estándar `.ics` (RFC 5545), archivo de cerradas y cola comunitaria *"Reportar cambio"*. |
+| **Tema Claro/Oscuro adaptable (`light-dark()`)** | **Sí** | Paleta *Caliza, Jade y Tinta Abisal* con selector accesible y respeto a `prefers-color-scheme` y `prefers-reduced-motion`. |
+| **Persistencia en BD remota y envío real de correos** | **No** | Fuera de alcance en TRL 3–4 (estado almacenado solo localmente en el navegador; previsto para Fase TRL 5–6 con base relacional SQL gestionada y servicio SMTP transaccional). |
 
 ---
 
 ## E.2 Capturas del prototipo en acción
 
-Las capturas reales de las pantallas en funcionamiento se generaron directamente sobre `02_Anexos/E_Prototipo/mockup_navegable/index.html`, demostrando el catálogo filtrado por perfil y la alerta determinista de incompatibilidad:
+Las capturas reales de las pantallas en funcionamiento se generaron directamente sobre `02_Anexos/E_Prototipo/mockup_navegable/index.html`, demostrando el explorador filtrado por perfil y el comparador determinista de incompatibilidad:
 
 ![Prototipo en funcionamiento — Explorador filtrado](assets/imagenes/mockups/c3_becas.png)
 
-*Figura 1. Prototipo navegable en funcionamiento: explorador de becas verificadas y espacio contextual ético.*
+*Figura 1. Prototipo navegable de Tsool Becas en funcionamiento: explorador de becas verificadas y espacio contextual ético.*
 
-![Prototipo en acción — Detección de incompatibilidad](assets/imagenes/mockups/c4_detalle_incompatibilidad.png)
+![Prototipo en acción — Comparador de incompatibilidad](assets/imagenes/mockups/c4_detalle_incompatibilidad.png)
 
-*Figura 2. Validación en vivo de incompatibilidad entre SUBES y beca estatal antes de tramitar documentos.*
+*Figura 2. Comparador lado a lado en vivo ante incompatibilidad entre SUBES y beca estatal antes de tramitar documentos.*
 
 ---
 
@@ -44,12 +45,12 @@ Las capturas reales de las pantallas en funcionamiento se generaron directamente
 
 ## E.4 Instrucciones de uso
 
-1. Abrir el archivo `02_Anexos/E_Prototipo/mockup_navegable/index.html` con doble clic en cualquier navegador (Chrome, Edge, Firefox o navegador móvil).
-2. En **Inicio**, pulsar **"Explorar sin cuenta (Modo Invitado)"** o ir a **Perfil** para elegir estado (ej. *Yucatán*), plantel *Pública* y promedio *86*.
-3. En **Becas**, revisar las tarjetas filtradas y abrir **"Jóvenes Escribiendo el Futuro (SUBES)"**.
-4. Pulsar **"Agregar a Mis Postulaciones"**: como *Beca Estatal de Manutención Yucatán* ya está guardada por defecto, se activará el **modal de alerta de incompatibilidad** explicando la regla de no duplicidad.
-5. Agregar **"Apoyo Universitario de Transporte Mérida"** para comprobar compatibilidad acumulable y abrir la pestaña **Documentos** para ver los requisitos reutilizados y marcar casillas.
-6. En **Detalle**, pulsar **"Reportar cambio o enlace caído"** y verificar que el reporte aparece en la pestaña **Alertas y Curaduría**.
+1. Abrir el archivo `02_Anexos/E_Prototipo/mockup_navegable/index.html` con doble clic en cualquier navegador moderno (Chrome, Edge, Firefox, Safari o navegador móvil).
+2. En **Inicio**, revisar el resumen vivo y la **Ruta Tsool**, y pulsar **"Explorar sin cuenta (Modo Invitado)"** o ir a **Perfil** para ajustar estado (ej. *Yucatán*), plantel *Pública*, promedio *86* y semestre *4*.
+3. En **Explorar**, filtrar convocatorias (o activar *"Mostrar solo becas compatibles con mi perfil"*) y abrir **"Jóvenes Escribiendo el Futuro (SUBES)"** para revisar la tabla de evaluación regla por regla.
+4. Pulsar **"Comparar"** o **"Agregar a Mis Postulaciones"**: como *Beca Estatal de Manutención Yucatán* viene guardada por defecto, se abrirá el **comparador modal de incompatibilidad** explicando la regla de no duplicidad.
+5. Agregar **"Apoyo Universitario de Transporte Mérida"** para comprobar compatibilidad acumulable y abrir **Documentos** para ver requisitos reutilizados, marcar casillas y observar el **Impacto ambiental personal**.
+6. En **Detalle**, pulsar **"Reportar cambio o enlace caído"** y abrir **Alertas y Curaduría** para ver el reporte en la cola de revisión y probar **"Exportar alertas (.ics)"**.
 
 ---
 
@@ -60,17 +61,19 @@ Las capturas reales de las pantallas en funcionamiento se generaron directamente
 | Caso | Resultado esperado | Resultado obtenido | Estado |
 | :--- | :--- | :--- | :---: |
 | **CP-01:** Exploración en modo invitado | Acceder y filtrar becas sin crear cuenta | Navegación y filtros activos desde el primer clic | **Aprobado** |
-| **CP-02:** Filtrado por perfil (Yucatán / Pública / 86) | Mostrar solo convocatorias compatibles con el perfil | Filtra correctamente SUBES, SEGEY, Transporte, Bécalos y Santander | **Aprobado** |
-| **CP-03:** Detección de incompatibilidad | Alertar conflicto al combinar SUBES + SEGEY Manutención | Despliega modal con opción de reemplazar o conservar beca | **Aprobado** |
-| **CP-04:** Reutilización en checklist documental | Contar documentos compartidos y actualizar barra de % | Muestra *"Reutilizado en N beca(s)"* y recalcula porcentaje al marcar | **Aprobado** |
+| **CP-02:** Filtrado y evaluación regla por regla | Calcular compatibilidad por estado, plantel, promedio, semestre y necesidad | Etiqueta `Compatible N/5` y desglose por criterio en ficha | **Aprobado** |
+| **CP-03:** Detección y comparador de incompatibilidad | Alertar conflicto al combinar SUBES + SEGEY Manutención | Despliega `<dialog>` comparador con reemplazo o conservación | **Aprobado** |
+| **CP-04:** Reutilización documental e impacto personal | Contar documentos compartidos, actualizar `<progress>` y estimar hojas/traslados | Recalcula porcentaje, *"Reutilizado en N beca(s)"* y ahorro ambiental | **Aprobado** |
 | **CP-05:** Alertas y caducidad automática | Ordenar por días restantes y separar becas vencidas | Semáforo rojo/ámbar/verde y beca vencida en archivo cerrado | **Aprobado** |
-| **CP-06:** Reporte comunitario a cola de curaduría | Registrar aviso de 1 clic en cola de revisión | Agrega registro *"Pendiente de revisión (< 24 h)"* en panel admin | **Aprobado** |
+| **CP-06:** Reporte comunitario a cola de curaduría | Registrar aviso de 1 clic en cola de revisión | Agrega registro *"Pendiente de revisión (< 24 h)"* con fecha | **Aprobado** |
+| **CP-07:** Exportación real de calendario `.ics` | Generar archivo RFC 5545 con recordatorio `VALARM` | Descarga `tsool-becas-alertas.ics` válido para calendarios | **Aprobado** |
+| **CP-08:** Persistencia local y tema Claro/Oscuro | Conservar cambios al recargar y conmutar tema accesible | Estado persistido en `localStorage` y contraste WCAG AA en ambos temas | **Aprobado** |
 
 ---
 
 ## E.6 Limitaciones conocidas
 
-1. **Datos demostrativos locales:** las 10 convocatorias, montos y días restantes están precargados en código como referencia demostrativa y no consumen una API en tiempo real.
-2. **Sin persistencia en servidor ni autenticación real:** al recargar la página el estado vuelve a sus valores iniciales; la cuenta opcional y el botón de donación simulan la experiencia visual prevista para TRL 5+.
-3. **Sin envío real de correos:** las alertas 30/15/7 días se visualizan en pantalla sin servidor SMTP conectado.
+1. **Datos demostrativos locales:** las 10 convocatorias y montos están precargados en código como referencia ilustrativa y no consumen una API en tiempo real.
+2. **Persistencia exclusivamente local:** los cambios del usuario se almacenan en `localStorage` del navegador actual, sin sincronización entre dispositivos ni base de datos remota (TRL 5+).
+3. **Sin envío real de correos:** las alertas 30/15/7 días se visualizan en pantalla y se exportan vía `.ics` local sin servidor SMTP conectado.
 4. **Sin verificación externa automatizada:** la etiqueta *"Fuente oficial verificada"* representa el flujo operativo de curaduría humana diseñado, no un conector automático contra portales externos.

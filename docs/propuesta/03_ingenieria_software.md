@@ -3,11 +3,11 @@
 ### 3.1 Descripción de la solución
 
 #### 3.1.1 Qué hace el software
-`[PENDIENTE_NOMBRE_COMERCIAL]` es una plataforma web *mobile-first* centralizada para el acceso a becas universitarias en el sureste de México, enfocada en cinco capacidades verificables:
-1. **Buscador normalizado con filtros por perfil:** permite consultar convocatorias vigentes según entidad, tipo de plantel (público o privado), promedio aproximado y tipo de apoyo (manutención, transporte, colegiatura o excelencia), sin registro obligatorio para explorar.
-2. **Semáforo determinista de incompatibilidad:** cruza reglas oficiales de no duplicidad entre programas guardados (p. ej., SUBES federal frente a manutención estatal) y advierte conflictos antes de postular, destacando apoyos sí acumulables (p. ej., transporte).
-3. **Gestor y checklist documental reutilizable:** agrupa documentos base (CURP, INE, constancia vigente, kardex, comprobantes) compartidos entre varias convocatorias para evitar trámites e impresiones duplicadas.
-4. **Calendario de alertas tempranas y caducidad automática:** ordena postulaciones por días restantes (semáforo ≤ 7, 8–15 y > 15 días), habilita avisos opt-in por correo (30, 15 y 7 días) y archiva automáticamente convocatorias vencidas.
+**Tsool Becas** *(del maya yucateco tsool: ordenar, alinear, poner en secuencia)* es una plataforma web *mobile-first* centralizada para el acceso a becas universitarias en el sureste de México, enfocada en cinco capacidades verificables:
+1. **Buscador normalizado con evaluación regla por regla:** permite consultar convocatorias vigentes según entidad, tipo de plantel (público o privado), promedio, semestre y tipo de apoyo, sin registro obligatorio para explorar y mostrando qué criterios cumple el estudiante.
+2. **Semáforo determinista de incompatibilidad:** cruza reglas oficiales de no duplicidad entre programas guardados (p. ej., SUBES federal frente a manutención estatal) mediante comparador lado a lado antes de postular, destacando apoyos sí acumulables (p. ej., transporte).
+3. **Gestor y checklist documental reutilizable + impacto personal:** agrupa documentos base (CURP, INE, constancia vigente, kardex, comprobantes) compartidos entre varias convocatorias para evitar trámites e impresiones duplicadas, estimando hojas y traslados ahorrados.
+4. **Calendario de alertas tempranas (.ics) y caducidad automática:** ordena postulaciones por días restantes (semáforo ≤ 7, 8–15 y > 15 días), permite exportar recordatorios estándar `.ics` (o activar avisos opt-in por correo 30, 15 y 7 días) y archiva automáticamente convocatorias vencidas.
 5. **Trazabilidad oficial y curaduría sostenible:** cada ficha exhibe enlace directo al portal oficial emisor, fecha de última verificación humana y un botón de un clic (*"Reportar cambio"*) conectado a la cola de revisión administrativa. El sistema **no emplea motores de IA, NLP ni scraping autónomo** en producción, evitando alucinaciones en requisitos legales y sobrecostos operativos.
 
 #### 3.1.2 Cómo funciona para el usuario
@@ -27,7 +27,7 @@ El diseño siguió las cinco etapas de *Design Thinking* (Anexo A), reconocidas 
 | **1. Empatizar** | Sesiones cualitativas en línea + Mapa de Empatía (Anexo G). | Reveló asimetría informativa, estrés financiero y uso improvisado de capturas/notas. |
 | **2. Definir** | Dos arquetipos regionales, POV, *Customer Journey Map* y tres HMW. | Priorizó modo invitado sin fricción, diseño ligero móvil y guías claras de requisitos. |
 | **3. Idear** | Lluvia de ideas, listado de atributos (Ortiz & Nagles, 2013) y matriz impacto/esfuerzo. | Seleccionó curaduría verificada + reglas deterministas; descartó IA/scraping por costo y riesgo. |
-| **4. Prototipar** | Bocetos de baja fidelidad → Mockups navegables HTML de alta fidelidad (Anexos C y E). | Validó navegación *mobile-first* (< 45 KB) con 10 convocatorias de referencia. |
+| **4. Prototipar** | Bocetos de baja fidelidad → Prototipo navegable **Tsool Becas** HTML/CSS/JS (Anexos C y E). | Validó navegación *mobile-first* (< 95 KB) con 10 convocatorias de referencia. |
 | **5. Evaluar** | Verificación heurística de Nielsen y recorrido de 6 casos de prueba sobre el mockup. | Confirmó detección de incompatibilidad, reutilización documental y flujo de reporte comunitario. |
 
 ### 3.2 Innovación tecnológica
@@ -38,7 +38,7 @@ Conforme al **Manual de Oslo (OECD & Eurostat, 2018, §3.30–3.49)**, el proyec
 #### 3.2.2 Resultados de búsquedas de patentes, diseños, marcas y artículos
 Mediante vigilancia tecnológica estructurada en cuatro frentes (Ortiz & Nagles, 2013, Tabla 4.3, p. 242; detalles en Anexo F), se analizaron bases internacionales y nacionales:
 - **Patentes (Google Patents / Espacenet):** Se identificaron antecedentes estadounidenses como `US10068304B1` (motor genérico de emparejamiento), `US20160125561A1 / US11393061B2` (familia Scholly, buscador comercial estadounidense por suscripción) y `US6345278B1` (motor universal de formularios). Ninguno posee validez territorial en México ni modela reglas de incompatibilidad del ecosistema SUBES/estatal del sureste.
-- **Diseños industriales y marcas (IMPI):** Los diseños puramente funcionales en interfaces web no son registrables como diseño industrial (Ortiz & Nagles, 2013, p. 265). En Clases Niza 41 y 42 se evaluaron tres denominaciones candidatas (`BecaSur`, `RutaBeca` y `KaanBeca`) sin conflictos directos evidentes en consulta preliminar, pendientes de dictamen fonético final en MARCIA-IMPI.
+- **Diseños industriales y marcas (IMPI):** Los diseños puramente funcionales en interfaces web no son registrables como diseño industrial (Ortiz & Nagles, 2013, p. 265). Tras evaluar denominaciones previas (`BecaSur`, `RutaBeca` y `KaanBeca`), se seleccionó **Tsool Becas** y se realizó búsqueda oficial en **MARCIA-IMPI** (02-dic-2026) en **Clases Niza 41 y 42**: la consulta por `"Tsool Becas"` arrojó 0 colisiones idénticas (los 4,342 registros corresponden al término genérico *"Becas"*) y la consulta por `"Tsool"` mostró cero registros con raíz `Tsool` en Clase 41, identificando únicamente antecedentes fonéticos en Clase 42 (`TXOOL` Reg. 1785249 y `TSOOLIK` Exp. 3683517 en trámite), por lo que se recomienda registro como **marca mixta** (logotipo + denominación) priorizando Clases 41 y 42 (Anexo F).
 - **Artículos científicos (SciELO / Redalyc):** La literatura mexicana confirma que el abandono universitario responde a presión económica e insuficiencia de capital cultural informativo, y que las becas pierden eficacia sin orientación administrativa oportuna.
 - **Estrategia de protección:** Al no ser patentable el software puro ni las formas de presentar información (LFPPI México; Ortiz & Nagles, 2013, Tabla 4.7), la protección integral se articula mediante **Derechos de Autor (INDAUTOR)** sobre código fuente y base de datos curada, y **Registro de Marca (IMPI)** (OECD & Eurostat, 2018, Tabla 5.1).
 

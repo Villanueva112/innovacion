@@ -15,14 +15,17 @@ equipo:
       frente: "Frente E — Integración documental y pitch (propuesta maestra, estilo Word/PDF, roadmap, guiones)"
 
 proyecto:
-  nombre_comercial: "[PENDIENTE_NOMBRE_COMERCIAL]"
-  candidatos_nombre:
+  nombre_comercial: "Tsool Becas"
+  significado_marca: "Del maya yucateco 'tsool' (ordenar, alinear, poner en secuencia) + 'Becas'"
+  candidatos_evaluados:
+    - nombre: "Tsool Becas"
+      enfoque: "ELEGIDA — Identidad peninsular/maya distintiva + verificación preliminar en IMPI MARCIA (Clases 41 y 42)"
     - nombre: "BecaSur"
-      enfoque: "Recomendada — identidad directa de becas + sureste mexicano"
+      enfoque: "Descartada frente a términos descriptivos regionales"
     - nombre: "RutaBeca"
-      enfoque: "Enfocada en acompañamiento paso a paso y escalabilidad nacional"
+      enfoque: "Descartada por menor diferenciación cultural"
     - nombre: "KaanBeca"
-      enfoque: "Identidad regional peninsular/maya con alta diferenciación fonética"
+      enfoque: "Descartada por menor claridad fonética frente a Tsool Becas"
   titulo_convocatoria: "Propuesta final: acceso a becas universitarias"
   convocatoria: "Convocatoria Sureste Innova: Ingeniería para el Desarrollo Sostenible"
   area_tematica: "Inclusión Social y Bienestar Comunitario"

@@ -1,7 +1,7 @@
 ## 1. Resumen ejecutivo
 
 ### 1.1 Nombre del proyecto
-`[PENDIENTE_NOMBRE_COMERCIAL]` *(candidatos bajo dictamen marcario en IMPI: BecaSur, RutaBeca y KaanBeca)* es una plataforma web *mobile-first* centralizada para facilitar el acceso equitativo a becas universitarias en los cinco estados del sureste mexicano, desarrollada por el **Equipo Munin** (Ingeniería de Software, UADY).
+**Tsool Becas** *(del maya yucateco tsool: ordenar, alinear, poner en secuencia; con búsqueda preliminar en MARCIA-IMPI en Clases Niza 41 y 42)* es una plataforma web *mobile-first* centralizada para facilitar el acceso equitativo a becas universitarias en los cinco estados del sureste mexicano, desarrollada por el **Equipo Munin** (Ingeniería de Software, UADY).
 
 ### 1.2 Problema
 En el sureste mexicano cursan estudios superiores más de **416,000 universitarios** (SEP, 2024), enfrentando índices de pobreza multidimensional de hasta **65.96 %** en Chiapas y **26.3 %** en Yucatán (CONEVAL, 2024), además de brechas de conectividad fija (hasta **50.7 %** de hogares sin internet en Chiapas; ENDUTIH, 2024). A tasa nacional de abandono superior (7.1 %), cerca de **30,000 jóvenes** interrumpen su carrera cada año. Nuestras entrevistas cualitativas (*Design Thinking*, etapa *Empatizar*) confirmaron que el obstáculo crítico no es solo la falta de apoyos, sino la **dispersión de convocatorias, requisitos cambiantes y reglas ocultas de incompatibilidad**, que provocan postulaciones tardías o rechazos evitables.

@@ -39,4 +39,4 @@ Aplicando *benchmarking* tecnológico en siete pasos (Ortiz & Nagles, 2013, p. 2
 | **SEGEY / SIIES / IBECEY** | Estatal | PDFs y comunicados dispersos sin filtros combinados ni compatibilidad. | Exige revisión manual constante o traslados presenciales. |
 | **Bécalos / Telmex / Santander** | Privado | Portales aislados con calendarios y requisitos inconexos. | Baja visibilidad oportuna en zonas rurales o primer ingreso. |
 | **Becas-México / Universia** | Directorios | Artículos estáticos con alta publicidad, sin checklist ni vigencia estricta. | Enlaces caducos, poca especificidad sureste y rastreo comercial. |
-| **Propuesta Munin (`[PENDIENTE_NOMBRE_COMERCIAL]`)** | **Sureste** | **Buscador + semáforo de incompatibilidad + checklist + alertas + caducidad.** | **100 % gratis, sin venta de datos (LFPDPPP) y carga < 300 KB.** |
+| **Tsool Becas (Equipo Munin)** | **Sureste** | **Buscador + evaluación regla por regla + incompatibilidad + checklist + alertas.** | **100 % gratis, sin venta de datos (LFPDPPP) y carga < 300 KB.** |
