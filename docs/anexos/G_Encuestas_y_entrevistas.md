@@ -1,6 +1,6 @@
 # Anexo G. Encuestas y Entrevistas
 
-> **Enfoque metodológico:** En cumplimiento de la convocatoria (*"Análisis de Encuestas o entrevistas a clientes potenciales"*), este anexo formaliza el **estudio cualitativo realizado mediante entrevistas/sesiones en línea** durante la etapa *Empatizar* (`Reporte_Etapa_Empatizar_Design_Thinking.pdf`), triangulado con estadística oficial verificable del sureste (SEP, INEGI, CONEVAL) — sin fabricar encuestas cuantitativas ficticias.
+> **Enfoque metodológico:** En cumplimiento de la convocatoria (*"Análisis de Encuestas o entrevistas a clientes potenciales"*), este anexo formaliza el **estudio cualitativo realizado mediante entrevistas/sesiones en línea** durante la etapa *Empatizar* (documentado visualmente en el Anexo A, sección A.2), triangulado con estadística oficial verificable del sureste (SEP, 2024; ANUIES, 2024; CONEVAL, 2025; INEGI, 2024a, 2024b) — sin fabricar encuestas cuantitativas ficticias.
 
 ---
 
@@ -15,7 +15,7 @@ Comprender de primera mano las barreras informativas, administrativas y emociona
 - **Población objetivo:** Estudiantes universitarios que requieren apoyo económico para iniciar o mantener sus estudios superiores.
 - **Muestra cualitativa participante:** **24 estudiantes universitarios** (`n = 24`) que han intentado postularse a becas económicas o buscan activamente apoyo financiero para continuar sus estudios.
 - **Criterio de selección y modalidad:** Muestreo intencional por conveniencia entre estudiantes universitarios de la región; sesiones cualitativas semiestructuradas realizadas de manera virtual (*online*).
-- **Triangulación cuantitativa:** Para dimensionar el universo regional sin inventar muestras propias, el estudio se cruza con datos censales y muestrales oficiales de los **5 estados del sureste** (~416,000+ estudiantes universitarios según SEP 2023–2024; tasas de pobreza CONEVAL 2024 y conectividad ENDUTIH 2024).
+- **Triangulación cuantitativa:** Para dimensionar el universo regional sin inventar muestras propias, el estudio se cruza con datos censales y muestrales oficiales de los **5 estados del sureste** (~416,000+ estudiantes universitarios según SEP, 2024 y ANUIES, 2024; tasas de pobreza de CONEVAL, 2025 y conectividad de INEGI, 2024a).
 
 ---
 
@@ -40,26 +40,26 @@ Se informó verbalmente al inicio de cada sesión virtual que la participación 
 
 En sustitución de una encuesta propia no aplicada, la siguiente tabla resume los **indicadores oficiales verificables** que contextualizan la demanda potencial en el sureste mexicano:
 
-### Tabla 1. Resumen de contexto cuantitativo oficial en el sureste (2023–2024)
+### Tabla G.1. Resumen de contexto cuantitativo oficial en el sureste (2023–2024)
 
 | Indicador oficial (Fuente) | Dato observado | Implicación directa para la plataforma |
 | :--- | :---: | :--- |
-| Matrícula de educación superior en los 5 estados del sureste (SEP, 2023–2024) | **~416,000–428,000** alumnos | Base regional amplia para escalamiento tras piloto en Yucatán (~75,000–79,000 alumnos). |
-| Tasa nacional de abandono escolar superior (SEP / INEGI, 2023–2024) | **7.1 %** anual (~30,000 bajas/año est. en sureste) | Urge intervenir antes del vencimiento de convocatorias críticas de inicio de ciclo. |
-| Incidencia de pobreza multidimensional en el sureste (CONEVAL, 2024) | **17.7 % (Q. Roo) a 65.96 % (Chiapas)** | El servicio debe ser **100 % gratuito** para estudiantes sin barreras de pago. |
-| Hogares con acceso a internet (INEGI ENDUTIH, 2024) | **50.7 % (Chiapas) a 82.3 % (Q. Roo)** | Obliga a una interfaz web ligera, responsiva y optimizada para teléfono celular. |
+| Matrícula de educación superior en los 5 estados del sureste (SEP, 2024; ANUIES, 2024) | **~416,000–428,000** alumnos | Base regional amplia para escalamiento tras piloto en Yucatán (~75,000–79,000 alumnos). |
+| Tasa nacional de abandono escolar superior (SEP, 2024; INEGI, 2024b) | **7.1 %** anual (~30,000 bajas/año est. en sureste) | Urge intervenir antes del vencimiento de convocatorias críticas de inicio de ciclo. |
+| Incidencia de pobreza multidimensional en el sureste (CONEVAL, 2025) | **17.7 % (Q. Roo) a 65.96 % (Chiapas)** | El servicio debe ser **100 % gratuito** para estudiantes sin barreras de pago. |
+| Hogares con acceso a internet (INEGI, 2024a) | **50.7 % (Chiapas) a 82.3 % (Q. Roo)** | Obliga a una interfaz web ligera, responsiva y optimizada para teléfono celular. |
 
 ![Gráfica comparativa de pobreza, internet y matrícula en el sureste](assets/imagenes/graficas/grafica_sureste_indicadores.png)
 
-*Figura 1. Contexto cuantitativo oficial del sureste mexicano (SEP, CONEVAL, INEGI ENDUTIH).*
+*Figura G.1. Contexto cuantitativo oficial del sureste mexicano (SEP, 2024; CONEVAL, 2025; INEGI, 2024a).*
 
 ---
 
 ## G.5 Resultados de las entrevistas
 
-Las respuestas obtenidas en las sesiones *online* se sintetizaron en los cuatro cuadrantes del **Mapa de Empatía** (`contexto/Reporte_Etapa_Empatizar.md`), agrupando las recurrencias temáticas en cinco perfiles de síntesis cualitativa:
+Las respuestas obtenidas en las sesiones *online* se sintetizaron en los cuatro cuadrantes clásicos y el eje de necesidades del **Mapa de Empatía** (Anexo A, Tabla A.1 y Figura A.1), agrupando las recurrencias temáticas en cinco perfiles de síntesis cualitativa:
 
-### Tabla 2. Síntesis de hallazgos cualitativos (Mapa de Empatía)
+### Tabla G.2. Síntesis de hallazgos cualitativos (Mapa de Empatía)
 
 | Eje temático | Perfil / Dimensión observada | Hallazgos clave | Cita representativa registrada |
 | :--- | :--- | :--- | :--- |

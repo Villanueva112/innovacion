@@ -8,10 +8,6 @@
 
 El proyecto adoptó **Design Thinking** como metodología centrada en las personas para comprender el acceso disperso y complejo a las becas universitarias en el sureste mexicano antes de diseñar una solución tecnológica. Este anexo consolida la etapa **Empatizar** (`n = 24`) y completa las fases **Definir**, **Idear**, **Prototipar** y **Evaluar**.
 
-![Ilustración representativa de estudiantes universitarios del sureste consultando becas](assets/imagenes/ilustraciones/anexo_a_contexto_estudiantes.jpg)
-
-*Figura 0. Ilustración representativa del contexto estudiantil universitario del sureste.*
-
 ---
 
 ## A.2 Empatizar
@@ -24,7 +20,7 @@ Se realizaron reuniones cualitativas *online* con **24 estudiantes universitario
 
 ### A.2.3 Mapa de empatía
 
-#### Tabla 1. Mapa de empatía del estudiante universitario
+#### Tabla A.1. Mapa de empatía del estudiante universitario
 
 | Cuadrante | Hallazgos |
 | :--- | :--- |
@@ -34,7 +30,9 @@ Se realizaron reuniones cualitativas *online* con **24 estudiantes universitario
 | **Siente** | Inquietud por requisitos confusos, incertidumbre sobre el proceso, estrés financiero y, a la vez, esperanza y motivación por concluir su carrera. |
 | **Necesita** | Información clara, confiable y actualizada; orientación sobre requisitos y trámites; apoyo para organizar documentos; recordatorios oportunos y acceso equitativo. |
 
-*Figura 1. Mapa de empatía elaborado por el equipo (ver evidencia visual en `Reporte_Etapa_Empatizar_Design_Thinking.pdf`, p. 6).*
+![Mapa de empatía del estudiante universitario](assets/imagenes/empatizar/anexo_a_mapa_empatia.jpg)
+
+*Figura A.1. Mapa de empatía del estudiante universitario elaborado por el equipo en la etapa Empatizar.*
 
 ### A.2.4 Necesidades identificadas
 1. **Información confiable y centralizada:** repositorio único verificado con filtro según perfil académico y estatal.
@@ -46,8 +44,11 @@ Se realizaron reuniones cualitativas *online* con **24 estudiantes universitario
 2. **Impacto emocional y académico:** perder una convocatoria genera estrés financiero que deteriora rendimiento y permanencia escolar.
 3. **Mecanismos de compensación ineficientes:** los estudiantes dependen de capturas de pantalla y notas de voz ante la falta de una herramienta formal.
 
-### A.2.6 Evidencia
-*Figura 2 (Necesidades e insights) y Figura 3 (Evidencia de sesiones de Empatizar) documentadas en `02_Anexos/A_Design_Thinking/1_Empatizar/Reporte_Etapa_Empatizar_Design_Thinking.pdf` (pp. 6–7).*
+### A.2.6 Evidencia de necesidades e insights
+
+![Necesidades e insights de la etapa Empatizar](assets/imagenes/empatizar/anexo_a_necesidades_insights.jpg)
+
+*Figura A.2. Síntesis visual de necesidades, insights y pregunta detonadora obtenida en la etapa Empatizar.*
 
 ---
 
@@ -55,7 +56,7 @@ Se realizaron reuniones cualitativas *online* con **24 estudiantes universitario
 
 ### A.3.1 Arquetipos de usuario
 
-#### Tabla 2. Ficha del arquetipo 1 — Estudiante de nuevo ingreso desinformado
+#### Tabla A.2. Ficha del arquetipo 1 — Estudiante de nuevo ingreso desinformado
 
 | Campo | Descripción |
 | :--- | :--- |
@@ -64,7 +65,7 @@ Se realizaron reuniones cualitativas *online* con **24 estudiantes universitario
 | **Frustraciones** | Desconoce qué becas son compatibles entre sí, interpreta mal los requisitos de constancias y teme perder su única fuente de manutención. |
 | **Objetivo** | Encontrar rápidamente becas vigentes para su plantel y saber exactamente qué papeles tramitar antes del cierre. |
 
-#### Tabla 3. Ficha del arquetipo 2 — Estudiante avanzado con falta de tiempo
+#### Tabla A.3. Ficha del arquetipo 2 — Estudiante avanzado con falta de tiempo
 
 | Campo | Descripción |
 | :--- | :--- |
@@ -78,7 +79,7 @@ Se realizaron reuniones cualitativas *online* con **24 estudiantes universitario
 
 ### A.3.3 Mapa de experiencia del usuario
 
-#### Tabla 4. Mapa de experiencia actual (sin la plataforma)
+#### Tabla A.4. Mapa de experiencia actual (sin la plataforma)
 
 | Etapa | Acción del estudiante | Emoción predominante | Punto de dolor (*Pain point*) |
 | :--- | :--- | :--- | :--- |
@@ -93,8 +94,8 @@ Se realizaron reuniones cualitativas *online* con **24 estudiantes universitario
 2. **Elegibilidad y documentos:** *¿Cómo podríamos evitar que el estudiante pierda becas por incompatibilidades ocultas o documentos faltantes?*
 3. **Seguimiento preventivo:** *¿Cómo podríamos alertar con anticipación realista antes de que venzan los plazos críticos de postulación?*
 
-### A.3.5 Evidencia
-*Figura 4. Síntesis de definición (Arquetipos, POV y Journey Map en tablas 2–4 anteriores).*
+### A.3.5 Síntesis de definición
+La articulación de los dos arquetipos regionales (Tablas A.2 y A.3), la declaración POV y el mapa de experiencia actual (Tabla A.4) delimitaron los tres ejes HMW que guiaron la etapa de ideación.
 
 ---
 
@@ -105,7 +106,7 @@ Se aplicaron dos técnicas formales de creatividad descritas por Ortiz & Nagles 
 
 ### A.4.2 Ideas generadas
 
-#### Tabla 5. Ideas generadas por el equipo
+#### Tabla A.5. Ideas generadas por el equipo
 
 | ID | Idea propuesta | Descripción breve |
 | :---: | :--- | :--- |
@@ -117,7 +118,7 @@ Se aplicaron dos técnicas formales de creatividad descritas por Ortiz & Nagles 
 
 ### A.4.3 Priorización
 
-#### Tabla 6. Matriz de impacto y esfuerzo
+#### Tabla A.6. Matriz de impacto y esfuerzo
 
 | Idea | Impacto en el problema | Esfuerzo / Riesgo técnico | Costo operativo y confiabilidad | Decisión |
 | :---: | :---: | :---: | :---: | :--- |
@@ -130,24 +131,18 @@ Se aplicaron dos técnicas formales de creatividad descritas por Ortiz & Nagles 
 ### A.4.4 Idea seleccionada y justificación
 Se seleccionó **I4** porque ataca simultáneamente las tres raíces del problema sin depender de IA costosa ni sujeta a errores en requisitos legales. La combinación de **curaduría verificada con caducidad automática**, **semáforo determinista de incompatibilidad**, **checklist reutilizable** y **diseño web ultraligero** maximiza confiabilidad y viabilidad financiera.
 
-### A.4.5 Evidencia
-*Figura 5. Matriz de ideación y priorización (Tablas 5 y 6 anteriores).*
-
 ---
 
 ## A.5 Prototipar
 
 ### A.5.1 Prototipo de baja fidelidad
-Se estructuraron cinco vistas esenciales en bocetos de flujo lineal: (1) explorador con filtros rápidos sin registro obligatorio, (2) ficha oficial con badge de compatibilidad, (3) checklist documental reutilizable, (4) calendario de vencimientos con alertas y (5) vista de curaduría administrativa + reporte comunitario. *(Figura 6 en Anexo C).*
+Se estructuraron cinco vistas esenciales en bocetos de flujo lineal: (1) explorador con filtros rápidos sin registro obligatorio, (2) ficha oficial con badge de compatibilidad, (3) checklist documental reutilizable, (4) calendario de vencimientos con alertas y (5) vista de curaduría administrativa + reporte comunitario.
 
 ### A.5.2 Prototipo de alta fidelidad
-El diseño visual accesible (*mobile-first*, contraste WCAG AA, separación ética de anuncios contextuales y bloque de donaciones) se detalla en el **Anexo C**.
+El diseño visual accesible (*mobile-first*, contraste WCAG AA, separación ética de anuncios contextuales y bloque de donaciones) se detalla íntegramente en el **Anexo C** (Figuras C.1–C.7).
 
 ### A.5.3 Versión funcional (alcance interactivo TRL 3–4)
-Conforme al alcance definido, se construyen **mockups navegables de alta fidelidad autocontenidos (HTML/CSS/JS estático)** con convocatorias reales de referencia precargadas para demostrar flujos sin backend productivo (**Anexo E**).
-
-### A.5.4 Evidencia
-*Figura 7. Capturas del prototipo navegable integradas en los Anexos C y E.*
+Conforme al alcance definido, se construyó un **prototipo web navegable de alta fidelidad autocontenido (HTML/CSS/JS estático, ~109 KB)** con diez convocatorias reales de referencia precargadas para demostrar flujos sin backend productivo (**Anexo E**, Figuras E.1 y E.2).
 
 ---
 
@@ -162,7 +157,7 @@ Protocolo de evaluación heurística (heurísticas de usabilidad de Nielsen) y r
 
 ### A.6.2 Resultados
 
-#### Tabla 7. Matriz de verificación heurística y recorrido de tareas (TRL 3–4)
+#### Tabla A.7. Matriz de verificación heurística y recorrido de tareas (TRL 3–4)
 
 | Caso / Criterio evaluado | Tarea asociada | Resultado esperado / Criterio de aceptación | Estado de verificación |
 | :--- | :--- | :--- | :--- |
@@ -173,7 +168,7 @@ Protocolo de evaluación heurística (heurísticas de usabilidad de Nielsen) y r
 
 ### A.6.3 Hallazgos y mejoras
 
-#### Tabla 8. Ajustes de diseño incorporados desde el análisis previo
+#### Tabla A.8. Ajustes de diseño incorporados desde el análisis previo
 
 | Hallazgo derivado del análisis | Mejora incorporada en el diseño | Estado |
 | :--- | :--- | :--- |
@@ -181,8 +176,8 @@ Protocolo de evaluación heurística (heurísticas de usabilidad de Nielsen) y r
 | Alumnos desconocen que dos becas públicas del mismo fin se cancelan mutuamente. | Semáforo determinista de compatibilidad en cada ficha seleccionada. | Incorporado en flujo D.3 |
 | Desconfianza ante catálogos con enlaces vencidos o publicidad engañosa. | Caducidad automática por fecha, sello de verificación oficial y botón *"Reportar cambio"*. | Incorporado en flujos D.5–D.6 |
 
-### A.6.4 Evidencia
-*Figura 8. Evidencia de verificación visual del mockup navegable (se adjunta al cierre de la Fase 3).*
+### A.6.4 Trazabilidad de validación visual
+La verificación visual y funcional de todas las pantallas del prototipo navegable se encuentra documentada mediante capturas reales en los **Anexos C y E**, junto con los diez casos de prueba (`CP-01` a `CP-10`) aprobados en el **Anexo E (Tabla E.2)**.
 
 ---
 

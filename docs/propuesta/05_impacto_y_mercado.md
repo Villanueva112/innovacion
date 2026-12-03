@@ -1,7 +1,7 @@
 ## 5. Impacto sostenible y mercado
 
 ### 5.1 Análisis de encuestas o entrevistas
-Para sustentar la propuesta sin fabricar datos cuantitativos ficticios, se formalizó el estudio cualitativo ejecutado durante la etapa *Empatizar* (Anexo G), consistente en reuniones virtuales semiestructuradas con **24 estudiantes universitarios** (`n = 24`) y triangulado con estadística oficial regional (SEP, CONEVAL, INEGI).
+Para sustentar la propuesta sin fabricar datos cuantitativos ficticios, se formalizó el estudio cualitativo ejecutado durante la etapa *Empatizar* (Anexo G), consistente en reuniones virtuales semiestructuradas con **24 estudiantes universitarios** (`n = 24`) y triangulado con estadística oficial regional (SEP, 2024; CONEVAL, 2025; INEGI, 2024a, 2024b).
 
 Los testimonios sintetizados en el Mapa de Empatía revelaron tres hallazgos convergentes: (1) el obstáculo principal no es la inexistencia de becas sino la **dispersión y asimetría informativa** (*"No sé dónde encontrar información confiable y actualizada"*); (2) la complejidad burocrática y el miedo al rechazo generan estrés que afecta el desempeño académico; y (3) los alumnos recurren a mecanismos improvisados como capturas de pantalla y notas de voz (*Figura 3*, síntesis de hallazgos regionales y cualitativos en Anexos A y G).
 
@@ -38,7 +38,7 @@ Siguiendo los lineamientos de medición del Manual de Oslo (OECD & Eurostat, 201
 
 #### 5.3.1 Mercado objetivo
 - **Mercado Total Direccionable (TAM):** **~416,000–428,000** estudiantes de educación superior en los cinco estados del sureste (Chiapas, Tabasco, Yucatán, Quintana Roo y Campeche; SEP, 2024).
-- **Mercado Atendible (SAM):** estudiantes en universidades públicas y privadas con necesidad de apoyo económico (referencia de pobreza regional: 17.7 %–65.96 %; CONEVAL, 2024).
+- **Mercado Atendible (SAM):** estudiantes en universidades públicas y privadas con necesidad de apoyo económico (referencia de pobreza regional: 17.7 %–65.96 %; CONEVAL, 2025).
 - **Mercado Objetivo Inicial (SOM — Piloto Año 1):** estudiantes universitarios de Yucatán (**~75,000–79,000** matriculados), iniciando difusión orgánica en Mérida.
 
 #### 5.3.2 Modelo de negocio
@@ -48,7 +48,7 @@ Se implementa un modelo **Freemium Social de 3 Capas**, **100 % gratuito para lo
 3. **Capa 3 — Donaciones voluntarias (estilo Wikipedia / Ko-fi):** aportaciones opcionales de egresados y comunidad más acceso a fondos de impacto social (OECD & Eurostat, 2018, Tabla 7.3).
 
 #### 5.3.3 Análisis FODA
-*(Matriz completa y estrategias FO/FA/DO/DA en Anexo H).* En síntesis, las principales **fortalezas** son la arquitectura *serverless* de bajísimo costo y el motor de incompatibilidades/checklist con cumplimiento LFPDPPP; las **oportunidades** radican en la alta demanda regional (>416,000 alumnos) y alianzas universitarias sin costo; las **debilidades** son la madurez TRL 3–4 y dependencia de curaduría; y las **amenazas** incluyen estacionalidad y eventual modernización de portales oficiales, mitigadas mediante valor agregado en usabilidad y verificación multi-fuente.
+*(Matriz completa y estrategias FO/FA/DO/DA en Anexo H, Tablas H.1–H.2).* En síntesis, las principales **fortalezas** son la arquitectura *serverless* de bajísimo costo y el motor de incompatibilidades/checklist con cumplimiento LFPDPPP; las **oportunidades** radican en la alta demanda regional (>416,000 alumnos) y alianzas universitarias sin costo; las **debilidades** son la madurez TRL 3–4 y dependencia de curaduría; y las **amenazas** incluyen estacionalidad y eventual modernización de portales oficiales, mitigadas mediante valor agregado en usabilidad y verificación multi-fuente.
 
 #### 5.3.4 Modelo CANVAS
-*(Tabla completa de 9 bloques y proyección financiera en Anexo H).* El **segmento beneficiario** son universitarios del sureste (acceso gratuito) y el **segmento pagador** son anunciantes contextuales, patrocinadores privados/RSE (desde Mes 4) y donantes. Los **canales** combinan web ligera, alianzas con facultades y alertas por correo opt-in, manteniendo costos fijos mínimos (~$300 MXN/mes piloto; ~$1,400–$1,800 MXN/mes escala regional) frente a ingresos proyectados suficientes para operar de manera autosostenible.
+*(Tabla completa de 9 bloques y proyección financiera en Anexo H, Tablas H.3 y H.5).* El **segmento beneficiario** son universitarios del sureste (acceso gratuito) y el **segmento pagador** son anunciantes contextuales, patrocinadores privados/RSE (desde Mes 4) y donantes. Los **canales** combinan web ligera, alianzas con facultades y alertas por correo opt-in, manteniendo costos fijos mínimos (~$300 MXN/mes piloto; ~$1,400–$1,800 MXN/mes escala regional) frente a ingresos proyectados suficientes para operar de manera autosostenible.

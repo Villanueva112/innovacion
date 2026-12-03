@@ -6,9 +6,9 @@
 
 ## E.1 Alcance del prototipo
 
-El prototipo demuestra de extremo a extremo la experiencia del estudiante y la lógica central de diferenciación de **Tsool Becas** mediante un archivo web estático autocontenido (HTML5/CSS3/JS moderno < 115 KB), sin requerir servidor ni conexión a internet para su operación.
+El prototipo demuestra de extremo a extremo la experiencia del estudiante y la lógica central de diferenciación de **Tsool Becas** mediante una aplicación web estática autocontenida (HTML5/CSS3/JS moderno < 115 KB; ~109 KB reales), sin requerir servidor ni conexión a internet para su operación.
 
-### Tabla 1. Funciones del prototipo
+### Tabla E.1. Funciones del prototipo
 
 | Función | Incluida | Observaciones |
 | :--- | :---: | :--- |
@@ -23,29 +23,28 @@ El prototipo demuestra de extremo a extremo la experiencia del estudiante y la l
 
 ## E.2 Capturas del prototipo en acción
 
-Las capturas reales de las pantallas en funcionamiento se generaron directamente sobre `02_Anexos/E_Prototipo/mockup_navegable/index.html`, demostrando el explorador filtrado por perfil y el comparador determinista de incompatibilidad:
+Las capturas reales de las pantallas en funcionamiento se generaron directamente sobre el prototipo web autocontenido de **Tsool Becas**, demostrando el explorador filtrado por perfil y el comparador determinista de incompatibilidad:
 
 ![Prototipo en funcionamiento — Explorador filtrado](assets/imagenes/mockups/c3_becas.png)
 
-*Figura 1. Prototipo navegable de Tsool Becas en funcionamiento: explorador de becas verificadas y espacio contextual ético.*
+*Figura E.1. Prototipo navegable de Tsool Becas en funcionamiento: explorador de becas verificadas y espacio contextual ético.*
 
 ![Prototipo en acción — Comparador de incompatibilidad](assets/imagenes/mockups/c4_detalle_incompatibilidad.png)
 
-*Figura 2. Comparador lado a lado en vivo ante incompatibilidad entre SUBES y beca estatal antes de tramitar documentos.*
+*Figura E.2. Comparador lado a lado en vivo ante incompatibilidad entre SUBES y beca estatal antes de tramitar documentos.*
 
 ---
 
-## E.3 Enlaces
+## E.3 Demostración y evidencia audiovisual
 
-- **Prototipo navegable en repositorio:** `02_Anexos/E_Prototipo/mockup_navegable/index.html`
-- **Versión en línea / repositorio Git:** `[Enlace al repositorio / GitHub Pages tras publicar con autorización]`
-- **Video demostración (Video Pitch):** `[Enlace al Video Pitch — entrega 6 de diciembre de 2026]`
+- **Video demostración (Video Pitch):** https://youtu.be/5Rs2Grj-T6I
+- **Modalidad del prototipo:** Aplicación web estática autocontenida (HTML5/CSS3/JS, ~109 KB, sin dependencias externas ni conexión obligatoria), documentada integralmente mediante las capturas de los Anexos C y E y demostrada en vivo durante la presentación oral.
 
 ---
 
 ## E.4 Instrucciones de uso
 
-1. Abrir el archivo `02_Anexos/E_Prototipo/mockup_navegable/index.html` con doble clic en cualquier navegador moderno (Chrome, Edge, Firefox, Safari o navegador móvil).
+1. Abrir el prototipo web autocontenido de **Tsool Becas** en cualquier navegador moderno (Chrome, Edge, Firefox, Safari o navegador móvil).
 2. En **Inicio**, revisar el resumen vivo y la **Ruta Tsool**, y pulsar **"Explorar sin cuenta (Modo Invitado)"** o ir a **Perfil** para ajustar estado (ej. *Yucatán*), plantel *Pública*, promedio *86* y semestre *4*.
 3. En **Explorar**, filtrar convocatorias (o activar *"Mostrar solo becas compatibles con mi perfil"*) y abrir **"Jóvenes Escribiendo el Futuro (SUBES)"** para revisar la tabla de evaluación regla por regla.
 4. Pulsar **"Comparar"** o **"Agregar a Mis Postulaciones"**: como *Beca Estatal de Manutención Yucatán* viene guardada por defecto, se abrirá el **comparador modal de incompatibilidad** explicando la regla de no duplicidad.
@@ -56,7 +55,7 @@ Las capturas reales de las pantallas en funcionamiento se generaron directamente
 
 ## E.5 Pruebas realizadas
 
-### Tabla 2. Casos de prueba (recorrido funcional sobre mockup TRL 3–4)
+### Tabla E.2. Casos de prueba (recorrido funcional sobre mockup TRL 3–4)
 
 | Caso | Resultado esperado | Resultado obtenido | Estado |
 | :--- | :--- | :--- | :---: |

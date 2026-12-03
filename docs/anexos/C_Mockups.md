@@ -12,9 +12,9 @@
 
 ![Logotipo oficial de Tsool Becas](assets/imagenes/logo_tsool.png)
 
-*Figura 0. Logotipo oficial de Tsool Becas (base para registro de Marca Mixta ante IMPI).*
+*Figura C.1. Logotipo oficial de Tsool Becas (base para registro de Marca Mixta ante IMPI).*
 
-### Paleta cromática accesible armonizada con el logotipo (WCAG AA ≥ 4.5:1)
+#### Tabla C.1. Paleta cromática accesible armonizada con el logotipo (WCAG AA ≥ 4.5:1)
 
 | Rol visual | Modo Claro (*Default*) | Modo Oscuro (*Abisal*) | Uso en interfaz |
 | :--- | :--- | :--- | :--- |
@@ -33,42 +33,42 @@ Presenta la propuesta de valor editorial, métricas vivas en tiempo real (compat
 
 ![Pantalla Inicio y Modo Invitado](assets/imagenes/mockups/c1_inicio.png)
 
-*Figura 1. Pantalla: inicio, resumen vivo y Ruta Tsool (`index.html#inicio`).*
+*Figura C.2. Pantalla de inicio, resumen vivo y Ruta Tsool (vista `#inicio`).*
 
 ### C.2.2 Perfil del estudiante
 Formulario mínimo de elegibilidad sin datos sensibles: alias, estado del sureste, tipo de plantel (público/privado), promedio aproximado (con equivalencia visual 0–10), semestre actual, apoyo prioritario y criterio socioeconómico, persistido localmente en `localStorage` con confirmación segura para reiniciar la demostración.
 
 ![Pantalla Perfil del Estudiante](assets/imagenes/mockups/c2_perfil.png)
 
-*Figura 2. Pantalla: perfil del estudiante (`index.html#perfil`).*
+*Figura C.3. Pantalla de perfil del estudiante (vista `#perfil`).*
 
 ### C.2.3 Explorador de becas verificadas
 Buscador por texto y filtros combinados (estado, apoyo, vigencia y filtro *"Mostrar solo compatibles con mi perfil"*), tarjetas responsivas (`@container`) con desglose de reglas cumplidas, fecha de última verificación humana, distintivo de *"Incompatibilidad"* y un bloque claramente etiquetado como **Anuncio contextual educativo · Sin rastreo personal**.
 
 ![Pantalla Explorador de Becas Verificadas](assets/imagenes/mockups/c3_becas.png)
 
-*Figura 3. Pantalla: explorador de becas verificadas (`index.html#becas`).*
+*Figura C.4. Pantalla del explorador de becas verificadas (vista `#becas`).*
 
 ### C.2.4 Detalle de la beca y comparador de incompatibilidad
 Ficha estructurada con evaluación transparente **regla por regla** (`✓ Cumples / — Revisar`), requisitos en lenguaje sencillo, estado de documentos, enlace externo a la fuente oficial verificada, botón de 1 clic *"Reportar cambio o enlace caído"* y **diálogo modal `<dialog>` comparador lado a lado** al intentar combinar becas incompatibles (ej. SUBES vs. SEGEY Manutención).
 
 ![Pantalla Detalle y Alerta de Incompatibilidad](assets/imagenes/mockups/c4_detalle_incompatibilidad.png)
 
-*Figura 4. Pantalla: comparador determinista de incompatibilidad (`index.html#incompatibilidad`).*
+*Figura C.5. Pantalla del comparador determinista de incompatibilidad (vista `#incompatibilidad`).*
 
 ### C.2.5 Checklist documental reutilizable e impacto ambiental
 **Checklist documental reutilizable:** agrupa documentos base (CURP, INE, constancia, kardex, comprobantes) compartidos entre convocatorias guardadas, muestra etiquetas de *"Reutilizado en N beca(s)"*, guías prácticas desplegables (`<details>`), barra nativa `<progress>` y tarjeta lateral de **Impacto ambiental personal** (hojas impresas y traslados ahorrados).
 
 ![Pantalla Checklist Documental Reutilizable](assets/imagenes/mockups/c5_documentos.png)
 
-*Figura 5. Pantalla: checklist documental reutilizable e impacto personal (`index.html#documentos`).*
+*Figura C.6. Pantalla del checklist documental reutilizable e impacto personal (vista `#documentos`).*
 
 ### C.2.6 Alertas, exportación .ics y curaduría sostenible
 Calendario ordenado por días restantes con semáforo rojo/ámbar/verde, botón de descarga directa de eventos **`tsool-becas-alertas.ics`** (RFC 5545), archivo automático de **convocatorias cerradas** y **Cola de curaduría humana** que recibe los reportes comunitarios.
 
 ![Pantalla Alertas y Panel de Curaduría](assets/imagenes/mockups/c6_alertas_curaduria.png)
 
-*Figura 6. Pantalla: calendario de alertas, exportación .ics y cola de curaduría (`index.html#alertas`).*
+*Figura C.7. Pantalla del calendario de alertas, exportación .ics y cola de curaduría (vista `#alertas`).*
 
 ---
 
@@ -77,10 +77,10 @@ Calendario ordenado por días restantes con semáforo rojo/ámbar/verde, botón 
 1. **Contraste y tipografía:** relación de contraste ≥ 4.5:1 tanto en modo claro como oscuro, texto base de 16 px y cifras tabulares (`tabular-nums`).
 2. **Interacción móvil (*mobile-first*):** controles con altura mínima de 44 px y barra flotante inferior translúcida en pantallas ≤ 768 px.
 3. **Semántica nativa:** uso de `<dialog>` modal (`showModal()`), `popover="auto"`, `<progress>`, `<details>`, regiones `aria-live="polite"`, enfoque programático entre vistas y soporte estricto para `prefers-reduced-motion`.
-4. **Economía de datos:** archivo HTML único autocontenido (< 115 KB) funcional con doble clic incluso sin conexión a internet.
+4. **Economía de datos:** aplicación web estática autocontenida (< 115 KB; ~109 KB reales) funcional incluso sin conexión a internet.
 
 ---
 
-## C.4 Enlace al diseño navegable
+## C.4 Demostración del diseño navegable
 
-- **Archivo navegable local en el repositorio:** [02_Anexos/E_Prototipo/mockup_navegable/index.html](../E_Prototipo/mockup_navegable/index.html) *(abre directamente en cualquier navegador moderno sin servidor ni internet).*
+- **Modalidad de verificación:** El prototipo navegable de alta fidelidad de **Tsool Becas** se construyó como un paquete web autocontenido sin servidor ni dependencias externas; su funcionamiento interactivo se documenta en las capturas de este anexo y del **Anexo E**, en el **Video Pitch** (`https://youtu.be/5Rs2Grj-T6I`) y durante la demostración en vivo de la presentación oral.

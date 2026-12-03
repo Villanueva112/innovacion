@@ -8,7 +8,7 @@
 
 Se ejecutó un ejercicio de **vigilancia tecnológica, competitiva, comercial y de entorno** (Ortiz & Nagles, 2013, Tabla 4.3, p. 242) entre noviembre y diciembre de 2026, consultando bases de patentes internacionales, registros marcarios en México (IMPI MARCIA) y literatura científica de acceso abierto.
 
-### Tabla 1. Bitácora de búsqueda
+### Tabla F.1. Bitácora de búsqueda
 
 | Fecha | Base consultada | Términos o clasificación | Resultados analizados | Relevantes |
 | :--- | :--- | :--- | :---: | :---: |
@@ -21,7 +21,7 @@ Se ejecutó un ejercicio de **vigilancia tecnológica, competitiva, comercial y 
 
 ## F.2 Patentes y modelos de utilidad
 
-### Tabla 2. Patentes y modelos de utilidad
+### Tabla F.2. Patentes y modelos de utilidad
 
 | Número | Título | Titular y año | Diferencia con el proyecto |
 | :--- | :--- | :--- | :--- |
@@ -35,7 +35,7 @@ Se ejecutó un ejercicio de **vigilancia tecnológica, competitiva, comercial y 
 
 ## F.3 Diseños industriales
 
-### Tabla 3. Diseños industriales
+### Tabla F.3. Diseños industriales
 
 | Número | Diseño | Titular y año | Relación con el proyecto |
 | :--- | :--- | :--- | :--- |
@@ -50,7 +50,7 @@ Tras comparar alternativas iniciales (`BecaSur`, `RutaBeca` y `KaanBeca`), el eq
 1. **Consulta por denominación completa `"Tsool Becas"` en Clases Niza 41 y 42:** devolvió 4,342 resultados filtrados por coincidencia con el término descriptivo *"Becas"* (`BECAS CONACYT` Reg. 32187 Cl. 42; `BECAS DIGITALES` Reg. 1144407 Cl. 42 y Reg. 1197950 Cl. 41; `BECAS MOB` Reg. 1400280 Cl. 41; `BECAS LEONARDO` Reg. 2960716 Cl. 41), con **cero registros idénticos o equivalentes para "Tsool Becas"**.
 2. **Consulta por elemento distintivo `"Tsool"`:** identificó que los registros exactos con raíz `TSOOL` / `TSÓOL` pertenecen a clases distintas a educación o software (Cl. 16, 20, 25, 28 y 45). En **Clase 41** no existen antecedentes con raíz `Tsool`; en **Clase 42** existen dos antecedentes fonéticos cercanos (`TXOOL` Reg. 1785249 y `TSOOLIK` Exp. 3683517 en trámite), lo que justifica solicitar **marca mixta** (logotipo geométrico + denominación **Tsool Becas**) priorizando **Clase 41** y complementando en **Clase 42**.
 
-### Tabla 4. Marcas y antecedentes analizados en MARCIA (IMPI, 02-dic-2026)
+### Tabla F.4. Marcas y antecedentes analizados en MARCIA (IMPI, 02-dic-2026)
 
 | Expediente / Registro | Denominación | Clase Niza y estatus | Relación y evaluación frente a **Tsool Becas** |
 | :--- | :--- | :--- | :--- |
@@ -62,40 +62,41 @@ Tras comparar alternativas iniciales (`BecaSur`, `RutaBeca` y `KaanBeca`), el eq
 
 ![Logotipo oficial de Tsool Becas para registro de Marca Mixta](assets/imagenes/logo_tsool.png)
 
-*Figura 1. Logotipo oficial de Tsool Becas propuesto para solicitud de Marca Mixta en Clases Niza 41 y 42.*
+*Figura F.1. Logotipo oficial de Tsool Becas propuesto para solicitud de Marca Mixta en Clases Niza 41 y 42.*
 
 ![Evidencia IMPI MARCIA — Búsqueda Tsool Becas Clases 41 y 42](assets/imagenes/evidencia_impi_tsool_becas.png)
 
-*Figura 2. Búsqueda oficial en MARCIA-IMPI para la denominación `"Tsool Becas"` filtrada en Clases Niza 41 y 42 (02-dic-2026).*
+*Figura F.2. Búsqueda oficial en MARCIA-IMPI para la denominación `"Tsool Becas"` filtrada en Clases Niza 41 y 42 (02-dic-2026).*
 
 ![Evidencia IMPI MARCIA — Búsqueda fonética Tsool](assets/imagenes/evidencia_impi_tsool.png)
 
-*Figura 3. Búsqueda oficial complementaria en MARCIA-IMPI sobre el elemento distintivo `"Tsool"` (02-dic-2026).*
+*Figura F.3. Búsqueda oficial complementaria en MARCIA-IMPI sobre el elemento distintivo `"Tsool"` (02-dic-2026).*
 
 ---
 
 ## F.5 Artículos de investigación
 
-### Tabla 5. Artículos de investigación (Síntesis SciELO / Redalyc)
+### Tabla F.5. Artículos de investigación (Síntesis SciELO / Redalyc)
 
 | Referencia / Base | Objetivo | Resultados principales | Aporte al proyecto |
 | :--- | :--- | :--- | :--- |
-| Literatura indexada en **SciELO México** sobre deserción universitaria | Analizar causas de abandono escolar en instituciones de educación superior mexicanas. | Confirman naturaleza multifactorial: presión económica, necesidad de trabajar, falta de orientación administrativa y vulnerabilidad en primeros semestres. | Sustenta enfocar la plataforma en becas de manutención/transporte y guías claras desde nuevo ingreso. |
-| Estudios en **Redalyc** sobre becas como políticas de retención y equidad | Evaluar el impacto de transferencias monetarias en la permanencia estudiantil. | Las becas amortiguan la deserción, pero pierden eficacia sin acompañamiento ni difusión accesible para estudiantes de primera generación (*capital cultural* limitado). | Valida que el problema no es solo presupuestal sino de acceso a información clara y oportuna. |
+| **De Vries et al. (2011)** — *Revista de la Educación Superior* (SciELO) | Analizar causas de abandono en educación superior en México (*¿Desertores o decepcionados?*). | Confirma naturaleza multifactorial: presión económica, necesidad de trabajar, desinformación administrativa y vulnerabilidad inicial. | Sustenta enfocar la plataforma en becas de manutención/transporte y guías claras desde nuevo ingreso. |
+| **Heffington et al. (2024)** — *Revista de la Educación Superior* (SciELO) | Aproximación cuantitativa a la deserción universitaria específicamente en el **sureste de México**. | Evidencia disparidades regionales en el sureste y vulnerabilidad crítica durante los primeros semestres universitarios. | Respalda el alcance geográfico en los cinco estados del sureste e inicio piloto en Yucatán. |
+| **Cuéllar Martínez (2011)** — *Revista Mexicana de Investigación Educativa* (SciELO / Redalyc) | Evaluar el impacto de programas de becas como políticas de permanencia y equidad. | Las becas amortiguan la deserción, pero pierden eficacia sin acompañamiento ni difusión accesible para estudiantes de primera generación. | Valida que el problema no es solo presupuestal sino de acceso a información clara y oportuna. |
 | **OECD & Eurostat (2018)** — *Manual de Oslo* | Establecer guías para medir innovación digital e inclusiva. | Reconoce plataformas digitales, bases de datos curadas y métodos de *Design Thinking* como actividades legítimas de innovación de producto/proceso. | Da respaldo metodológico internacional a nuestra solución sin necesidad de IA compleja. |
 
 ---
 
 ## F.6 Nivel de madurez tecnológica (TRL)
 
-### Tabla 6. Evidencia del nivel de madurez tecnológica
+### Tabla F.6. Evidencia del nivel de madurez tecnológica
 
 | Nivel | Criterio | Evidencia en el proyecto | ¿Se cumple? |
 | :--- | :--- | :--- | :---: |
 | **TRL 1** | Principios básicos observados | Diagnóstico de dispersión informativa en convocatorias y deserción universitaria en el sureste (SEP, INEGI, CONEVAL). | **Sí** |
 | **TRL 2** | Concepto tecnológico formulado | Definición de buscador normalizado + reglas de incompatibilidad + checklist documental + alertas + arquitectura serverless ligera (Anexo B). | **Sí** |
 | **TRL 3** | Prueba de concepto experimental | Estudio cualitativo (Empatizar), modelo de datos relacional normalizado, flujos de usuario (Anexo D) y validación de taxonomía con convocatorias reales. | **Sí** |
-| **TRL 4** | Validación en entorno de laboratorio | Prototipo web navegable autocontenido de **Tsool Becas** (HTML/CSS/JS, Anexos C y E) con persistencia local, exportación `.ics` y casos de prueba CP-01 a CP-08 validados. | **En curso (Nivel declarado: TRL 3–4)** |
+| **TRL 4** | Validación en entorno de laboratorio | Prototipo web navegable autocontenido de **Tsool Becas** (HTML/CSS/JS, Anexos C y E) con persistencia local, exportación `.ics` y casos de prueba `CP-01` a `CP-10` validados. | **En curso (Nivel declarado: TRL 3–4)** |
 
 ---
 

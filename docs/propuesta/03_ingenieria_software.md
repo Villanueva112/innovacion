@@ -27,19 +27,19 @@ El diseño siguió las cinco etapas de *Design Thinking* (Anexo A), reconocidas 
 | **1. Empatizar** | Sesiones cualitativas en línea + Mapa de Empatía (Anexo G). | Reveló asimetría informativa, estrés financiero y uso improvisado de capturas/notas. |
 | **2. Definir** | Dos arquetipos regionales, POV, *Customer Journey Map* y tres HMW. | Priorizó modo invitado sin fricción, diseño ligero móvil y guías claras de requisitos. |
 | **3. Idear** | Lluvia de ideas, listado de atributos (Ortiz & Nagles, 2013) y matriz impacto/esfuerzo. | Seleccionó curaduría verificada + reglas deterministas; descartó IA/scraping por costo y riesgo. |
-| **4. Prototipar** | Bocetos de baja fidelidad → Prototipo navegable **Tsool Becas** HTML/CSS/JS (Anexos C y E). | Validó navegación *mobile-first* (< 95 KB) con 10 convocatorias de referencia. |
-| **5. Evaluar** | Verificación heurística de Nielsen y recorrido de 6 casos de prueba sobre el mockup. | Confirmó detección de incompatibilidad, reutilización documental y flujo de reporte comunitario. |
+| **4. Prototipar** | Bocetos de baja fidelidad → Prototipo navegable **Tsool Becas** HTML/CSS/JS (Anexos C y E). | Validó navegación *mobile-first* (< 115 KB; ~109 KB reales) con 10 convocatorias de referencia. |
+| **5. Evaluar** | Verificación heurística de Nielsen y recorrido de 10 casos de prueba (`CP-01` a `CP-10`) sobre el mockup. | Confirmó detección de incompatibilidad, reutilización documental y flujo de reporte comunitario. |
 
 ### 3.2 Innovación tecnológica
 
 #### 3.2.1 Componente tecnológico clave
-Conforme al **Manual de Oslo (OECD & Eurostat, 2018, §3.30–3.49)**, el proyecto materializa una **innovación conjunta de producto (servicio digital y *knowledge-capturing product*) y de proceso de negocio** en sistemas de información y distribución de servicios públicos. Frente a directorios estáticos convencionales, su núcleo diferenciador radica en la combinación de: (a) **taxonomía relacional normalizada de elegibilidad e incompatibilidad** entre esquemas federales, estatales y privados; (b) **reutilización transversal de requisitos documentales**; (c) **arquitectura estática/*serverless* ultraligera** (< 300 KB por carga) adaptada a la brecha de conectividad del sureste (ENDUTIH, 2024); y (d) **ciclo de vigencia verificada** con expiración automática por fecha.
+Conforme al **Manual de Oslo (OECD & Eurostat, 2018, §3.30–3.49)**, el proyecto materializa una **innovación conjunta de producto (servicio digital y *knowledge-capturing product*) y de proceso de negocio** en sistemas de información y distribución de servicios públicos. Frente a directorios estáticos convencionales, su núcleo diferenciador radica en la combinación de: (a) **taxonomía relacional normalizada de elegibilidad e incompatibilidad** entre esquemas federales, estatales y privados; (b) **reutilización transversal de requisitos documentales**; (c) **arquitectura estática/*serverless* ultraligera** (< 300 KB por carga) adaptada a la brecha de conectividad del sureste (INEGI, 2024a); y (d) **ciclo de vigencia verificada** con expiración automática por fecha.
 
 #### 3.2.2 Resultados de búsquedas de patentes, diseños, marcas y artículos
 Mediante vigilancia tecnológica estructurada en cuatro frentes (Ortiz & Nagles, 2013, Tabla 4.3, p. 242; detalles en Anexo F), se analizaron bases internacionales y nacionales:
 - **Patentes (Google Patents / Espacenet):** Se identificaron antecedentes estadounidenses como `US10068304B1` (motor genérico de emparejamiento), `US20160125561A1 / US11393061B2` (familia Scholly, buscador comercial estadounidense por suscripción) y `US6345278B1` (motor universal de formularios). Ninguno posee validez territorial en México ni modela reglas de incompatibilidad del ecosistema SUBES/estatal del sureste.
 - **Diseños industriales y marcas (IMPI):** Los diseños puramente funcionales en interfaces web no son registrables como diseño industrial (Ortiz & Nagles, 2013, p. 265). Tras evaluar denominaciones previas (`BecaSur`, `RutaBeca` y `KaanBeca`), se seleccionó **Tsool Becas** y se realizó búsqueda oficial en **MARCIA-IMPI** (02-dic-2026) en **Clases Niza 41 y 42**: la consulta por `"Tsool Becas"` arrojó 0 colisiones idénticas (los 4,342 registros corresponden al término genérico *"Becas"*) y la consulta por `"Tsool"` mostró cero registros con raíz `Tsool` en Clase 41, identificando únicamente antecedentes fonéticos en Clase 42 (`TXOOL` Reg. 1785249 y `TSOOLIK` Exp. 3683517 en trámite), por lo que se recomienda registro como **marca mixta** (logotipo + denominación) priorizando Clases 41 y 42 (Anexo F).
-- **Artículos científicos (SciELO / Redalyc):** La literatura mexicana confirma que el abandono universitario responde a presión económica e insuficiencia de capital cultural informativo, y que las becas pierden eficacia sin orientación administrativa oportuna.
+- **Artículos científicos (SciELO / Redalyc):** La literatura mexicana confirma que el abandono universitario responde a presión económica e insuficiencia de orientación administrativa oportuna, especialmente en el sureste mexicano, y que las becas pierden eficacia sin acompañamiento accesible (De Vries et al., 2011; Cuéllar Martínez, 2011; Heffington et al., 2024).
 - **Estrategia de protección:** Al no ser patentable el software puro ni las formas de presentar información (LFPPI México; Ortiz & Nagles, 2013, Tabla 4.7), la protección integral se articula mediante **Derechos de Autor (INDAUTOR)** sobre código fuente y base de datos curada, y **Registro de Marca (IMPI)** (OECD & Eurostat, 2018, Tabla 5.1).
 
 #### 3.2.3 Nivel de madurez tecnológica
@@ -52,7 +52,7 @@ Se adopta una arquitectura de **monolito modular *serverless*** desacoplada en d
 
 ![Arquitectura general de la solución](assets/imagenes/diagramas/anexo_b_arquitectura.png)
 
-*Figura 2. Arquitectura general de la solución (diagramas C4, ER, secuencia y flujo interactivos en Anexos B y D).*
+*Figura 2. Arquitectura general de la solución (diagramas C4, ER, secuencia y flujo detallados en los Anexos B y D).*
 
 #### 3.3.2 Stack tecnológico
 
@@ -60,7 +60,7 @@ Se adopta una arquitectura de **monolito modular *serverless*** desacoplada en d
 
 | Capa | Tecnología propuesta | Servicio que brinda y justificación técnica/financiera |
 | :--- | :--- | :--- |
-| **Frontend (SPA/PWA)** | Aplicación web estándar ligera (HTML5, CSS3 y JS modular) | Se apoya en tecnologías web abiertas para ofrecer una interfaz *mobile-first* < 300 KB, rápida en redes móviles de baja conectividad (ENDUTIH 2024) y sin atadura a un *framework* específico. |
+| **Frontend (SPA/PWA)** | Aplicación web estándar ligera (HTML5, CSS3 y JS modular) | Se apoya en tecnologías web abiertas para ofrecer una interfaz *mobile-first* < 300 KB, rápida en redes móviles de baja conectividad (INEGI, 2024a) y sin atadura a un *framework* específico. |
 | **Backend / API** | Monolito modular en ejecución *serverless* (API REST JSON) | Plataforma de cómputo bajo demanda que ejecuta únicamente las peticiones activas, evitando servidores ociosos 24/7 y escalando automáticamente en picos semestrales. |
 | **Base de datos y Auth** | Servicio gestionado de base de datos relacional SQL en la nube | Brinda persistencia estructurada, integridad referencial para reglas de incompatibilidad/checklist y autenticación opcional sin administrar motores propios en etapa inicial. |
 | **Despliegue y Cron** | Plataforma de alojamiento web estático con CDN y programador de tareas | Sirve archivos estáticos desde nodos cercanos al usuario con costo inicial mínimo y ejecuta diariamente la caducidad automática de becas vencidas. |

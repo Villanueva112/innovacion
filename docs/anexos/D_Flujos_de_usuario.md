@@ -15,7 +15,7 @@ El recorrido principal unifica los flujos de **registro opcional / modo invitado
 
 ![Flujo del Estudiante: Búsqueda, Compatibilidad, Checklist y Alertas](assets/imagenes/diagramas/anexo_d_flujo_estudiante.png)
 
-*Figura 1 a Figura 5. Mapa de navegación y flujos del estudiante (D.1–D.5) — versión interactiva en [flujo_estudiante.html](assets/diagramas_archify/workflow-flujo-estudiante/flujo_estudiante.html).*
+*Figura D.1. Mapa de navegación y flujos del estudiante (D.1–D.5).*
 
 ---
 
@@ -25,4 +25,4 @@ Para garantizar confianza sin *scraping* autónomo, toda convocatoria ingresada 
 
 ![Flujo Operativo de Curaduría Verificada y Caducidad Automática](assets/imagenes/diagramas/anexo_d_flujo_curaduria.png)
 
-*Figura 6. Flujo de publicación, reporte comunitario, verificación oficial y caducidad automática — versión interactiva en [flujo_curaduria.html](assets/diagramas_archify/workflow-flujo-curaduria/flujo_curaduria.html).*
+*Figura D.2. Flujo de publicación, reporte comunitario, verificación oficial y caducidad automática.*

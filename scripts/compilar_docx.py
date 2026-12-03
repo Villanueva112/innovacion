@@ -4,12 +4,14 @@
 from __future__ import annotations
 
 import re
+import struct
 from pathlib import Path
 import yaml
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn, nsdecls
 
@@ -37,19 +39,86 @@ def apply_config_vars(text: str, cfg: dict) -> str:
     return text
 
 
+def get_image_size(path: Path) -> tuple[int, int] | None:
+    """Read pixel dimensions (width, height) of PNG or JPEG without external dependencies."""
+    data = path.read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        w, h = struct.unpack(">II", data[16:24])
+        return (w, h)
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        n = len(data)
+        while i + 4 <= n:
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            while i < n and data[i] == 0xFF:
+                i += 1
+            if i >= n:
+                break
+            marker = data[i]
+            i += 1
+            if marker in (0xD8, 0xD9, 0x01) or (0xD0 <= marker <= 0xD7):
+                continue
+            if i + 2 > n:
+                break
+            seg_len = struct.unpack(">H", data[i : i + 2])[0]
+            if marker in (
+                0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+                0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF,
+            ):
+                if i + 7 <= n:
+                    h, w = struct.unpack(">HH", data[i + 3 : i + 7])
+                    return (w, h)
+                break
+            i += seg_len
+    return None
+
+
+def ensure_paragraph_style(
+    doc: Document,
+    name: str,
+    size_pt: float,
+    bold: bool = False,
+    italic: bool = False,
+    space_before: float = 0,
+    space_after: float = 4,
+    keep_with_next: bool = False,
+    align: WD_ALIGN_PARAGRAPH | None = None,
+    left_indent_cm: float = 0.0,
+) -> None:
+    if name in [s.name for s in doc.styles]:
+        st = doc.styles[name]
+    else:
+        st = doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+    st.font.name = "Arial"
+    st.font.size = Pt(size_pt)
+    st.font.bold = bold
+    st.font.italic = italic
+    st.font.color.rgb = BLACK
+    st.paragraph_format.space_before = Pt(space_before)
+    st.paragraph_format.space_after = Pt(space_after)
+    st.paragraph_format.keep_with_next = keep_with_next
+    if align is not None:
+        st.paragraph_format.alignment = align
+    if left_indent_cm:
+        st.paragraph_format.left_indent = Cm(left_indent_cm)
+
+
 def configure_document(doc: Document) -> None:
     for section in doc.sections:
-        section.top_margin = Cm(2.5)
-        section.bottom_margin = Cm(2.5)
-        section.left_margin = Cm(2.5)
-        section.right_margin = Cm(2.5)
+        section.top_margin = Cm(2.2)
+        section.bottom_margin = Cm(2.2)
+        section.left_margin = Cm(2.4)
+        section.right_margin = Cm(2.4)
+        section.different_first_page_header_footer = True
         add_footer_page_number(section)
 
     normal = doc.styles["Normal"]
     normal.font.name = "Arial"
     normal.font.size = Pt(11)
     normal.font.color.rgb = BLACK
-    normal.paragraph_format.space_after = Pt(6)
+    normal.paragraph_format.space_after = Pt(5)
     normal.paragraph_format.line_spacing = 1.15
 
     for lvl, size in [(1, 14), (2, 12), (3, 11), (4, 11)]:
@@ -58,10 +127,35 @@ def configure_document(doc: Document) -> None:
         st.font.size = Pt(size)
         st.font.bold = True
         st.font.color.rgb = BLACK
-        st.paragraph_format.space_before = Pt(10 if lvl <= 2 else 6)
+        st.paragraph_format.space_before = Pt(9 if lvl <= 2 else 6)
         st.paragraph_format.space_after = Pt(4)
+        st.paragraph_format.keep_with_next = True
 
-    # Ensure Word prompts/updates TOC & fields on open or Ctrl+A -> F9
+    ensure_paragraph_style(
+        doc,
+        "CaptionTabla",
+        size_pt=10,
+        bold=True,
+        italic=False,
+        space_before=6,
+        space_after=3,
+        keep_with_next=True,
+    )
+    ensure_paragraph_style(
+        doc,
+        "CaptionFigura",
+        size_pt=9.5,
+        bold=False,
+        italic=True,
+        space_before=2,
+        space_after=6,
+        keep_with_next=False,
+        align=WD_ALIGN_PARAGRAPH.CENTER,
+    )
+    ensure_paragraph_style(doc, "TOC 1", size_pt=10.5, bold=True, space_before=3, space_after=2)
+    ensure_paragraph_style(doc, "TOC 2", size_pt=10, bold=False, space_before=1, space_after=1, left_indent_cm=0.45)
+    ensure_paragraph_style(doc, "TOC 3", size_pt=9.5, bold=False, space_before=0, space_after=1, left_indent_cm=0.9)
+
     settings = doc.settings.element
     if settings.find(qn("w:updateFields")) is None:
         upd = OxmlElement("w:updateFields")
@@ -81,6 +175,16 @@ def add_footer_page_number(section) -> None:
     fld = OxmlElement("w:fldSimple")
     fld.set(qn("w:instr"), "PAGE")
     r_num = OxmlElement("w:r")
+    r_pr = OxmlElement("w:rPr")
+    r_fonts = OxmlElement("w:rFonts")
+    r_fonts.set(qn("w:ascii"), "Arial")
+    r_fonts.set(qn("w:hAnsi"), "Arial")
+    r_sz = OxmlElement("w:sz")
+    r_sz.set(qn("w:val"), "18")
+    r_col = OxmlElement("w:color")
+    r_col.set(qn("w:val"), "000000")
+    r_pr.extend([r_fonts, r_sz, r_col])
+    r_num.append(r_pr)
     t_num = OxmlElement("w:t")
     t_num.text = "1"
     r_num.append(t_num)
@@ -88,8 +192,17 @@ def add_footer_page_number(section) -> None:
     p._p.append(fld)
 
 
-def add_toc_page(doc: Document, title_text: str = "ÍNDICE GENERAL") -> None:
+def add_toc_block(
+    doc: Document,
+    title_text: str,
+    instr_text: str,
+    hint_text: str,
+    page_break_after: bool = True,
+) -> None:
     h = doc.add_paragraph()
+    h.paragraph_format.space_before = Pt(6)
+    h.paragraph_format.space_after = Pt(4)
+    h.paragraph_format.keep_with_next = True
     r = h.add_run(title_text)
     r.bold = True
     r.font.name = "Arial"
@@ -102,17 +215,18 @@ def add_toc_page(doc: Document, title_text: str = "ÍNDICE GENERAL") -> None:
     fld_begin.set(qn("w:fldCharType"), "begin")
     instr = OxmlElement("w:instrText")
     instr.set(qn("xml:space"), "preserve")
-    instr.text = ' TOC \\o "1-3" \\h \\z \\u '
+    instr.text = instr_text
     fld_sep = OxmlElement("w:fldChar")
     fld_sep.set(qn("w:fldCharType"), "separate")
     hint = OxmlElement("w:r")
     hint_t = OxmlElement("w:t")
-    hint_t.text = "[En Word presiona Ctrl+A y luego F9 para actualizar este índice]"
+    hint_t.text = hint_text
     hint.append(hint_t)
     fld_end = OxmlElement("w:fldChar")
     fld_end.set(qn("w:fldCharType"), "end")
-    run._r.extend([fld_begin, instr, fld_sep, hint._r if hasattr(hint, "_r") else hint, fld_end])
-    doc.add_page_break()
+    run._r.extend([fld_begin, instr, fld_sep, hint, fld_end])
+    if page_break_after:
+        doc.add_page_break()
 
 
 def add_cover_page(doc: Document, cfg: dict, doc_title: str, subtitle: str) -> None:
@@ -136,8 +250,8 @@ def add_cover_page(doc: Document, cfg: dict, doc_title: str, subtitle: str) -> N
     if logo_path.exists():
         p_logo = doc.add_paragraph()
         p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p_logo.paragraph_format.space_before = Pt(8)
-        p_logo.paragraph_format.space_after = Pt(8)
+        p_logo.paragraph_format.space_before = Pt(10)
+        p_logo.paragraph_format.space_after = Pt(10)
         p_logo.add_run().add_picture(str(logo_path), width=Cm(3.6))
 
     lines = [
@@ -167,34 +281,81 @@ def add_cover_page(doc: Document, cfg: dict, doc_title: str, subtitle: str) -> N
     doc.add_page_break()
 
 
-INLINE_PATTERN = re.compile(r"(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)")
-
-
-def add_inline_runs(paragraph, text: str, base_size: int = 11, base_italic: bool = False) -> None:
+def tokenize_inline(text: str, base_bold: bool = False, base_italic: bool = False) -> list[tuple[str, bool, bool]]:
+    """Parse Markdown inline links, nested bold/italic, and inline code cleanly."""
     text = text.replace("<br>", "\n")
-    parts = INLINE_PATTERN.split(text)
-    for part in parts:
-        if not part:
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", text)
+
+    spans: list[tuple[str, bool, bool]] = []
+    buf: list[str] = []
+    bold = base_bold
+    italic = base_italic
+    i = 0
+    n = len(text)
+
+    def flush() -> None:
+        if buf:
+            spans.append(("".join(buf), bold, italic))
+            buf.clear()
+
+    while i < n:
+        ch = text[i]
+        if ch == "`":
+            end = text.find("`", i + 1)
+            if end != -1:
+                flush()
+                spans.append((text[i + 1 : end], bold, italic))
+                i = end + 1
+                continue
+        if ch == "*":
+            if text.startswith("***", i) and bold and italic:
+                flush()
+                italic = False
+                bold = False
+                i += 3
+                continue
+            if text.startswith("**", i):
+                if bold:
+                    flush()
+                    bold = False
+                    i += 2
+                    continue
+                if text.find("**", i + 2) != -1:
+                    flush()
+                    bold = True
+                    i += 2
+                    continue
+            if italic:
+                flush()
+                italic = False
+                i += 1
+                continue
+            if text.find("*", i + 1) != -1:
+                flush()
+                italic = True
+                i += 1
+                continue
+        buf.append(ch)
+        i += 1
+    flush()
+    return spans
+
+
+def add_inline_runs(
+    paragraph,
+    text: str,
+    base_size: float = 11,
+    base_bold: bool = False,
+    base_italic: bool = False,
+) -> None:
+    for content, is_bold, is_italic in tokenize_inline(text, base_bold=base_bold, base_italic=base_italic):
+        if not content:
             continue
-        bold = False
-        italic = base_italic
-        content = part
-        m_link = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", part)
-        if m_link:
-            content = m_link.group(1)
-        elif part.startswith("**") and part.endswith("**"):
-            bold = True
-            content = part[2:-2]
-        elif part.startswith("*") and part.endswith("*"):
-            italic = True
-            content = part[1:-1]
-        elif part.startswith("`") and part.endswith("`"):
-            content = part[1:-1]
         r = paragraph.add_run(content)
         r.font.name = "Arial"
         r.font.size = Pt(base_size)
-        r.font.bold = bold
-        r.font.italic = italic
+        r.font.bold = is_bold
+        r.font.italic = is_italic
         r.font.color.rgb = BLACK
 
 
@@ -214,7 +375,7 @@ def style_table(table) -> None:
     tbl_pr.append(borders)
 
 
-def render_table(doc: Document, table_lines: list[str]) -> None:
+def render_table(doc: Document, table_lines: list[str], compact: bool = False) -> None:
     rows = []
     for idx, line in enumerate(table_lines):
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -224,34 +385,87 @@ def render_table(doc: Document, table_lines: list[str]) -> None:
     if not rows:
         return
     cols = max(len(r) for r in rows)
+
+    # Compute proportional column widths (total printable width = 16.2 cm)
+    total_cm = 16.2
+    max_lens = [1] * cols
+    max_word_lens = [1] * cols
+    for r in rows:
+        for c_idx in range(cols):
+            val = re.sub(r"\*\*|\*|`|<br>|\[([^\]]+)\]\([^)]+\)", r"\1", r[c_idx] if c_idx < len(r) else "")
+            seg_len = max([len(s) for s in val.splitlines()] or [1])
+            eff_len = max(6, min(90, int(seg_len ** 0.75)))
+            if eff_len > max_lens[c_idx]:
+                max_lens[c_idx] = eff_len
+            longest_w = max([len(w) for w in re.split(r"\s+", val) if w] or [1])
+            if longest_w > max_word_lens[c_idx]:
+                max_word_lens[c_idx] = longest_w
+    total_weight = sum(max_lens) or cols
+    min_floor = 2.6 if cols <= 3 else 2.0
+    col_widths_cm = [
+        max(min_floor, min(3.8, max_word_lens[c] * 0.21 + 0.55), total_cm * (max_lens[c] / total_weight))
+        for c in range(cols)
+    ]
+    scale_w = total_cm / sum(col_widths_cm)
+    col_widths_cm = [w * scale_w for w in col_widths_cm]
+
     tbl = doc.add_table(rows=len(rows), cols=cols)
+    tbl.autofit = False
+    for c_idx in range(cols):
+        tbl.columns[c_idx].width = Cm(col_widths_cm[c_idx])
     style_table(tbl)
 
     for r_idx, row_vals in enumerate(rows):
+        row = tbl.rows[r_idx]
+        tr_pr = row._tr.get_or_add_trPr()
+        tr_pr.append(OxmlElement("w:cantSplit"))
+        if r_idx == 0:
+            tr_pr.append(OxmlElement("w:tblHeader"))
+
         for c_idx in range(cols):
             cell = tbl.cell(r_idx, c_idx)
+            cell.width = Cm(col_widths_cm[c_idx])
             val = row_vals[c_idx] if c_idx < len(row_vals) else ""
             p = cell.paragraphs[0]
-            p.paragraph_format.space_before = Pt(2)
-            p.paragraph_format.space_after = Pt(2)
-            p.paragraph_format.line_spacing = 1.05
+            p.paragraph_format.space_before = Pt(1 if compact else 1.5)
+            p.paragraph_format.space_after = Pt(1 if compact else 1.5)
+            p.paragraph_format.line_spacing = 1.03 if compact else 1.05
             if r_idx == 0:
                 shading = parse_xml(f'<w:shd {nsdecls("w")} w:fill="EAEAEA"/>')
                 cell._tc.get_or_add_tcPr().append(shading)
-                r = p.add_run(re.sub(r"\*\*|\*|`|_+", "", val))
-                r.font.name = "Arial"
-                r.font.size = Pt(10)
-                r.font.bold = True
-                r.font.color.rgb = BLACK
+                add_inline_runs(p, re.sub(r"\*\*|\*|`|_+", "", val), base_size=9 if compact else 10, base_bold=True)
             else:
-                add_inline_runs(p, val, base_size=9.5)
+                add_inline_runs(p, val, base_size=8.5 if compact else 9.5)
     spacer = doc.add_paragraph()
-    spacer.paragraph_format.space_after = Pt(4)
+    spacer.paragraph_format.space_before = Pt(0)
+    spacer.paragraph_format.space_after = Pt(2 if compact else 3)
+    spacer.paragraph_format.line_spacing = 1.0
 
 
-def render_markdown(doc: Document, md_text: str, heading_offset: int = 0, skip_h1: bool = False) -> None:
+def add_scaled_picture(paragraph, img_path: Path, max_w_cm: float, max_h_cm: float) -> None:
+    dims = get_image_size(img_path)
+    if dims and dims[0] > 0 and dims[1] > 0:
+        w_px, h_px = dims
+        scale = min(max_w_cm / w_px, max_h_cm / h_px)
+        width_cm = w_px * scale
+    else:
+        width_cm = max_w_cm
+    paragraph.add_run().add_picture(str(img_path), width=Cm(width_cm))
+
+
+def render_markdown(
+    doc: Document,
+    md_text: str,
+    heading_offset: int = 0,
+    skip_h1: bool = False,
+    img_max_w_cm: float = 14.5,
+    img_max_h_cm: float = 8.5,
+    compact_tables: bool = False,
+    page_break_on_first_heading: bool = False,
+) -> None:
     lines = md_text.splitlines()
     i = 0
+    first_heading_seen = False
     while i < len(lines):
         line = lines[i]
         stripped = line.strip()
@@ -307,9 +521,13 @@ def render_markdown(doc: Document, md_text: str, heading_offset: int = 0, skip_h
             if img_path.exists():
                 p_img = doc.add_paragraph()
                 p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                p_img.paragraph_format.space_before = Pt(4)
-                p_img.paragraph_format.space_after = Pt(4)
-                p_img.add_run().add_picture(str(img_path), width=Cm(15.2))
+                p_img.paragraph_format.space_before = Pt(3)
+                p_img.paragraph_format.space_after = Pt(2)
+                p_img.paragraph_format.keep_with_next = True
+                if "logo_tsool" in img_rel:
+                    add_scaled_picture(p_img, img_path, max_w_cm=3.8, max_h_cm=3.8)
+                else:
+                    add_scaled_picture(p_img, img_path, max_w_cm=img_max_w_cm, max_h_cm=img_max_h_cm)
             i += 1
             continue
 
@@ -319,23 +537,34 @@ def render_markdown(doc: Document, md_text: str, heading_offset: int = 0, skip_h
             while i < len(lines) and lines[i].strip().startswith("|"):
                 tbl_lines.append(lines[i])
                 i += 1
-            render_table(doc, tbl_lines)
+            render_table(doc, tbl_lines, compact=compact_tables)
             continue
 
-        # Headings
+        # Headings (intercept Table captions so they appear in Index of Tables instead of General TOC)
         m_head = re.match(r"^(#{1,4})\s+(.*)$", stripped)
         if m_head:
             lvl = len(m_head.group(1))
             txt = m_head.group(2).strip()
+            if re.match(r"^Tabla\s+[A-Z0-9.]+\.", txt):
+                p_tbl = doc.add_paragraph(style="CaptionTabla")
+                add_inline_runs(p_tbl, txt, base_size=10, base_bold=True)
+                i += 1
+                continue
             if skip_h1 and lvl == 1:
                 i += 1
                 continue
             target_lvl = max(1, min(4, lvl + heading_offset))
             h = doc.add_heading(level=target_lvl)
             h.text = ""
-            add_inline_runs(h, txt, base_size=14 if target_lvl == 1 else (12 if target_lvl == 2 else 11))
-            for run in h.runs:
-                run.font.bold = True
+            if page_break_on_first_heading and not first_heading_seen:
+                h.paragraph_format.page_break_before = True
+                first_heading_seen = True
+            add_inline_runs(
+                h,
+                txt,
+                base_size=14 if target_lvl == 1 else (12 if target_lvl == 2 else 11),
+                base_bold=True,
+            )
             i += 1
             continue
 
@@ -347,7 +576,7 @@ def render_markdown(doc: Document, md_text: str, heading_offset: int = 0, skip_h
                 i += 1
             p = doc.add_paragraph()
             p.paragraph_format.left_indent = Cm(0.6)
-            add_inline_runs(p, " ".join(q_lines), base_size=10.5, base_italic=True)
+            add_inline_runs(p, " ".join(q_lines), base_size=10.5, base_italic=False)
             continue
 
         # Bullet or numbered list
@@ -355,8 +584,8 @@ def render_markdown(doc: Document, md_text: str, heading_offset: int = 0, skip_h
         m_ol = re.match(r"^(\d+\.)\s+(.*)$", stripped)
         if m_ul or m_ol:
             p = doc.add_paragraph()
-            p.paragraph_format.left_indent = Cm(0.6)
-            p.paragraph_format.space_after = Pt(3)
+            p.paragraph_format.left_indent = Cm(0.55)
+            p.paragraph_format.space_after = Pt(2.5)
             if m_ul:
                 add_inline_runs(p, "• " + m_ul.group(1), base_size=11)
             else:
@@ -364,11 +593,16 @@ def render_markdown(doc: Document, md_text: str, heading_offset: int = 0, skip_h
             i += 1
             continue
 
-        # Caption italic line (*Figura ...* / *Tabla ...* / *Fuente: ...*)
+        # Caption italic line (*Figura ...* / *Fuente: ...*)
         if stripped.startswith("*") and stripped.endswith("*") and not stripped.startswith("**"):
-            p = doc.add_paragraph()
-            p.paragraph_format.space_after = Pt(6)
-            add_inline_runs(p, stripped, base_size=10)
+            inner = stripped[1:-1].strip()
+            if re.match(r"^Figura\s+[A-Z0-9.]+\.", inner):
+                p = doc.add_paragraph(style="CaptionFigura")
+                add_inline_runs(p, inner, base_size=9.5, base_italic=True)
+            else:
+                p = doc.add_paragraph()
+                p.paragraph_format.space_after = Pt(5)
+                add_inline_runs(p, stripped, base_size=10)
             i += 1
             continue
 
@@ -426,7 +660,13 @@ def main() -> None:
         doc = Document()
         configure_document(doc)
         add_cover_page(doc, cfg, f"ANEXO {letter}", title)
-        add_toc_page(doc)
+        add_toc_block(
+            doc,
+            "ÍNDICE GENERAL",
+            ' TOC \\o "1-3" \\h \\z \\u ',
+            "Actualizando índice...",
+            page_break_after=True,
+        )
         raw = (ROOT / md_rel).read_text(encoding="utf-8")
         render_markdown(doc, apply_config_vars(raw, cfg), heading_offset=-1, skip_h1=True)
         out_path = ROOT / out_rel
@@ -444,21 +684,60 @@ def main() -> None:
         nombre_com,
         cfg["proyecto"]["titulo_convocatoria"],
     )
-    add_toc_page(master)
+    add_toc_block(
+        master,
+        "ÍNDICE GENERAL",
+        ' TOC \\o "1-3" \\h \\z \\u ',
+        "Actualizando índice general...",
+        page_break_after=True,
+    )
+    add_toc_block(
+        master,
+        "ÍNDICE DE TABLAS",
+        ' TOC \\t "CaptionTabla,1" \\h \\z ',
+        "Actualizando índice de tablas...",
+        page_break_after=False,
+    )
+    add_toc_block(
+        master,
+        "ÍNDICE DE FIGURAS",
+        ' TOC \\t "CaptionFigura,1" \\h \\z ',
+        "Actualizando índice de figuras...",
+        page_break_after=False,
+    )
 
     for rel in PROPOSAL_FILES:
         raw = (ROOT / rel).read_text(encoding="utf-8")
-        render_markdown(master, apply_config_vars(raw, cfg), heading_offset=-1, skip_h1=False)
-        master.add_page_break()
+        is_sec3 = "03_ingenieria_software" in rel
+        is_sec6 = "06_roadmap" in rel
+        render_markdown(
+            master,
+            apply_config_vars(raw, cfg),
+            heading_offset=-1,
+            skip_h1=False,
+            img_max_w_cm=13.2 if is_sec3 else 14.0,
+            img_max_h_cm=5.2 if is_sec3 else 6.8,
+            compact_tables=(is_sec3 or is_sec6),
+            page_break_on_first_heading=True,
+        )
 
     h_anx = master.add_heading("Anexos", level=1)
+    h_anx.paragraph_format.page_break_before = True
     for run in h_anx.runs:
         run.font.bold = True
 
-    for letter, title, md_rel, _ in ANNEX_FILES:
+    for idx, (letter, title, md_rel, _) in enumerate(ANNEX_FILES):
         raw = (ROOT / md_rel).read_text(encoding="utf-8")
-        render_markdown(master, apply_config_vars(raw, cfg), heading_offset=0, skip_h1=False)
-        master.add_page_break()
+        render_markdown(
+            master,
+            apply_config_vars(raw, cfg),
+            heading_offset=1,
+            skip_h1=False,
+            img_max_w_cm=15.0,
+            img_max_h_cm=8.4 if letter in ("H", "I") else 9.0,
+            compact_tables=(letter in ("H", "I")),
+            page_break_on_first_heading=(idx > 0),
+        )
 
     master_out = ROOT / "01_Propuesta_escrita" / "Propuesta_Final.docx"
     master.save(master_out)

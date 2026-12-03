@@ -39,7 +39,7 @@ def render_svg_to_png(svg_html: str, out_png: Path, width: int = 1100, height: i
 
 
 def build_southeast_chart() -> str:
-    # Verified data from SEP 2023-2024, CONEVAL 2024, INEGI ENDUTIH 2024
+    # Verified data from SEP 2023-2024, CONEVAL 2025, INEGI 2024a (ENDUTIH)
     states = [
         ("Chiapas", 126.4, 65.96, 50.7),
         ("Tabasco", 109.0, 34.80, 71.7),
@@ -87,7 +87,7 @@ def build_southeast_chart() -> str:
 <svg width="1100" height="540" viewBox="0 0 1100 540" xmlns="http://www.w3.org/2000/svg">
   <rect width="1100" height="540" fill="#FFFFFF"/>
   <text x="550" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F4C5C">Contexto Regional del Sureste: Pobreza, Conectividad y Matrícula Superior (2023–2024)</text>
-  <text x="550" y="58" text-anchor="middle" font-size="13" fill="#4A5D68">Fuentes oficiales: CONEVAL (2025), INEGI ENDUTIH (2024) y SEP / UQROO (2024). Matrícula expresada en miles (escala relativa máx. 140k).</text>
+  <text x="550" y="58" text-anchor="middle" font-size="13" fill="#4A5D68">Fuentes oficiales: CONEVAL (2025), INEGI (2024a) y SEP / UQROO (2024). Matrícula expresada en miles (escala relativa máx. 140k).</text>
   {''.join(grid_lines)}
   <line x1="75" y1="{base_y}" x2="1030" y2="{base_y}" stroke="#64748B" stroke-width="1.5"/>
   {''.join(bars)}
@@ -114,36 +114,41 @@ def build_financial_chart() -> str:
 
     items = [
         # Pilot
-        (190, 300, "#991B1B", "$300", "Costo fijo técnico"),
-        (310, 700, "#1B7F5C", "$700", "Ingresos (Ads + Donac.)"),
+        (170, 300, "#991B1B", "$300", ("Costo fijo", "técnico")),
+        (310, 700, "#1B7F5C", "$700", ("Ingresos", "(Ads + Donac.)")),
         # Scale
-        (600, 1600, "#991B1B", "$1,600", "Costo técnico escala"),
-        (720, 2250, "#0F4C5C", "$2,250", "Ads contextuales"),
-        (840, 11000, "#1B7F5C", "$11,000", "Patrocinios priv./RSE"),
-        (945, 1150, "#0E7490", "$1,150", "Donaciones voluntarias"),
+        (555, 1600, "#991B1B", "$1,600", ("Costo técnico", "escala")),
+        (680, 2250, "#0F4C5C", "$2,250", ("Ads", "contextuales")),
+        (805, 11000, "#1B7F5C", "$11,000", ("Patrocinios", "privados / RSE")),
+        (930, 1150, "#0E7490", "$1,150", ("Donaciones", "voluntarias")),
     ]
     bars = []
-    for x, val, color, label_top, sub in items:
+    for x, val, color, label_top, (sub1, sub2) in items:
         h = max(8, val * scale_y)
         y = base_y - h
-        bars.append(f'<rect x="{x}" y="{y:.1f}" width="72" height="{h:.1f}" rx="4" fill="{color}"/>')
-        bars.append(f'<text x="{x+36}" y="{y-7:.1f}" text-anchor="middle" font-size="13" font-weight="bold" fill="{color}">{label_top}</text>')
-        bars.append(f'<text x="{x+36}" y="{base_y+20}" text-anchor="middle" font-size="11.5" fill="#13222A">{sub}</text>')
+        bars.append(f'<rect x="{x}" y="{y:.1f}" width="68" height="{h:.1f}" rx="4" fill="{color}"/>')
+        bars.append(f'<text x="{x+34}" y="{y-7:.1f}" text-anchor="middle" font-size="13" font-weight="bold" fill="{color}">{label_top}</text>')
+        bars.append(
+            f'<text x="{x+34}" y="{base_y+19}" text-anchor="middle" font-size="11.5" fill="#13222A">'
+            f'<tspan x="{x+34}" dy="0">{sub1}</tspan>'
+            f'<tspan x="{x+34}" dy="14">{sub2}</tspan>'
+            f'</text>'
+        )
 
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
 <style>body{{margin:0;background:#FFFFFF;font-family:Arial,sans-serif;}}</style></head>
 <body>
-<svg width="1100" height="520" viewBox="0 0 1100 520" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1100" height="520" fill="#FFFFFF"/>
+<svg width="1100" height="535" viewBox="0 0 1100 535" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1100" height="535" fill="#FFFFFF"/>
   <text x="550" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F4C5C">Sostenibilidad Financiera Mensual: Costos Serverless vs. Modelo de 3 Capas (MXN)</text>
-  <text x="550" y="58" text-anchor="middle" font-size="13" fill="#4A5D68">Valores centrales de proyección conservadora (Anexo H, Tabla 5). Acceso 100 % gratuito para estudiantes.</text>
+  <text x="550" y="58" text-anchor="middle" font-size="13" fill="#4A5D68">Valores centrales de proyección conservadora (Anexo H, Tabla H.5). Acceso 100 % gratuito para estudiantes.</text>
   {''.join(grid)}
-  <line x1="95" y1="{base_y}" x2="1010" y2="{base_y}" stroke="#64748B" stroke-width="1.5"/>
-  <line x1="505" y1="85" x2="505" y2="{base_y}" stroke="#CBD5E1" stroke-dasharray="6,6" stroke-width="1.5"/>
-  <text x="285" y="95" text-anchor="middle" font-size="15" font-weight="bold" fill="#0F4C5C">Piloto Yucatán (Meses 1–3)</text>
+  <line x1="95" y1="{base_y}" x2="1025" y2="{base_y}" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="495" y1="85" x2="495" y2="{base_y}" stroke="#CBD5E1" stroke-dasharray="6,6" stroke-width="1.5"/>
+  <text x="275" y="95" text-anchor="middle" font-size="15" font-weight="bold" fill="#0F4C5C">Piloto Yucatán (Meses 1–3)</text>
   <text x="775" y="95" text-anchor="middle" font-size="15" font-weight="bold" fill="#0F4C5C">Escala Sureste 5 Estados (Meses 4–12)</text>
   {''.join(bars)}
-  <text x="550" y="485" text-anchor="middle" font-size="13" font-weight="bold" fill="#1B7F5C">Superávit operativo estimado en Escala Regional (~$12,800 MXN/mes) para curaduría verificada y mejora continua</text>
+  <text x="550" y="498" text-anchor="middle" font-size="13" font-weight="bold" fill="#1B7F5C">Superávit operativo estimado en Escala Regional (~$12,800 MXN/mes) para curaduría verificada y mejora continua</text>
 </svg></body></html>"""
 
 
@@ -174,7 +179,7 @@ def main() -> None:
 
     # 3. Data charts
     render_svg_to_png(build_southeast_chart(), ROOT / "assets/imagenes/graficas/grafica_sureste_indicadores.png", 1100, 540)
-    render_svg_to_png(build_financial_chart(), ROOT / "assets/imagenes/graficas/grafica_modelo_financiero.png", 1100, 520)
+    render_svg_to_png(build_financial_chart(), ROOT / "assets/imagenes/graficas/grafica_modelo_financiero.png", 1100, 535)
 
 
 if __name__ == "__main__":

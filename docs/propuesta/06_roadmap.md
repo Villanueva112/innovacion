@@ -8,7 +8,7 @@ Siguiendo la metodología de *RoadMapping* tecnológico expuesta por Ortiz Pabó
 
 | Fase / Mes | Hito principal | Entregables técnicos y operativos | Meta de validación / negocio |
 | :--- | :--- | :--- | :--- |
-| **Mes 1** | Cierre de diseño y registro de marca/autor | Elección definitiva de nombre comercial, búsqueda fonética MARCIA-IMPI, registro INDAUTOR de prototipo y creación del esquema SQL en servicio gestionado en la nube. | Arquitectura base desplegada en entorno de pruebas (**TRL 4→5**). |
+| **Mes 1** | Formalización legal de marca/autor y base de datos | Presentación formal de solicitud de Marca Mixta **Tsool Becas** ante IMPI (Clases 41 y 42), registro INDAUTOR del prototipo y creación del esquema SQL en servicio gestionado en la nube. | Arquitectura base desplegada en entorno de pruebas (**TRL 4→5**). |
 | **Mes 2** | Desarrollo de MVP *mobile-first* | Buscador normalizado, semáforo de incompatibilidad, checklist documental reutilizable y panel de curaduría con 25+ convocatorias reales de Yucatán. | Pruebas funcionales y de carga ligera (< 300 KB). |
 | **Mes 3** | Lanzamiento piloto en Yucatán y alianzas públicas | Piloto abierto en facultades de Mérida (UADY y aliados públicos no monetarios), alertas por correo opt-in, caducidad automática y botón *"Reportar cambio"*. | ≥ 1,000–2,500 estudiantes activos en pico semestral (**TRL 6**). |
 | **Mes 4** | Validación de métricas y patrocinios privados | Auditoría de analítica anónima de uso/tracción; habilitación de anuncios contextuales sin rastreo y primeros 2–3 patrocinios educativos/RSE privados. | Punto de equilibrio operativo cubriendo infraestructura y curaduría. |
