@@ -162,15 +162,15 @@ def main() -> None:
     # 2. Mockup screen PNGs
     mockup_base = (ROOT / "02_Anexos/E_Prototipo/mockup_navegable/index.html").as_uri()
     mockups = [
-        ("#inicio", "assets/imagenes/mockups/c1_inicio.png", 1280, 820),
-        ("#perfil", "assets/imagenes/mockups/c2_perfil.png", 1280, 760),
-        ("#becas", "assets/imagenes/mockups/c3_becas.png", 1280, 920),
-        ("#incompatibilidad", "assets/imagenes/mockups/c4_detalle_incompatibilidad.png", 1280, 860),
-        ("#documentos", "assets/imagenes/mockups/c5_documentos.png", 1280, 820),
-        ("#alertas", "assets/imagenes/mockups/c6_alertas_curaduria.png", 1280, 920),
+        ("?theme=light#inicio", "assets/imagenes/mockups/c1_inicio.png", 1280, 900),
+        ("?theme=light#perfil", "assets/imagenes/mockups/c2_perfil.png", 1280, 780),
+        ("?theme=light#becas", "assets/imagenes/mockups/c3_becas.png", 1280, 940),
+        ("?theme=light#incompatibilidad", "assets/imagenes/mockups/c4_detalle_incompatibilidad.png", 1280, 880),
+        ("?theme=light#documentos", "assets/imagenes/mockups/c5_documentos.png", 1280, 860),
+        ("?theme=light#alertas", "assets/imagenes/mockups/c6_alertas_curaduria.png", 1280, 940),
     ]
     for hsh, rel_png, w, ht in mockups:
-        chrome_screenshot(mockup_base + hsh, ROOT / rel_png, width=w, height=ht, wait_ms=800)
+        chrome_screenshot(mockup_base + hsh, ROOT / rel_png, width=w, height=ht, wait_ms=1600)
 
     # 3. Data charts
     render_svg_to_png(build_southeast_chart(), ROOT / "assets/imagenes/graficas/grafica_sureste_indicadores.png", 1100, 540)
