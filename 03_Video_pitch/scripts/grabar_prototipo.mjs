@@ -19,7 +19,6 @@ try {
   ({ chromium } = require(path.join(REMOTION_DIR, "node_modules/playwright-core")));
 } catch {
   console.error("No se encontró playwright-core en 03_Video_pitch/remotion/node_modules.");
-  console.error("Ejecuta primero: pnpm --dir 03_Video_pitch/remotion install");
   process.exit(1);
 }
 
@@ -50,22 +49,22 @@ async function installCursorOverlay(page) {
       style.textContent = `
         #tsool-rec-cursor {
           position: fixed;
-          width: 22px;
-          height: 22px;
-          margin-left: -11px;
-          margin-top: -11px;
+          width: 24px;
+          height: 24px;
+          margin-left: -12px;
+          margin-top: -12px;
           border-radius: 50%;
           border: 2.5px solid #1F634D;
-          background: rgba(124, 230, 194, 0.28);
-          box-shadow: 0 2px 10px rgba(14, 50, 56, 0.28);
+          background: rgba(124, 230, 194, 0.30);
+          box-shadow: 0 2px 10px rgba(14, 50, 56, 0.30);
           pointer-events: none;
           z-index: 999999;
           transform: translate(-100px, -100px) scale(1);
           transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
         }
         #tsool-rec-cursor.clicking {
-          transform: scale(0.75);
-          background: rgba(212, 147, 42, 0.45);
+          transform: scale(0.72);
+          background: rgba(212, 147, 42, 0.50);
           border-color: #D4932A;
         }
       `;
@@ -86,14 +85,22 @@ async function installCursorOverlay(page) {
   });
 }
 
-async function smoothClick(page, selector, waitAfter = 650) {
-  const loc = page.locator(selector).first();
+async function smoothClick(page, selector, waitAfter = 450) {
+  const all = page.locator(selector);
+  const count = await all.count();
+  let loc = all.first();
+  for (let i = 0; i < count; i++) {
+    if (await all.nth(i).isVisible()) {
+      loc = all.nth(i);
+      break;
+    }
+  }
   await loc.scrollIntoViewIfNeeded();
   const box = await loc.boundingBox();
   if (box) {
     const tx = box.x + box.width * 0.5;
     const ty = box.y + box.height * 0.5;
-    await page.mouse.move(tx, ty, { steps: 18 });
+    await page.mouse.move(tx, ty, { steps: 12 });
     await page.evaluate(([x, y]) => {
       window.__moveRecCursor?.(x, y);
       window.__clickRecCursor?.();
@@ -103,35 +110,37 @@ async function smoothClick(page, selector, waitAfter = 650) {
   await page.waitForTimeout(waitAfter);
 }
 
-async function smoothScroll(page, deltaY, steps = 16) {
+async function smoothScroll(page, deltaY, steps = 12) {
   const step = deltaY / steps;
   for (let i = 0; i < steps; i++) {
     await page.mouse.wheel(0, step);
-    await page.waitForTimeout(28);
+    await page.waitForTimeout(24);
   }
 }
 
 async function runFlow1InicioPerfil(page, targetMs) {
   const start = Date.now();
-  await page.waitForTimeout(1000);
-  await smoothScroll(page, 280);
+  await page.waitForTimeout(900);
+  await smoothScroll(page, 240);
   await page.waitForTimeout(800);
-  await smoothClick(page, 'button[data-go="perfil"], [onclick*="goScreen(\'perfil\')"]', 800);
-  await smoothClick(page, "#profEstado", 300);
+  await smoothClick(page, 'button[data-go="perfil"], [onclick*="goScreen(\'perfil\')"]', 650);
+  await smoothClick(page, "#profEstado", 250);
   await page.selectOption("#profEstado", "Yucatán");
-  await page.waitForTimeout(450);
-  await smoothClick(page, '#profileForm button[type="submit"]', 900);
+  await page.waitForTimeout(550);
+  await smoothClick(page, '#profileForm button[type="submit"]', 700);
   const remaining = targetMs - (Date.now() - start);
   if (remaining > 0) await page.waitForTimeout(remaining);
 }
 
 async function runFlow2Explorador(page, targetMs) {
   const start = Date.now();
-  await smoothClick(page, 'button[data-go="becas"], [onclick*="goScreen(\'becas\')"]', 700);
-  await smoothClick(page, '.qchip[data-chip="compat"]', 900);
+  await page.evaluate(() => {
+    if (typeof goScreen === "function") goScreen("becas", { animate: false });
+  });
+  await page.waitForTimeout(450);
+  await smoothClick(page, '.qchip[data-chip="compat"]', 600);
   await smoothScroll(page, 260);
-  await page.waitForTimeout(900);
-  await smoothClick(page, 'button[popovertarget="adTransparencyPopover"]', 1100);
+  await page.waitForTimeout(600);
   const remaining = targetMs - (Date.now() - start);
   if (remaining > 0) await page.waitForTimeout(remaining);
 }
@@ -141,18 +150,16 @@ async function runFlow3Incompatibilidad(page, targetMs) {
   await page.evaluate(() => {
     if (typeof goScreen === "function") goScreen("becas", { animate: false });
   });
-  await page.waitForTimeout(500);
-  await smoothClick(page, "#becasGrid .card button, #becasGrid .btn-primary", 900);
-  await smoothScroll(page, 220);
-  await page.waitForTimeout(700);
-  // Trigger incompatibility modal cleanly between SUBES and SEGEY
+  await page.waitForTimeout(350);
+  await smoothClick(page, "#becasGrid .card button, #becasGrid .btn-primary", 650);
+  await page.waitForTimeout(350);
   await page.evaluate(() => {
     if (typeof trySaveBeca === "function") {
       trySaveBeca("subes-jef");
       trySaveBeca("yuc-segey");
     }
   });
-  await page.waitForTimeout(1400);
+  await page.waitForTimeout(1600);
   const remaining = targetMs - (Date.now() - start);
   if (remaining > 0) await page.waitForTimeout(remaining);
 }
@@ -160,18 +167,19 @@ async function runFlow3Incompatibilidad(page, targetMs) {
 async function runFlow4ChecklistImpacto(page, targetMs) {
   const start = Date.now();
   await page.evaluate(() => {
-    if (typeof trySaveBeca === "function") trySaveBeca("subes-jef");
+    document.querySelectorAll("dialog[open]").forEach((d) => d.close());
     if (typeof goScreen === "function") goScreen("documentos", { animate: true });
   });
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(600);
   const boxes = page.locator('#checklistContainer input[type="checkbox"]');
   const count = await boxes.count();
   for (let i = 0; i < Math.min(3, count); i++) {
     await boxes.nth(i).scrollIntoViewIfNeeded();
     await boxes.nth(i).click();
-    await page.waitForTimeout(550);
+    await page.waitForTimeout(420);
   }
   await page.locator("#impactCard").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(700);
   const remaining = targetMs - (Date.now() - start);
   if (remaining > 0) await page.waitForTimeout(remaining);
 }
@@ -181,9 +189,9 @@ async function runFlow5AlertasCuraduria(page, targetMs) {
   await page.evaluate(() => {
     if (typeof goScreen === "function") goScreen("alertas", { animate: true });
   });
-  await page.waitForTimeout(900);
-  await smoothClick(page, '.seg-btn[data-tab="archivo"]', 900);
-  await smoothClick(page, '.seg-btn[data-tab="curaduria"]', 1000);
+  await page.waitForTimeout(800);
+  await smoothClick(page, '.seg-btn[data-tab="archivo"]', 750);
+  await smoothClick(page, '.seg-btn[data-tab="curaduria"]', 900);
   const remaining = targetMs - (Date.now() - start);
   if (remaining > 0) await page.waitForTimeout(remaining);
 }
@@ -235,9 +243,10 @@ async function recordVariant(browser, protoUrl, flowName, runner, durationMs, va
   const page = await context.newPage();
   await installCursorOverlay(page);
   await page.goto(`${protoUrl}?theme=light`, { waitUntil: "networkidle" });
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(300);
 
-  await runner(page, durationMs);
+  // Add +1200ms padding so video never freezes early inside Remotion
+  await runner(page, durationMs + 1200);
 
   const video = page.video();
   await context.close();
@@ -290,7 +299,11 @@ async function main() {
     }
   } finally {
     await browser.close();
-    fs.rmSync(RAW_DIR, { recursive: true, force: true });
+    try {
+      fs.rmSync(RAW_DIR, { recursive: true, force: true, maxRetries: 4, retryDelay: 250 });
+    } catch {
+      // Ignore transient Windows file-lock on temporary _raw dir
+    }
   }
 }
 

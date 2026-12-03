@@ -2,27 +2,31 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
+  "totalDurationSec": 174.5,
+  "speechEndSec": 171.4,
   "maxAllowedSec": 180,
   "transitionFrames": 15,
-  "hasPresenterVideo": false,
-  "hasRecordings": false,
+  "hasPresenterVideo": true,
+  "hasRecordings": true,
   "presenterSrc": "presenter/presentador_clean.mp4",
+  "presenterAudioSrc": "presenter/presentador_audio.wav",
   "bgmSrc": "audio/bgm.mp3",
   "scenes": [
-    { "id": "hook", "label": "01 · El Gancho", "durationSec": 18.5, "theme": "abisal" },
-    { "id": "problem", "label": "02 · Problema y ODS", "durationSec": 37.5, "theme": "abisal" },
-    { "id": "solution", "label": "03 · Solución y 6 Flujos", "durationSec": 53.5, "theme": "caliza" },
-    { "id": "impact", "label": "04 · Triple Impacto y Negocio", "durationSec": 40.5, "theme": "caliza" },
-    { "id": "team", "label": "05 · Equipo y Visión", "durationSec": 17.5, "theme": "abisal" },
-    { "id": "outro", "label": "06 · Cierre", "durationSec": 7.0, "theme": "abisal" }
+    { "id": "hook", "label": "01 · El Gancho", "startSec": 0.0, "endSec": 19.15, "theme": "abisal" },
+    { "id": "problem", "label": "02 · Problema y ODS", "startSec": 19.15, "endSec": 55.6, "theme": "abisal" },
+    { "id": "solution", "label": "03 · Solución y 6 Flujos", "startSec": 55.6, "endSec": 110.0, "theme": "caliza" },
+    { "id": "impact", "label": "04 · Triple Impacto y Negocio", "startSec": 110.0, "endSec": 152.9, "theme": "caliza" },
+    { "id": "team", "label": "05 · Equipo y Visión", "startSec": 152.9, "endSec": 163.8, "theme": "abisal" },
+    { "id": "outro", "label": "06 · Cierre", "startSec": 163.8, "endSec": 174.5, "theme": "abisal" }
   ],
   "demoFlows": [
     {
       "id": "flow1_inicio_perfil",
       "stepNumber": 1,
       "title": "1–2. Modo Invitado y Perfil Ligero",
-      "subtitle": "Sin registro obligatorio · Cero datos sensibles (LFPDPPP)",
-      "durationSec": 10,
+      "subtitle": "Sin registro obligatorio · Perfil mínimo local sin datos sensibles",
+      "badge": "LFPDPPP · CERO DATOS SENSIBLES",
+      "durationSec": 8.8,
       "fallbackImage": "assets/mockups/c1_inicio.png",
       "secondaryImage": "assets/mockups/c2_perfil.png"
     },
@@ -31,15 +35,16 @@
       "stepNumber": 3,
       "title": "3. Explorador y Regla por Regla",
       "subtitle": "Filtros por estado, plantel y promedio + fuente oficial verificada",
-      "durationSec": 10,
+      "durationSec": 4.6,
       "fallbackImage": "assets/mockups/c3_becas.png"
     },
     {
       "id": "flow3_incompatibilidad",
       "stepNumber": 4,
       "title": "4. Semáforo de Incompatibilidad",
-      "subtitle": "Comparador determinista SUBES vs. SEGEY Manutención",
-      "durationSec": 10,
+      "subtitle": "Comparador determinista SUBES vs. SEGEY Manutención lado a lado",
+      "badge": "0% IA · REGLAS DETERMINISTAS",
+      "durationSec": 8.2,
       "fallbackImage": "assets/mockups/c4_detalle_incompatibilidad.png"
     },
     {
@@ -47,106 +52,148 @@
       "stepNumber": 5,
       "title": "5. Checklist Reutilizable e Impacto",
       "subtitle": "Documentos compartidos + cálculo en vivo de hojas y traslados",
-      "durationSec": 11,
+      "durationSec": 6.1,
       "fallbackImage": "assets/mockups/c5_documentos.png"
     },
     {
       "id": "flow5_alertas_curaduria",
       "stepNumber": 6,
       "title": "6. Alertas (.ics) y Curaduría Humana",
-      "subtitle": "Caducidad automática por fecha + reporte en 1 clic",
-      "durationSec": 11,
+      "subtitle": "Caducidad automática por fecha + botón de reporte en 1 clic",
+      "durationSec": 7.5,
       "fallbackImage": "assets/mockups/c6_alertas_curaduria.png"
     }
   ],
   "subtitles": [
     {
       "startSec": 0.4,
-      "endSec": 5.2,
+      "endSec": 5.3,
       "text": "En el sureste de México estudian más de 416,000 universitarios.",
       "highlights": ["416,000"]
     },
     {
-      "startSec": 5.4,
-      "endSec": 12.2,
-      "text": "Cerca de 30,000 abandonan al año, en estados con hasta 66% de pobreza.",
-      "highlights": ["30,000", "66%"]
+      "startSec": 5.6,
+      "endSec": 8.8,
+      "text": "Cada año, cerca de 30,000 abandonan su carrera.",
+      "highlights": ["30,000"]
     },
     {
-      "startSec": 12.4,
-      "endSec": 18.0,
-      "text": "No faltan becas ni talento: sobra caos para encontrarlas a tiempo.",
+      "startSec": 9.2,
+      "endSec": 13.0,
+      "text": "En estados donde la pobreza alcanza hasta 66%.",
+      "highlights": ["66%"]
+    },
+    {
+      "startSec": 13.4,
+      "endSec": 19.0,
+      "text": "El problema no es falta de talento ni de becas: es el caos para encontrarlas a tiempo.",
       "highlights": ["caos"]
     },
     {
-      "startSec": 18.5,
-      "endSec": 28.0,
-      "text": "En 24 entrevistas confirmamos portales dispersos y reglas ocultas de incompatibilidad.",
+      "startSec": 19.6,
+      "endSec": 29.0,
+      "text": "En 24 entrevistas confirmamos convocatorias en portales dispersos y reglas ocultas de incompatibilidad.",
       "highlights": ["24 entrevistas", "incompatibilidad"]
     },
     {
-      "startSec": 28.2,
-      "endSec": 36.8,
-      "text": "Con conectividad limitada (50.7% sin internet en Chiapas), frena los ODS 4.3 y 10.2.",
-      "highlights": ["50.7%", "ODS 4.3", "10.2"]
+      "startSec": 29.3,
+      "endSec": 37.1,
+      "text": "Y conectividad limitada, con más de la mitad de los hogares sin internet fijo en Chiapas.",
+      "highlights": ["internet fijo", "Chiapas"]
     },
     {
-      "startSec": 37.0,
-      "endSec": 54.5,
-      "text": "Las opciones actuales fragmentan convocatorias, muestran publicidad invasiva y no validan duplicidad.",
-      "highlights": ["fragmentan", "duplicidad"]
+      "startSec": 37.3,
+      "endSec": 43.2,
+      "text": "Esto frena directamente los Objetivos de Desarrollo Sostenible 4.3 y 10.2.",
+      "highlights": ["4.3", "10.2"]
     },
     {
-      "startSec": 55.2,
-      "endSec": 64.5,
-      "text": "Tsool Becas (ordenar y poner en secuencia): plataforma web mobile-first menor a 300 KB.",
-      "highlights": ["Tsool Becas", "300 KB"]
+      "startSec": 44.0,
+      "endSec": 55.3,
+      "text": "Las plataformas actuales no integran becas, tienen enlaces rotos y ninguna valida si dos apoyos se anulan.",
+      "highlights": ["no integran", "se anulan"]
     },
     {
-      "startSec": 64.8,
-      "endSec": 74.5,
-      "text": "Flujos 1 y 2: entras en Modo Invitado y configuras un perfil mínimo bajo LFPDPPP.",
+      "startSec": 55.9,
+      "endSec": 64.6,
+      "text": "Por eso creamos Tsool Becas (ordenar y poner en secuencia), una plataforma web mobile-first (< 300 KB).",
+      "highlights": ["Tsool Becas", "< 300 KB"]
+    },
+    {
+      "startSec": 65.0,
+      "endSec": 73.4,
+      "text": "Flujos 1 y 2: entras en Modo Invitado sin registro y llenas un perfil mínimo sin datos sensibles (LFPDPPP).",
       "highlights": ["Modo Invitado", "LFPDPPP"]
     },
     {
-      "startSec": 74.8,
-      "endSec": 84.5,
-      "text": "Flujos 3 y 4: filtros regla por regla y semáforo determinista de incompatibilidad.",
-      "highlights": ["regla por regla", "semáforo determinista"]
+      "startSec": 73.7,
+      "endSec": 77.9,
+      "text": "Flujo 3: filtras becas verificadas con evaluación regla por regla.",
+      "highlights": ["regla por regla"]
     },
     {
-      "startSec": 84.8,
-      "endSec": 96.0,
-      "text": "Flujos 5 y 6: checklist documental reutilizable, alertas .ics y reporte a curaduría humana.",
-      "highlights": ["checklist", "alertas .ics", "curaduría humana"]
+      "startSec": 78.3,
+      "endSec": 86.3,
+      "text": "Flujo 4: semáforo determinista de incompatibilidad (SUBES vs. estatal) con comparador lado a lado.",
+      "highlights": ["semáforo determinista", "lado a lado"]
     },
     {
-      "startSec": 96.2,
-      "endSec": 107.5,
-      "text": "Arquitectura serverless sin IA ni scraping riesgoso · TRL 3–4 · INDAUTOR + Marca IMPI.",
+      "startSec": 86.6,
+      "endSec": 92.4,
+      "text": "Flujo 5: checklist documental reutilizable que mide hojas y traslados ahorrados.",
+      "highlights": ["checklist", "hojas y traslados"]
+    },
+    {
+      "startSec": 92.6,
+      "endSec": 99.9,
+      "text": "Flujo 6: alertas exportables a calendario con caducidad automática y reporte a curaduría humana.",
+      "highlights": ["alertas", "curaduría humana"]
+    },
+    {
+      "startSec": 100.1,
+      "endSec": 109.7,
+      "text": "Arquitectura serverless sin IA ni scraping riesgoso · TRL 3–4 · INDAUTOR + Marca Mixta IMPI.",
       "highlights": ["serverless", "TRL 3–4", "INDAUTOR", "IMPI"]
     },
     {
-      "startSec": 108.2,
-      "endSec": 126.5,
-      "text": "Piloto Yucatán Año 1: ≥ 2,500 estudiantes, -50% tiempo de búsqueda, ≥ 10,000 hojas y 2,000 traslados evitados.",
-      "highlights": ["≥ 2,500", "-50%", "10,000 hojas", "2,000 traslados"]
+      "startSec": 110.3,
+      "endSec": 124.9,
+      "text": "Piloto Yucatán: triple impacto social (≥ 2,500 estudiantes) y económico (-50% tiempo, 1,000 postulaciones).",
+      "highlights": ["2,500 estudiantes", "-50% tiempo", "1,000"]
     },
     {
-      "startSec": 126.8,
-      "endSec": 147.5,
-      "text": "100% gratis con Freemium Social de 3 capas: ads sin rastreo ($300 MXN/mes), patrocinios Mes 4 y donaciones.",
-      "highlights": ["100% gratis", "Freemium Social", "$300 MXN/mes"]
+      "startSec": 125.1,
+      "endSec": 129.8,
+      "text": "Y ambiental: 10,000 hojas y 2,000 traslados evitados.",
+      "highlights": ["10,000 hojas", "2,000 traslados"]
     },
     {
-      "startSec": 148.2,
-      "endSec": 164.5,
-      "text": "Equipo Munin (UADY): en 6 meses escalaremos a los 5 estados del sureste rumbo a nuestra visión a 5 años.",
-      "highlights": ["Equipo Munin", "5 estados"]
+      "startSec": 130.6,
+      "endSec": 143.3,
+      "text": "100% gratuito con Freemium Social de 3 capas: anuncios sin rastreo ($300 MXN/mes serverless).",
+      "highlights": ["100% gratuito", "Freemium Social", "$300 MXN/mes"]
     },
     {
-      "startSec": 165.0,
-      "endSec": 171.5,
+      "startSec": 143.5,
+      "endSec": 152.6,
+      "text": "Patrocinios educativos y RSE desde el mes 4 para equilibrio, y donaciones con universidades aliadas.",
+      "highlights": ["mes 4", "universidades aliadas"]
+    },
+    {
+      "startSec": 153.5,
+      "endSec": 157.9,
+      "text": "Somos el Equipo Munin, cinco ingenieros de software de la UADY.",
+      "highlights": ["Equipo Munin", "UADY"]
+    },
+    {
+      "startSec": 158.1,
+      "endSec": 163.6,
+      "text": "Escalamos en 6 meses a los 5 estados del sureste: que ningún joven pierda una beca por desinformación.",
+      "highlights": ["5 estados", "desinformación"]
+    },
+    {
+      "startSec": 164.1,
+      "endSec": 170.8,
       "text": "Porque ordenar la información es abrir el futuro. Somos Equipo Munin. Esto es Tsool Becas.",
       "highlights": ["abrir el futuro", "Tsool Becas"]
     }

@@ -9,6 +9,20 @@ const REMOTION_DIR = path.resolve(__dirname, "../remotion");
 const AUDIO_DIR = path.join(REMOTION_DIR, "public/audio");
 const PRESENTER_DIR = path.join(REMOTION_DIR, "public/presenter");
 
+// Exact 10 cut segments from audited 204.05s raw recording -> ~171.25s continuous speech
+const CUT_SEGMENTS = [
+  [6.05, 25.15],
+  [28.35, 46.38],
+  [47.08, 65.45],
+  [68.00, 77.20],
+  [79.25, 119.25],
+  [120.55, 125.65],
+  [128.45, 171.50],
+  [173.35, 178.35],
+  [180.45, 186.35],
+  [193.80, 201.30],
+];
+
 function runFfmpeg(args) {
   execFileSync("ffmpeg", args, { stdio: "inherit" });
 }
@@ -16,7 +30,6 @@ function runFfmpeg(args) {
 function generateDefaultBgmAndSfx() {
   fs.mkdirSync(AUDIO_DIR, { recursive: true });
 
-  // Warm, minimal ambient pad in Cmaj9 / Am9 (copyright-free procedural synthesis, 185s)
   const bgmPath = path.join(AUDIO_DIR, "bgm.mp3");
   const padExpr = [
     "0.16*sin(2*PI*130.81*t)",
@@ -41,7 +54,6 @@ function generateDefaultBgmAndSfx() {
     bgmPath,
   ]);
 
-  // Subtle transition whoosh
   runFfmpeg([
     "-y",
     "-f",
@@ -53,7 +65,6 @@ function generateDefaultBgmAndSfx() {
     path.join(AUDIO_DIR, "sfx_transition.wav"),
   ]);
 
-  // Soft UI click
   runFfmpeg([
     "-y",
     "-f",
@@ -63,7 +74,6 @@ function generateDefaultBgmAndSfx() {
     path.join(AUDIO_DIR, "sfx_click.wav"),
   ]);
 
-  // Subtle jade reveal chime (for Caliza brand transition & outro)
   runFfmpeg([
     "-y",
     "-f",
@@ -76,7 +86,7 @@ function generateDefaultBgmAndSfx() {
   console.log("✔ Audio base libre de derechos generado en:", AUDIO_DIR);
 }
 
-function processPresenterVideo(inputPath) {
+function processPresenterVideo(inputPath, cutPauses = false) {
   if (!fs.existsSync(inputPath)) {
     throw new Error(`No se encontró el archivo del presentador: ${inputPath}`);
   }
@@ -85,31 +95,84 @@ function processPresenterVideo(inputPath) {
   const cleanVideoPath = path.join(PRESENTER_DIR, "presentador_clean.mp4");
   const cleanAudioPath = path.join(PRESENTER_DIR, "presentador_audio.wav");
 
-  // Clean voice + normalize to -16 LUFS and encode video intra-friendly 30fps
+  if (cutPauses) {
+    const filterParts = [];
+    const concatInputs = [];
+    CUT_SEGMENTS.forEach(([start, end], i) => {
+      filterParts.push(
+        `[0:v]trim=start=${start}:end=${end},setpts=PTS-STARTPTS[v${i}]`,
+        `[0:a]atrim=start=${start}:end=${end},asetpts=PTS-STARTPTS[a${i}]`
+      );
+      concatInputs.push(`[v${i}][a${i}]`);
+    });
+
+    const n = CUT_SEGMENTS.length;
+    filterParts.push(
+      `${concatInputs.join("")}concat=n=${n}:v=1:a=1[vc][ac]`,
+      `[vc]fps=30,scale=1920:1080:flags=lanczos[vout]`,
+      `[ac]highpass=f=80,afftdn=nf=-24,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,alimiter=limit=-1.5dB,loudnorm=I=-16:TP=-1.5:LRA=11[aout]`
+    );
+
+    runFfmpeg([
+      "-y",
+      "-i",
+      inputPath,
+      "-filter_complex",
+      filterParts.join(";"),
+      "-map",
+      "[vout]",
+      "-map",
+      "[aout]",
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-g",
+      "15",
+      "-crf",
+      "17",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "192k",
+      cleanVideoPath,
+    ]);
+  } else {
+    runFfmpeg([
+      "-y",
+      "-i",
+      inputPath,
+      "-vf",
+      "fps=30,scale=1920:1080:flags=lanczos",
+      "-af",
+      "highpass=f=80,afftdn=nf=-24,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,alimiter=limit=-1.5dB,loudnorm=I=-16:TP=-1.5:LRA=11",
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-g",
+      "15",
+      "-crf",
+      "17",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "192k",
+      cleanVideoPath,
+    ]);
+  }
+
   runFfmpeg([
     "-y",
     "-i",
-    inputPath,
-    "-vf",
-    "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
-    "-af",
-    "highpass=f=80,afftdn=nf=-24,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,loudnorm=I=-16:TP=-1.5:LRA=11",
-    "-c:v",
-    "libx264",
-    "-pix_fmt",
-    "yuv420p",
-    "-g",
-    "15",
-    "-crf",
-    "17",
-    "-c:a",
-    "aac",
-    "-b:a",
-    "192k",
     cleanVideoPath,
+    "-vn",
+    "-acodec",
+    "pcm_s16le",
+    "-ar",
+    "44100",
+    cleanAudioPath,
   ]);
-
-  runFfmpeg(["-y", "-i", cleanVideoPath, "-vn", "-acodec", "pcm_s16le", "-ar", "44100", cleanAudioPath]);
 
   const probe = execFileSync(
     "ffprobe",
@@ -133,12 +196,15 @@ const args = process.argv.slice(2);
 if (args.includes("--generate-defaults")) {
   generateDefaultBgmAndSfx();
 } else {
-  const idx = args.indexOf("--process-presenter");
-  if (idx !== -1 && args[idx + 1]) {
-    processPresenterVideo(path.resolve(args[idx + 1]));
+  const cutIdx = args.indexOf("--cut-and-process");
+  const procIdx = args.indexOf("--process-presenter");
+  if (cutIdx !== -1 && args[cutIdx + 1]) {
+    processPresenterVideo(path.resolve(args[cutIdx + 1]), true);
+  } else if (procIdx !== -1 && args[procIdx + 1]) {
+    processPresenterVideo(path.resolve(args[procIdx + 1]), false);
   } else {
     console.log("Uso:");
     console.log("  node 03_Video_pitch/scripts/preparar_audio.mjs --generate-defaults");
-    console.log("  node 03_Video_pitch/scripts/preparar_audio.mjs --process-presenter 03_Video_pitch/tomas/presentador.mp4");
+    console.log("  node 03_Video_pitch/scripts/preparar_audio.mjs --cut-and-process 03_Video_pitch/tomas/presentador.mp4");
   }
 }

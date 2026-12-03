@@ -15,7 +15,7 @@ const BUSINESS_LAYERS = [
   {
     layer: "CAPA 2 · MES 4+",
     title: "Patrocinios Privados y RSE",
-    desc: "Universidades privadas y escuelas ($8k–$14k/mes) · Punto de equilibrio.",
+    desc: "Universidades privadas y empresas ($8k–$14k/mes) · Punto de equilibrio.",
     accent: "ochre" as const,
   },
   {
@@ -33,11 +33,11 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
   const { fps } = useVideoConfig();
   const c = TSOOL_COLORS.caliza;
 
-  // 0..19s (frames 0..570): Triple Impact KPIs
-  // 19..40.5s (frames 570..1215): Freemium Social 3 Layers + Financial Chart
-  const showBusiness = frame >= 570;
+  // Switch cleanly at 20.3s into scene ("Además, es 100% gratuito...")
+  const switchFrame = Math.round(20.3 * fps);
+  const showBusiness = frame >= switchFrame;
   const bizSpring = spring({
-    frame: Math.max(0, frame - 570),
+    frame: Math.max(0, frame - switchFrame),
     fps,
     config: TSOOL_SPRINGS.smooth,
   });
@@ -49,7 +49,7 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
       <div
         style={{
           position: "absolute",
-          inset: "54px 64px 124px 64px",
+          inset: "48px 64px 136px 64px",
           display: "flex",
           gap: 36,
           alignItems: "stretch",
@@ -108,7 +108,7 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
                   value="≥ 2,500"
                   detail="Estudiantes activos · ≥ 80% claridad percibida"
                   accent="jade"
-                  delayFrames={10}
+                  delayFrames={15}
                 />
                 <StatCard
                   mode="caliza"
@@ -116,7 +116,7 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
                   value="-50% tiempo"
                   detail="En búsqueda · ≥ 1,000 checklists completos"
                   accent="ochre"
-                  delayFrames={30}
+                  delayFrames={80}
                 />
                 <StatCard
                   mode="caliza"
@@ -124,7 +124,7 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
                   value="≥ 10,000"
                   detail="Hojas evitadas por impresiones duplicadas o vencidas"
                   accent="jade"
-                  delayFrames={50}
+                  delayFrames={240}
                 />
                 <StatCard
                   mode="caliza"
@@ -132,7 +132,7 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
                   value="≥ 2,000"
                   detail="Traslados físicos informativos innecesarios evitados"
                   accent="jade"
-                  delayFrames={70}
+                  delayFrames={280}
                 />
               </div>
             </>
@@ -141,7 +141,7 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
               style={{
                 display: "flex",
                 flexDirection: "column",
-                gap: 16,
+                gap: 14,
                 opacity: bizSpring,
                 transform: `translateY(${interpolate(bizSpring, [0, 1], [18, 0])}px)`,
               }}
@@ -175,7 +175,7 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
                     padding: "8px 14px",
                     borderRadius: 12,
                     backgroundColor: c.ochreSoft,
-                    border: `1px solid rgba(154, 99, 16, 0.3)`,
+                    border: `1px solid rgba(154, 99, 16, 0.35)`,
                     color: c.ochre,
                     fontFamily: TSOOL_FONTS.mono,
                     fontSize: 13,
@@ -183,11 +183,11 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
                     flexShrink: 0,
                   }}
                 >
-                  CERO VENTA DE DATOS
+                  LFPDPPP · CERO VENTA DE DATOS
                 </div>
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
                 {BUSINESS_LAYERS.map((b) => (
                   <div
                     key={b.layer}
@@ -195,7 +195,7 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
                       backgroundColor: c.surface,
                       border: `1px solid ${c.line}`,
                       borderRadius: 16,
-                      padding: "16px 20px",
+                      padding: "14px 20px",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
@@ -238,14 +238,13 @@ export const Scene04ImpactBusiness: React.FC<{ startFromFrame?: number }> = ({
                 ))}
               </div>
 
-              {/* Financial chart strip */}
               <div
                 style={{
                   backgroundColor: c.surface,
                   border: `1px solid ${c.line}`,
                   borderRadius: 16,
                   padding: "10px 16px",
-                  height: 180,
+                  height: 170,
                   display: "flex",
                   alignItems: "center",
                   gap: 16,

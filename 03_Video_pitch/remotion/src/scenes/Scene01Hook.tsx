@@ -12,14 +12,14 @@ export const Scene01Hook: React.FC<{ startFromFrame?: number }> = ({
   const { fps } = useVideoConfig();
   const c = TSOOL_COLORS.abisal;
 
-  // 0..3.5s (frames 0..105): presenter starts full, then smoothly splits left
+  // Transition quickly from Full to Split at ~2.2s (frame 65) so 720p@15fps full-screen is super brief & punchy
   const splitProgress = spring({
-    frame: Math.max(0, frame - 90),
+    frame: Math.max(0, frame - 65),
     fps,
     config: TSOOL_SPRINGS.smooth,
   });
 
-  const camWidthPct = interpolate(splitProgress, [0, 1], [100, 44]);
+  const camWidthPct = interpolate(splitProgress, [0, 1], [100, 42]);
   const panelOpacity = interpolate(splitProgress, [0.15, 0.85], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -32,7 +32,7 @@ export const Scene01Hook: React.FC<{ startFromFrame?: number }> = ({
       <div
         style={{
           position: "absolute",
-          inset: "54px 64px 124px 64px",
+          inset: "48px 64px 136px 64px",
           display: "flex",
           gap: 36,
           alignItems: "stretch",
@@ -62,7 +62,7 @@ export const Scene01Hook: React.FC<{ startFromFrame?: number }> = ({
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
-              gap: 20,
+              gap: 18,
             }}
           >
             <div
@@ -111,7 +111,7 @@ export const Scene01Hook: React.FC<{ startFromFrame?: number }> = ({
                 value="416,000+"
                 detail="Universitarios en los 5 estados del sureste (SEP, 2024)"
                 accent="jade"
-                delayFrames={105}
+                delayFrames={80}
               />
               <StatCard
                 mode="abisal"
@@ -119,7 +119,7 @@ export const Scene01Hook: React.FC<{ startFromFrame?: number }> = ({
                 value="~30,000"
                 detail="Jóvenes que abandonan al año · Tasa 7.1% (SEP, 2024)"
                 accent="danger"
-                delayFrames={125}
+                delayFrames={110}
               />
             </div>
 

@@ -16,6 +16,7 @@ export interface DemoFlowSpec {
   stepNumber: number;
   title: string;
   subtitle: string;
+  badge?: string;
   durationSec: number;
   fallbackImage: string;
   secondaryImage?: string;
@@ -23,21 +24,21 @@ export interface DemoFlowSpec {
 
 export const DeviceStage: React.FC<{
   activeFlow: DemoFlowSpec;
-  localFlowFrame: number;
-}> = ({ activeFlow, localFlowFrame }) => {
+}> = ({ activeFlow }) => {
+  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const c = TSOOL_COLORS.caliza;
 
   const enter = spring({
-    frame: localFlowFrame,
+    frame,
     fps,
     config: TSOOL_SPRINGS.smooth,
   });
 
   const panScale = interpolate(
-    localFlowFrame,
+    frame,
     [0, activeFlow.durationSec * fps],
-    [1.0, 1.045],
+    [1.0, 1.04],
     { extrapolateRight: "clamp" }
   );
 
@@ -58,7 +59,7 @@ export const DeviceStage: React.FC<{
       <div
         style={{
           width: "84%",
-          height: 670,
+          height: 650,
           backgroundColor: "#FFFFFF",
           borderRadius: 20,
           border: `1.5px solid ${c.lineStrong}`,
@@ -66,11 +67,10 @@ export const DeviceStage: React.FC<{
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
-          transform: `translateY(${interpolate(enter, [0, 1], [18, 0])}px)`,
+          transform: `translateY(${interpolate(enter, [0, 1], [16, 0])}px)`,
           opacity: enter,
         }}
       >
-        {/* Browser chrome bar */}
         <div
           style={{
             height: 40,
@@ -109,15 +109,15 @@ export const DeviceStage: React.FC<{
               color: c.jade,
             }}
           >
-            &lt; 115 KB
+            &lt; 300 KB
           </div>
         </div>
 
-        {/* Viewport content */}
         <div style={{ flex: 1, position: "relative", overflow: "hidden", backgroundColor: "#F5F1E6" }}>
           {timeline.hasRecordings ? (
             <OffthreadVideo
               src={staticFile(desktopVideoSrc)}
+              muted
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
           ) : (
@@ -139,22 +139,21 @@ export const DeviceStage: React.FC<{
       <div
         style={{
           position: "absolute",
-          right: 12,
-          bottom: 14,
-          width: 286,
-          height: 576,
+          right: 8,
+          bottom: 10,
+          width: 280,
+          height: 564,
           borderRadius: 36,
           padding: 10,
           backgroundColor: "#0E3238",
           border: "2px solid rgba(124, 230, 194, 0.35)",
           boxShadow: "0 30px 60px rgba(7, 23, 27, 0.35)",
-          transform: `translateY(${interpolate(enter, [0, 1], [34, 0])}px)`,
+          transform: `translateY(${interpolate(enter, [0, 1], [28, 0])}px)`,
           opacity: enter,
           display: "flex",
           flexDirection: "column",
         }}
       >
-        {/* Dynamic pill */}
         <div
           style={{
             width: 74,
@@ -176,6 +175,7 @@ export const DeviceStage: React.FC<{
           {timeline.hasRecordings ? (
             <OffthreadVideo
               src={staticFile(mobileVideoSrc)}
+              muted
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
           ) : (

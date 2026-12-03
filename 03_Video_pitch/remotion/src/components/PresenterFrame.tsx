@@ -37,6 +37,15 @@ export const PresenterFrame: React.FC<{
   const isPip = layout === "pip";
   const isFull = layout === "full";
 
+  // Smart re-framing: center presenter (left third), hide white door on right & chest graphic below
+  const videoTransform = isFull
+    ? "scale(1.34)"
+    : isPip
+    ? "scale(1.38)"
+    : "scale(1.28)";
+  const videoOrigin = isFull ? "24% 24%" : isPip ? "24% 22%" : "34% 22%";
+  const videoPosition = isFull ? "24% 18%" : isPip ? "24% 18%" : "34% 16%";
+
   return (
     <div
       style={{
@@ -60,11 +69,14 @@ export const PresenterFrame: React.FC<{
         <OffthreadVideo
           src={staticFile(timeline.presenterSrc)}
           startFrom={startFromFrame}
+          muted
           style={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            objectPosition: "center 22%",
+            objectPosition: videoPosition,
+            transform: videoTransform,
+            transformOrigin: videoOrigin,
           }}
         />
       ) : (
@@ -114,21 +126,6 @@ export const PresenterFrame: React.FC<{
           >
             Espacio de Cámara ({layout.toUpperCase()})
           </div>
-          {!isPip && (
-            <div
-              style={{
-                fontFamily: TSOOL_FONTS.sans,
-                fontSize: 16,
-                color: c.muted,
-                maxWidth: 420,
-                lineHeight: 1.45,
-              }}
-            >
-              En Fase 2 aquí se integra automáticamente tu grabación real de{" "}
-              <code style={{ color: c.jade }}>presentador.mp4</code> sincronizada a
-              tu voz.
-            </div>
-          )}
         </div>
       )}
 

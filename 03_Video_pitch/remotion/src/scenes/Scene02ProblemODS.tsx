@@ -35,9 +35,11 @@ export const Scene02ProblemODS: React.FC<{ startFromFrame?: number }> = ({
   const { fps } = useVideoConfig();
   const c = TSOOL_COLORS.abisal;
 
-  const showComparison = frame > 510; // ~17s into scene
+  // Switch at 24.65s into scene ("Las plataformas actuales no integran...")
+  const switchFrame = Math.round(24.65 * fps);
+  const showComparison = frame >= switchFrame;
   const compSpring = spring({
-    frame: Math.max(0, frame - 510),
+    frame: Math.max(0, frame - switchFrame),
     fps,
     config: TSOOL_SPRINGS.smooth,
   });
@@ -49,7 +51,7 @@ export const Scene02ProblemODS: React.FC<{ startFromFrame?: number }> = ({
       <div
         style={{
           position: "absolute",
-          inset: "54px 64px 124px 64px",
+          inset: "48px 64px 136px 64px",
           display: "flex",
           gap: 36,
           alignItems: "stretch",
@@ -75,7 +77,6 @@ export const Scene02ProblemODS: React.FC<{ startFromFrame?: number }> = ({
             gap: 18,
           }}
         >
-          {/* Header + ODS badges */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
             <div>
               <div

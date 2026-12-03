@@ -5,44 +5,50 @@ import { PresenterFrame } from "../components/PresenterFrame";
 import { TsoolIsotype } from "../components/TsoolIsotype";
 import { TSOOL_COLORS, TSOOL_FONTS, TSOOL_SPRINGS } from "../design/tokens";
 
-export const Scene06Outro: React.FC<{ startFromFrame?: number }> = ({
-  startFromFrame = 0,
-}) => {
+export const Scene06Outro: React.FC<{
+  startFromFrame?: number;
+  outroSpeechEndLocal?: number;
+}> = ({ startFromFrame = 0, outroSpeechEndLocal = 225 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const c = TSOOL_COLORS.abisal;
 
-  // 0..2.8s (frames 0..84): Presenter full -> crossfade to final brand card
+  // Keep presenter full for the first ~3.1s (frames 0..93: "Porque ordenar la información es abrir el futuro"),
+  // then crossfade cleanly over 1.0s into the official Tsool Becas brand card
   const reveal = spring({
-    frame: Math.max(0, frame - 72),
+    frame: Math.max(0, frame - 96),
     fps,
     config: TSOOL_SPRINGS.smooth,
   });
 
-  const camOpacity = interpolate(reveal, [0, 0.6], [1, 0], {
+  const camOpacity = interpolate(reveal, [0, 0.7], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+
+  // Hide presenter completely once speech ends so hold is purely clean brand card
+  const showCam = frame < outroSpeechEndLocal && camOpacity > 0.01;
 
   return (
     <AbsoluteFill>
       <TsoolBackground mode="abisal" />
 
-      {/* Presenter closing phrase */}
-      <div
-        style={{
-          position: "absolute",
-          inset: "54px 64px 124px 64px",
-          opacity: camOpacity,
-        }}
-      >
-        <PresenterFrame
-          mode="abisal"
-          layout="full"
-          startFromFrame={startFromFrame}
-          label="Tsool Becas · Equipo Munin"
-        />
-      </div>
+      {showCam && (
+        <div
+          style={{
+            position: "absolute",
+            inset: "48px 64px 136px 64px",
+            opacity: camOpacity,
+          }}
+        >
+          <PresenterFrame
+            mode="abisal"
+            layout="full"
+            startFromFrame={startFromFrame}
+            label="Tsool Becas · Equipo Munin"
+          />
+        </div>
+      )}
 
       {/* Final Tsool Brand Reveal */}
       <AbsoluteFill
@@ -64,7 +70,7 @@ export const Scene06Outro: React.FC<{ startFromFrame?: number }> = ({
             display: "flex",
             alignItems: "center",
             gap: 22,
-            padding: "18px 34px",
+            padding: "20px 36px",
             borderRadius: 28,
             backgroundColor: c.surface,
             border: `1.5px solid ${c.jade}`,

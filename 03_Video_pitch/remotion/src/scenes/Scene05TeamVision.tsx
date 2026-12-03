@@ -51,8 +51,9 @@ export const Scene05TeamVision: React.FC<{ startFromFrame?: number }> = ({
   const { fps } = useVideoConfig();
   const c = TSOOL_COLORS.abisal;
 
+  // Appear promptly at 1.5s (frame 45) inside the 10.9s scene
   const roadmapSpring = spring({
-    frame: Math.max(0, frame - 120),
+    frame: Math.max(0, frame - 45),
     fps,
     config: TSOOL_SPRINGS.smooth,
   });
@@ -76,7 +77,7 @@ export const Scene05TeamVision: React.FC<{ startFromFrame?: number }> = ({
             width: "36%",
             display: "flex",
             flexDirection: "column",
-            gap: 18,
+            gap: 16,
             flexShrink: 0,
           }}
         >
@@ -92,7 +93,7 @@ export const Scene05TeamVision: React.FC<{ startFromFrame?: number }> = ({
           <div
             style={{
               backgroundColor: c.surface,
-              border: `1px solid ${c.jade}`,
+              border: `1.5px solid ${c.jade}`,
               borderRadius: 18,
               padding: "16px 20px",
               opacity: roadmapSpring,
@@ -123,7 +124,7 @@ export const Scene05TeamVision: React.FC<{ startFromFrame?: number }> = ({
           </div>
         </div>
 
-        {/* Right: 5 Team Cards + 5-State Roadmap */}
+        {/* Right: 5 Team Cards + Prominent 5-State Roadmap */}
         <div
           style={{
             flex: 1,
@@ -174,7 +175,7 @@ export const Scene05TeamVision: React.FC<{ startFromFrame?: number }> = ({
                   name={m.name}
                   role={m.role}
                   contribution={m.contribution}
-                  delayFrames={idx * 14}
+                  delayFrames={idx * 10}
                 />
               </div>
             ))}
@@ -183,8 +184,8 @@ export const Scene05TeamVision: React.FC<{ startFromFrame?: number }> = ({
           {/* 6-month 5-state expansion bar */}
           <div
             style={{
-              backgroundColor: c.surface,
-              border: `1px solid ${c.line}`,
+              backgroundColor: c.surface2,
+              border: `1.5px solid ${c.jade}`,
               borderRadius: 16,
               padding: "14px 18px",
               display: "flex",
@@ -203,7 +204,7 @@ export const Scene05TeamVision: React.FC<{ startFromFrame?: number }> = ({
                 flexShrink: 0,
               }}
             >
-              ROADMAP 6 MESES:
+              ESCALA 5 ESTADOS (6 MESES):
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
               {STATES.map((st) => (
@@ -213,7 +214,7 @@ export const Scene05TeamVision: React.FC<{ startFromFrame?: number }> = ({
                     padding: "6px 12px",
                     borderRadius: 999,
                     backgroundColor: c.jadeSoft,
-                    border: `1px solid rgba(124, 230, 194, 0.3)`,
+                    border: `1px solid rgba(124, 230, 194, 0.35)`,
                     color: c.ink,
                     fontFamily: TSOOL_FONTS.mono,
                     fontSize: 13,
